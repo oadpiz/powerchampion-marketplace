@@ -115,9 +115,9 @@
 .agent-showcase { background: #030306; }
 
 /* These faces hold heading glyphs only (see scripts/heading-fonts.mjs), so body text must not name them. */
-@font-face { font-family: "Heading TC"; src: url("/fonts/heading-zh-Hant.woff2") format("woff2"); font-weight: 900; font-display: swap; }
-@font-face { font-family: "Heading JP"; src: url("/fonts/heading-ja.woff2") format("woff2"); font-weight: 900; font-display: swap; }
-@font-face { font-family: "Heading KR"; src: url("/fonts/heading-ko.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Heading TC"; src: url("/fonts/heading-zh-Hant.woff2?v=87e4cab8") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Heading JP"; src: url("/fonts/heading-ja.woff2?v=41e6762c") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Heading KR"; src: url("/fonts/heading-ko.woff2?v=dfd0a3bc") format("woff2"); font-weight: 900; font-display: swap; }
 .international-site:lang(ja) { font-family: var(--font-geist-sans), "Hiragino Sans", "Yu Gothic", sans-serif; }
 .international-site:lang(ko) { font-family: var(--font-geist-sans), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
 .international-site:is(:lang(zh-Hant), :lang(ja), :lang(ko)) :is(h1, h2) { font-weight: 900; }

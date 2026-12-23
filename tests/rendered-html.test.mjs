@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 async function request(pathname, host = "localhost", forwardedHost, origin = "http://localhost") {
@@ -212,6 +214,15 @@ test("keeps canonical URLs fixed and prevents preview and private-page indexing"
     const response = await request(path, "powerchampion.ai", undefined, "https://powerchampion.ai");
     assert.equal(response.headers.get("X-Robots-Tag"), "noindex, nofollow", path);
     assert.match(await response.text(), /name="robots" content="noindex, nofollow"/, path);
+  }
+});
+
+test("gives each heading font an address that changes with its contents", async () => {
+  const styles = await readFile(new URL("../app/refresh.css", import.meta.url), "utf8");
+  for (const language of ["zh-Hant", "ja", "ko"]) {
+    const font = await readFile(new URL(`../public/fonts/heading-${language}.woff2`, import.meta.url));
+    const version = createHash("sha256").update(font).digest("hex").slice(0, 8);
+    assert.ok(styles.includes(`/fonts/heading-${language}.woff2?v=${version}`), language);
   }
 });
 
