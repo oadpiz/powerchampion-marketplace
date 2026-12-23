@@ -1,16 +1,15 @@
 /* Searchable regional pages share the platform's graphite and champagne palette. */
 .international-site {
-  --intl-ground: var(--pc-ground, #111113);
-  --intl-panel: var(--pc-panel, #19191c);
-  --intl-ink: var(--pc-ink, #eeebe5);
-  --intl-muted: var(--pc-muted, #aaa69e);
-  --intl-line: var(--pc-line, #343438);
-  --intl-accent: var(--pc-accent, #c2aa7d);
+  --intl-ground: var(--pc-ground, #050509);
+  --intl-panel: var(--pc-panel, #0f0f18);
+  --intl-ink: var(--pc-ink, #f4f5fb);
+  --intl-muted: var(--pc-muted, #b4b5ca);
+  --intl-line: var(--pc-line, #2b2b3d);
+  --intl-accent: var(--pc-accent, #7fdcff);
   background: var(--intl-ground);
   color: var(--intl-ink);
   font-family:
-    var(--font-geist-sans), "Noto Sans TC", "Noto Sans JP", "Noto Sans KR",
-    Arial, sans-serif;
+    var(--font-geist-sans), "PingFang TC", "Microsoft JhengHei", sans-serif;
   line-height: 1.7;
   overflow: clip;
 }
@@ -240,15 +239,15 @@
   min-height: 48px;
   padding: 12px 22px;
   background: var(--intl-accent);
-  color: #191817;
+  color: #050509;
   font-size: 0.84rem;
   font-weight: 550;
   border: 1px solid var(--intl-accent);
 }
 .international-site .intl-button:hover {
-  color: #191817;
-  background: #d5c39f;
-  border-color: #d5c39f;
+  color: #050509;
+  background: #b5ebff;
+  border-color: #b5ebff;
 }
 .intl-button.intl-secondary {
   background: transparent;
@@ -513,7 +512,7 @@
   height: 12px;
   width: 100%;
   background: var(--intl-panel);
-  border: 1px solid #6e6250;
+  border: 1px solid #4c4b73;
   transform: skew(-25deg);
 }
 .intl-chip span:nth-child(2) {
@@ -901,7 +900,7 @@
     font-size: 0.61rem;
   }
   .intl-brand {
-    font-size: 10px;
+    font-size: 12px;
     gap: 8px;
   }
   .intl-language-bar {

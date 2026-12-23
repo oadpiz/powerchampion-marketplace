@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 import { LocaleProvider } from "../components/locale-provider";
 import { LaunchAccessDialog } from "../components/demo-checkout";
+import { PageMotion } from "../components/page-motion";
 import { SiteShell } from "../components/site-shell";
 import { BEACON_SRC, webAnalyticsToken } from "../lib/analytics";
 import { metadataForRoute } from "../lib/metadata";
@@ -10,9 +11,7 @@ import { SITE_ORIGIN, isInternationalLocale } from "../lib/seo";
 import { COMPANY_CONTENT } from "../lib/company";
 import "./globals.css";
 import "./brand.css";
-import "./brand-motion.css";
 import "./shell.css";
-import "./platform-story.css";
 import "./service-pages.css";
 import "./platform.css";
 import "./model-detail.css";
@@ -26,12 +25,13 @@ import "./agent-builder.css";
 import "./language-picker.css";
 import "./brand-experience.css";
 import "./tasks.css";
-import "./promo-hero.css";
 import "./agent-showcase.css";
 import "./agent-platform.css";
 import "./admin.css";
 import "./studio.css";
 import "./seo-content.css";
+import "./home.css";
+import "./refresh.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -72,7 +72,7 @@ const ORGANIZATION_JSON_LD = {
   logo: `${SITE_ORIGIN}/favicon.png`,
   email: COMPANY_CONTENT.en.contact.email,
   telephone: COMPANY_CONTENT.en.contact.phone,
-  description: "Model API services and dedicated GPU infrastructure for AI development and deployment.",
+  description: "One API for leading AI models, hosted open-model APIs and dedicated GPU infrastructure.",
 };
 
 const WEBSITE_JSON_LD = {
@@ -132,6 +132,7 @@ export default async function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <LocaleProvider>
+          <PageMotion />
           <SiteShell>{children}</SiteShell>
           <LaunchAccessDialog />
         </LocaleProvider>

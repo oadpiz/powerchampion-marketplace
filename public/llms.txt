@@ -11,7 +11,13 @@ Optional: the extended reference with the full model catalog (rates per model), 
 - Tel: +886 2 2396 0605 · Email: info@powerchampion.org
 - Capacity context is counterparty-reported (Azio AI Holdings SEC Exhibit 99.1, July 9, 2026): expected initial hosting capacity of approximately 3.1 MW with potential expansion up to 12 MW. This does not state that Power Champion has completed deployment or owns a data centre.
 
-## API Platform
+## AI API platform (Claude, GPT, Gemini, DeepSeek and more)
+
+- [AI API platform](https://www.power-champion.ai): one key and one OpenAI-compatible API for models from Anthropic, OpenAI, Google, DeepSeek, Moonshot AI, Zhipu AI, MiniMax and ByteDance. Pay per use. Base URL: https://www.power-champion.ai/v1
+- [Models and prices](https://www.power-champion.ai/pricing) · [Sign up](https://www.power-champion.ai/sign-up)
+- Accounts, keys and balances are separate from the hosted open-model API described below.
+
+## Hosted open-model API
 
 - OpenAI-compatible API at b300.powerchampion.ai: chat, embeddings, image, and speech endpoints; prepaid balance, one key, pay per use.
 - [Model catalog](https://powerchampion.ai/models): open AI models for text, vision, images, speech, and retrieval with published API rates.

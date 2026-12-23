@@ -1,3 +1,5 @@
+import HEADING_GLYPHS from "../lib/heading-glyphs.json";
+import { LOCALIZED_METADATA } from "../lib/metadata";
 import { render, screen, within, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -5,6 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { InternationalSite } from "../components/international-site";
 import { LocaleProvider } from "../components/locale-provider";
 import { INTERNATIONAL_CONTENT } from "../lib/international-content";
+import { API_PLATFORM_COPY, API_PLATFORM_LINKS } from "../lib/api-platform";
 import { HOME_COPY } from "../lib/home-copy";
 import {
   INTERNATIONAL_LANGUAGES,
@@ -70,16 +73,16 @@ describe("indexable international marketing", () => {
         if (section === "") {
           expect(doc.querySelector(".unified-home")).toBeTruthy();
           expect(
-            doc.querySelector(".brand-hero")?.getAttribute("data-language"),
+            doc.querySelector(".hm-hero")?.getAttribute("data-language"),
           ).toBe(language);
           expect(doc.querySelector("#models-title")?.textContent).toBe(
-            home.modelTitle.join(""),
+            home.modelTitle,
           );
           expect(doc.querySelector("#developer-title")?.textContent).toBe(
-            home.devTitle.join(""),
+            home.devTitle,
           );
           expect(doc.querySelector("#infrastructure-title")?.textContent).toBe(
-            home.infraTitle.join(""),
+            home.infraTitle,
           );
           expect(doc.querySelector("#faq-title")?.textContent).toBe(
             home.faqTitle,
@@ -105,6 +108,9 @@ describe("indexable international marketing", () => {
             copy.pages[section].description,
           );
         }
+        // A heading uses a glyph the font lacks: run scripts/heading-fonts.mjs.
+        const headings = Array.from(doc.querySelectorAll("h1, h2"), (heading) => heading.textContent ?? "").join("");
+        expect([...new Set(headings)].filter((glyph) => glyph.charCodeAt(0) > 0x2e7f && !HEADING_GLYPHS[language].includes(glyph))).toEqual([]);
         expect(doc.querySelector("nav")?.textContent).toContain(
           copy.nav.company,
         );
@@ -115,6 +121,9 @@ describe("indexable international marketing", () => {
           doc.querySelector(".language-picker-trigger")?.textContent,
         ).toContain(LANGUAGE_NAMES[language]);
         expect(doc.querySelector('a[href="/platform"]')).toBeTruthy();
+        expect(doc.querySelector(`header a[href="${API_PLATFORM_LINKS.home}"]`)?.textContent).toBe(API_PLATFORM_COPY[language].name);
+        expect(doc.querySelector(`footer a[href="${API_PLATFORM_LINKS.home}"]`)).toBeTruthy();
+        expect(Boolean(doc.querySelector(".api-platform-notice"))).toBe(section === "models" || section === "pricing");
         expect(doc.body.textContent).not.toMatch(
           /99\.99%|8 live models|1000\+|全 8 モデル|전체 8개|全部 8 個/,
         );
@@ -206,7 +215,9 @@ describe("indexable international marketing", () => {
           `https://powerchampion.ai${internationalPath("en", section)}`,
         );
         expect(metadata.description).toBe(
-          INTERNATIONAL_CONTENT[language].pages[section].description,
+          section === "agent-platform"
+            ? INTERNATIONAL_CONTENT[language].pages[section].description
+            : LOCALIZED_METADATA[language][section === "" ? "/" : (`/${section}` as const)].description,
         );
       }
     });

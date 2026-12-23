@@ -1,7 +1,7 @@
 .language-picker {
   position: relative;
   flex-shrink: 0;
-  color: var(--ink, #eeebe5);
+  color: var(--ink, #f4f5fb);
 }
 .language-picker-trigger {
   display: inline-flex;
@@ -10,9 +10,9 @@
   gap: 9px;
   min-height: 44px;
   padding: 0 12px;
-  color: var(--ink, #eeebe5);
-  background: #1c1b19;
-  border: 1px solid #514738;
+  color: var(--ink, #f4f5fb);
+  background: #0f0e17;
+  border: 1px solid #201f33;
   border-radius: 6px;
   font-family: inherit;
   font-size: 12px;
@@ -26,20 +26,20 @@
 }
 .language-picker-trigger:hover,
 .language-picker-trigger[aria-expanded="true"] {
-  border-color: var(--focus, #c2aa7d);
-  background: #29251e;
+  border-color: var(--focus, #7fdcff);
+  background: #141320;
 }
 .language-picker-globe {
   width: 17px;
   height: 17px;
-  stroke: var(--focus, #c2aa7d);
+  stroke: var(--focus, #7fdcff);
   stroke-width: 1.1;
   flex-shrink: 0;
 }
 .language-picker-chevron {
   width: 11px;
   height: 11px;
-  stroke: var(--muted, #aaa69e);
+  stroke: var(--muted, #b4b5ca);
   stroke-width: 1.2;
   flex-shrink: 0;
   transition: transform 180ms ease;
@@ -54,18 +54,18 @@
   z-index: 120;
   width: min(250px, calc(100vw - 40px));
   padding: 10px;
-  border: 1px solid #494136;
+  border: 1px solid #232339;
   border-radius: 10px;
-  background: #1c1b1a;
-  color: #eeebe5;
+  background: #0f0f18;
+  color: #f4f5fb;
   box-shadow: 0 16px 50px #0006;
   text-align: left;
 }
 .language-picker-title {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.07em;
-  color: #b7a98d;
+  color: #7fdcff;
   line-height: 1.5;
   margin: 0;
   padding: 9px 11px 12px;
@@ -87,7 +87,7 @@
   border: 0;
   border-radius: 5px;
   background: transparent;
-  color: #ddd8cf;
+  color: #cdcddf;
   font-family: inherit;
   font-size: 13px;
   font-weight: 400;
@@ -98,29 +98,29 @@
 }
 .language-picker-popover nav a:hover,
 .language-picker-popover nav button:hover {
-  color: #f7f2e9;
-  background: #2a2722;
+  color: #ededf3;
+  background: #151522;
 }
 .language-picker-popover nav [aria-current="true"],
 .language-picker-popover nav [aria-pressed="true"] {
-  background: #2c271e;
-  color: #ead9b8;
+  background: #151421;
+  color: #a3e6ff;
 }
 .language-picker-check {
-  color: #cdb487;
+  color: #7fdcff;
   font-size: 13px;
 }
 .language-picker-coverage {
   margin: 10px 10px 5px;
   padding-top: 12px;
-  border-top: 1px solid #423c31;
-  color: #b9b1a4;
-  font-size: 10px;
+  border-top: 1px solid #201f33;
+  color: #9c9dc1;
+  font-size: 12px;
   line-height: 1.75;
 }
 .language-picker button:focus-visible,
 .language-picker a:focus-visible {
-  outline: 2px solid #c2aa7d;
+  outline: 2px solid #7fdcff;
   outline-offset: 3px;
 }
 .mobile-navigation > .language-picker {
@@ -147,7 +147,7 @@
   gap: 12px 23px;
 }
 .footer-language-links a {
-  color: var(--muted, #aaa69e);
+  color: var(--muted, #b4b5ca);
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -155,7 +155,7 @@
   text-decoration: none;
 }
 .footer-language-links a:hover {
-  color: var(--focus, #c2aa7d);
+  color: var(--focus, #7fdcff);
 }
 @media (max-width: 600px) {
   .language-picker-trigger {

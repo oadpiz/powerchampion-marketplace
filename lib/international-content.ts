@@ -145,7 +145,7 @@ export const INTERNATIONAL_CONTENT: Record<
     },
     actions: {
       models: "探索模型",
-      platform: "開啟模型平台",
+      platform: "開啟開發工具",
       contact: "洽談需求",
       integrations: "設定 API 串接",
       status: "查看服務狀態",
@@ -401,7 +401,7 @@ export const INTERNATIONAL_CONTENT: Record<
     },
     actions: {
       models: "モデルを探す",
-      platform: "モデルプラットフォームへ",
+      platform: "開発ツールを開く",
       contact: "相談する",
       integrations: "API 接続を設定",
       status: "サービス状況を確認",
@@ -668,7 +668,7 @@ export const INTERNATIONAL_CONTENT: Record<
     },
     actions: {
       models: "모델 살펴보기",
-      platform: "모델 플랫폼 열기",
+      platform: "개발 도구 열기",
       contact: "상담하기",
       integrations: "API 연결 설정",
       status: "서비스 상태 확인",

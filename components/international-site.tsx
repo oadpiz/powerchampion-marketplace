@@ -1,5 +1,7 @@
 /* Regional links load a new document so SSR language and locale metadata stay aligned. */
 import { INTERNATIONAL_CONTENT } from "../lib/international-content";
+import { API_PLATFORM_COPY, API_PLATFORM_LINKS } from "../lib/api-platform";
+import { ApiPlatformNotice } from "./api-platform-notice";
 import { HomeContent } from "./home-content";
 import { AgentPlatformContent } from "./agent-platform-content";
 import { LanguagePicker } from "./language-picker";
@@ -61,7 +63,6 @@ function Catalog({ copy, compact = false }: { copy: Copy; compact?: boolean }) {
   return (
     <section className="intl-section" aria-labelledby="intl-catalog-title">
       <div className="intl-section-heading">
-        <span className="intl-marker">API / 01</span>
         <h2 id="intl-catalog-title">{copy.catalog.title}</h2>
         <p>{copy.catalog.lead}</p>
       </div>
@@ -105,14 +106,12 @@ function Workflows({ copy }: { copy: Copy }) {
   return (
     <section className="intl-section" aria-labelledby="intl-workflow-title">
       <div className="intl-section-heading">
-        <span className="intl-marker">02</span>
         <h2 id="intl-workflow-title">{copy.workflows.title}</h2>
         <p>{copy.workflows.lead}</p>
       </div>
       <div className="intl-workflows">
         {copy.workflows.items.map((item, index) => (
           <article key={item.title}>
-            <span className="intl-index">0{index + 1}</span>
             <div>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
@@ -135,13 +134,11 @@ function Services({
   return (
     <section className="intl-section" aria-labelledby="intl-services-title">
       <div className="intl-section-heading">
-        <span className="intl-marker">03</span>
         <h2 id="intl-services-title">{copy.services.title}</h2>
       </div>
       <div className="intl-three-col">
         {copy.services.items.map((item, index) => (
           <article key={item.title}>
-            <span className="intl-index">0{index + 1}</span>
             <h3>{item.title}</h3>
             <p>{item.body}</p>
             <a
@@ -164,7 +161,6 @@ function Onboarding({ copy }: { copy: Copy }) {
   return (
     <section className="intl-section" aria-labelledby="intl-start-title">
       <div className="intl-section-heading">
-        <span className="intl-marker">API / 04</span>
         <h2 id="intl-start-title">{copy.onboarding.title}</h2>
         <p>{copy.onboarding.lead}</p>
       </div>
@@ -303,7 +299,6 @@ function Infrastructure({ copy }: { copy: Copy }) {
         aria-labelledby="intl-brief-title"
       >
         <div>
-          <span className="intl-marker">GPU / 02</span>
           <h2 id="intl-brief-title">{copy.infrastructure.requirementsTitle}</h2>
           <a className="intl-button" href="mailto:info@powerchampion.org">
             {copy.actions.contact}
@@ -311,9 +306,8 @@ function Infrastructure({ copy }: { copy: Copy }) {
           </a>
         </div>
         <ul>
-          {copy.infrastructure.requirements.map((requirement, index) => (
+          {copy.infrastructure.requirements.map((requirement) => (
             <li key={requirement}>
-              <span className="intl-index">0{index + 1}</span>
               {requirement}
             </li>
           ))}
@@ -361,9 +355,8 @@ function Company({
         className="intl-section intl-three-col"
         aria-label={copy.company.title}
       >
-        {copy.company.approach.map((item, index) => (
+        {copy.company.approach.map((item) => (
           <article key={item.title}>
-            <span className="intl-index">0{index + 1}</span>
             <h3>{item.title}</h3>
             <p>{item.body}</p>
           </article>
@@ -429,10 +422,12 @@ export function InternationalSite({ language, section, featuredTextModelId }: Pr
                 {copy.nav[item]}
               </a>
             ))}
+            <a className="intl-nav-platform" href={API_PLATFORM_LINKS.home}>
+              {API_PLATFORM_COPY[language].name}
+            </a>
           </nav>
-          <a className="intl-header-cta" href="/platform">
-            {copy.actions.platform}
-            <Arrow />
+          <a className="intl-header-cta" href={API_PLATFORM_LINKS.home}>
+            {API_PLATFORM_COPY[language].name}
           </a>
           <LanguagePicker language={language} section={section} />
         </div>
@@ -481,6 +476,9 @@ export function InternationalSite({ language, section, featuredTextModelId }: Pr
             </div>
           </section>
 
+          {(section === "models" || section === "pricing") && (
+            <ApiPlatformNotice language={language} />
+          )}
           {section === "models" && (
             <>
               <Catalog copy={copy} />
@@ -492,7 +490,6 @@ export function InternationalSite({ language, section, featuredTextModelId }: Pr
           {section === "infrastructure" && <Infrastructure copy={copy} />}
           {section === "company" && <Company copy={copy} language={language} />}
           <section className="intl-closing">
-            <span className="intl-marker">POWER CHAMPION</span>
             <h2>{copy.closing.title}</h2>
             <p>{copy.closing.body}</p>
             <div className="intl-actions">
@@ -518,7 +515,7 @@ export function InternationalSite({ language, section, featuredTextModelId }: Pr
         <div className="intl-frame">
           <div className="intl-footer-grid">
             <div className="intl-footer-intro">
-              <strong>POWER CHAMPION</strong>
+              <strong>Power Champion</strong>
               <p>{copy.footerNote}</p>
               <a href="mailto:info@powerchampion.org">
                 info@powerchampion.org <Arrow />
@@ -534,6 +531,7 @@ export function InternationalSite({ language, section, featuredTextModelId }: Pr
             </div>
             <div>
               <h2>{copy.footer.resources}</h2>
+              <a href={API_PLATFORM_LINKS.home}>{API_PLATFORM_COPY[language].name}</a>
               <a href="/platform">{copy.actions.platform}</a>
               <a href="/docs">{copy.footer.docs}</a>
               <a href="/status">{copy.actions.status}</a>

@@ -1,5 +1,4 @@
 import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Home from "../app/page";
 import { HomeContent } from "../components/home-content";
@@ -60,22 +59,17 @@ describe("pickFeaturedTextModel", () => {
 describe("homepage featured text model", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("features the online model in the hero, the featured grid, and the code sample", async () => {
-    const user = userEvent.setup();
+  it("features the online model in the hosted model list", () => {
     render(<LocaleProvider><HomeContent featuredTextModelId="glm-5.3-flash-uncensored" /></LocaleProvider>);
 
-    expect(within(document.getElementById("hero-model-panel")!).getByText("GLM 5.3 Flash")).toBeInTheDocument();
-    const grid = document.querySelector(".pc-model-grid")!;
+    const grid = document.querySelector(".hm-models")!;
     expect(within(grid as HTMLElement).getByRole("article", { name: "GLM 5.3 Flash Uncensored" })).toBeInTheDocument();
     expect(within(grid as HTMLElement).queryByRole("article", { name: "GLM 5.2 FP8" })).not.toBeInTheDocument();
     // Vision, image and audio featured cards are unchanged.
     for (const name of ["Qwen3-VL 30B", "Flux Schnell", "Whisper Large v3"]) {
       expect(within(grid as HTMLElement).getByRole("article", { name })).toBeInTheDocument();
     }
-    expect(document.body.textContent).toContain('model="glm-5.3-flash-uncensored"');
     expect(document.body.textContent).not.toContain("glm-5.2-fp8");
-    await user.click(screen.getByRole("button", { name: "cURL" }));
-    expect(screen.getByRole("region", { name: "cURL integration example" })).toHaveTextContent('"model": "glm-5.3-flash-uncensored"');
   });
 
   it("reads gateway status on the server to choose the featured model", async () => {
@@ -88,7 +82,7 @@ describe("homepage featured text model", () => {
     const page = await Home();
     vi.unstubAllGlobals();
     render(<LocaleProvider>{page}</LocaleProvider>);
-    expect(within(document.getElementById("hero-model-panel")!).getByText("GLM 5.3 Flash")).toBeInTheDocument();
+    expect(screen.getByRole("article", { name: "GLM 5.3 Flash Uncensored" })).toBeInTheDocument();
   });
 
   it("keeps the default model when the gateway is unreachable", async () => {
@@ -96,6 +90,6 @@ describe("homepage featured text model", () => {
     const page = await Home();
     vi.unstubAllGlobals();
     render(<LocaleProvider>{page}</LocaleProvider>);
-    expect(within(document.getElementById("hero-model-panel")!).getByText("GLM 5.2")).toBeInTheDocument();
+    expect(screen.getByRole("article", { name: "GLM 5.2 FP8" })).toBeInTheDocument();
   });
 });

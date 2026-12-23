@@ -33,23 +33,23 @@
 .admin-keys-result { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; font-size: 12px; color: var(--muted); }
 .admin-keys-result p { margin: 0; }
 .admin-keys-th-title { display: block; }
-.admin-keys-th-hint, .admin-keys-cell-hint { display: block; font-size: 10px; line-height: 1.5; color: var(--muted); white-space: normal; }
+.admin-keys-th-hint, .admin-keys-cell-hint { display: block; font-size: 12px; line-height: 1.5; color: var(--muted); white-space: normal; }
 .admin-keys-owner-name { display: block; }
 .admin-keys-owner-email { display: block; color: var(--muted); }
 .admin-keys-balance { display: block; font-size: 1.05rem; font-weight: 600 !important; font-variant-numeric: tabular-nums; }
 .admin-keys-balance-low { color: #e8c27a; }
 .admin-keys-balance-empty { color: #f0a493; }
-.portal-badge.admin-keys-badge-low { margin-top: 4px; border-color: #5e4a26; color: #e8c27a; }
+.portal-badge.admin-keys-badge-low { margin-top: 4px; border-color: #1f1e31; color: #e8c27a; }
 .portal-badge.admin-keys-badge-empty { margin-top: 4px; border-color: #60423d; color: #f0a493; }
 .portal-badge.admin-keys-badge-active { border-color: #3d5a3a; color: #b9f36b; }
-.portal-badge.admin-keys-badge-internal { margin-top: 4px; border-color: #3a4f6b; color: #9cc7f5; }
+.portal-badge.admin-keys-badge-internal { margin-top: 4px; border-color: #47465f; color: #92e2ff; }
 .admin-keys-table td .portal-badge + .portal-badge { margin-left: 6px; }
 .admin-keys-row-low > td { background: rgb(232 194 122 / 6%); }
 .admin-keys-row-empty > td { background: rgb(240 164 147 / 8%); }
 .admin-keys-row-disabled > td:not(:last-child) { opacity: 0.6; }
-.admin-keys-limits { white-space: nowrap; font-size: 11px; }
+.admin-keys-limits { white-space: nowrap; font-size: 12px; }
 .admin-keys-row-actions { display: flex; flex-wrap: wrap; gap: 6px; min-width: 150px; }
-.admin-keys-action { min-height: 30px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--ink); font: inherit; font-size: 11px; cursor: pointer; white-space: nowrap; }
+.admin-keys-action { min-height: 30px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
 .admin-keys-action:hover:not(:disabled) { background: var(--surface-raised); }
 .admin-keys-action:disabled { opacity: 0.45; cursor: not-allowed; }
 .admin-keys-action:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

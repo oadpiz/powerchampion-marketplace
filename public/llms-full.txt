@@ -9,6 +9,11 @@
 - Tel: +886 2 2396 0605 · Email: info@powerchampion.org
 - Site languages: English, 繁體中文, 日本語, 한국어
 
+## AI API platform (Claude, GPT, Gemini, DeepSeek and more)
+
+- https://www.power-champion.ai gives access to models from Anthropic, OpenAI, Google, DeepSeek, Moonshot AI, Zhipu AI, MiniMax and ByteDance with one key and one OpenAI-compatible API (base URL https://www.power-champion.ai/v1). Current models and prices: https://www.power-champion.ai/pricing
+- Accounts, keys and balances there are separate from the hosted open-model API at b300.powerchampion.ai, which the rest of this file describes.
+
 ## Model catalog and published rates
 
 Rates below mirror the tables on https://powerchampion.ai/pricing. Text models bill per million input and output tokens; image models bill per generated image; audio models bill per minute of audio; video models bill per second of output video. Actual charges follow measured usage; the live gateway catalog (https://b300.powerchampion.ai/catalog.json) stays the authority.

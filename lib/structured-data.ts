@@ -58,7 +58,6 @@ export function offerCatalogJsonLd(path: string) {
     name: "Power Champion model API rate card",
     numberOfItems: MODEL_CATALOG.length,
     itemListElement: MODEL_CATALOG.map((model) => ({
-      "@type": "Offer",
       name: `${model.name} API`,
       itemOffered: { "@type": "Service", name: `${model.name} API`, url: `${SITE_ORIGIN}/models/${model.id}` },
       ...offer(model),
@@ -85,4 +84,39 @@ export function modelServiceJsonLd(model: ModelDefinition) {
       { "@type": "PropertyValue", name: "Maximum output", value: model.maxOutput },
     ],
   };
+}
+
+/** Home > page, for a section one level below a homepage. */
+export function breadcrumbJsonLd(home: string, path: string, name: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Power Champion", item: new URL(home, SITE_ORIGIN).href },
+      { "@type": "ListItem", position: 2, name, item: new URL(path, SITE_ORIGIN).href },
+    ],
+  };
+}
+
+/** The catalog page as an ordered list of the model pages it links to. */
+export function modelListJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${SITE_ORIGIN}/models#catalog`,
+    name: "Power Champion open model APIs",
+    numberOfItems: MODEL_CATALOG.length,
+    itemListElement: MODEL_CATALOG.map((model, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: model.name,
+      url: `${SITE_ORIGIN}/models/${model.id}`,
+    })),
+  };
+}
+
+/** Search description for one model page: its role plus the published rate. */
+export function modelDescription(model: ModelDefinition) {
+  const { priceSpecification: { price, unitText } } = offer(model);
+  return `${model.name} API on Power Champion. ${model.servingRole.en.replace(/\.?$/, ".")} From US$${price} per ${unitText}, OpenAI-compatible, prepaid with no subscription.`;
 }

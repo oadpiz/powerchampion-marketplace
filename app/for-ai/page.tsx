@@ -1,3 +1,4 @@
+import { API_PLATFORM_LINKS } from "../../lib/api-platform";
 import {
   API_BASE_URL,
   API_REFERENCE_COPY,
@@ -82,8 +83,19 @@ export default function ForAiPage() {
         </p>
       </section>
 
+      <section aria-labelledby="for-ai-platform">
+        <h2 id="for-ai-platform">AI API platform: Claude, GPT, Gemini, DeepSeek and more</h2>
+        <p>
+          <a href={API_PLATFORM_LINKS.home}>www.power-champion.ai</a> gives access to models from Anthropic, OpenAI,
+          Google, DeepSeek, Moonshot AI, Zhipu AI, MiniMax and ByteDance with one key and one OpenAI-compatible API
+          (base URL {API_PLATFORM_LINKS.baseUrl}). Current models and prices are listed on{" "}
+          <a href={API_PLATFORM_LINKS.models}>its pricing page</a>. Accounts, keys and balances are separate from the
+          hosted open-model API described below.
+        </p>
+      </section>
+
       <section aria-labelledby="for-ai-api">
-        <h2 id="for-ai-api">API platform</h2>
+        <h2 id="for-ai-api">Hosted open-model API</h2>
         <p>{firstParagraph(API_REFERENCE_COPY.en.sections[0])}</p>
         <ul>
           <li>Base URL: <code>{API_BASE_URL}</code> (HTTPS only, JSON requests)</li>

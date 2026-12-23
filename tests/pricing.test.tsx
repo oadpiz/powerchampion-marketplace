@@ -306,8 +306,8 @@ describe("PricingPage", () => {
 
   it("has truthful pricing metadata", () => {
     expect(metadata).toMatchObject({
-      title: "Pricing | Power Champion",
-      description: "Published API rates for tokens, images, and audio, with prepaid credit options and a workload cost calculator.",
+      title: "AI Model API Pricing: Tokens, Images, Audio | Power Champion",
+      description: "Published AI model API rates per million tokens, per image and per audio minute, with prepaid credit options and a workload cost calculator.",
     });
   });
 

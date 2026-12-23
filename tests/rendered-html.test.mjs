@@ -32,27 +32,27 @@ async function render(pathname, host = "localhost", forwardedHost) {
 
 const routeMetadata = {
   "/": {
-    title: "Power Champion — One API. Every possibility.",
-    description: "Build with open AI models for text, vision, images, speech, and retrieval. Explore published API pricing, integration tools, and dedicated GPU infrastructure.",
+    title: "AI Model API Platform: Claude, GPT, Gemini | Power Champion",
+    description: "Use Claude, GPT, Gemini and DeepSeek through one OpenAI-compatible API and pay for what you use. Hosted open models and dedicated NVIDIA GPUs are also available.",
   },
   "/solutions": {
-    title: "Power Champion — One API. Every possibility.",
-    description: "Build with open AI models for text, vision, images, speech, and retrieval. Explore published API pricing, integration tools, and dedicated GPU infrastructure.",
+    title: "AI Model API Platform: Claude, GPT, Gemini | Power Champion",
+    description: "Use Claude, GPT, Gemini and DeepSeek through one OpenAI-compatible API and pay for what you use. Hosted open models and dedicated NVIDIA GPUs are also available.",
   },
   "/models": {
-    title: "Open Model Catalog | Power Champion",
+    title: "Open AI Model API Catalog: GLM, Qwen, FLUX | Power Champion",
     description: "Explore open AI models for text, vision, images, speech, and retrieval. Compare published API rates, capabilities, and integration requirements.",
   },
   "/pricing": {
-    title: "Pricing | Power Champion",
-    description: "Published API rates for tokens, images, and audio, with prepaid credit options and a workload cost calculator.",
+    title: "AI Model API Pricing: Tokens, Images, Audio | Power Champion",
+    description: "Published AI model API rates per million tokens, per image and per audio minute, with prepaid credit options and a workload cost calculator.",
   },
   "/infrastructure": {
-    title: "Dedicated GPU Infrastructure | Power Champion",
+    title: "Dedicated NVIDIA HGX GPU Infrastructure | Power Champion",
     description: "Explore dedicated NVIDIA HGX GPU capacity, bare-metal deployments, and infrastructure planning for model inference and training.",
   },
   "/docs": {
-    title: "Documentation | Power Champion",
+    title: "OpenAI-Compatible API Quick Start and Docs | Power Champion",
     description: "Quick start for the OpenAI-compatible API at b300.powerchampion.ai — cURL, Python, and JavaScript examples.",
   },
   "/docs/api": {
@@ -68,8 +68,8 @@ const routeMetadata = {
     description: "Check the latest available gateway and model service status for Power Champion API services.",
   },
   "/company": {
-    title: "Company | Power Champion",
-    description: "Meet Power Champion Investment Limited and explore our model API, dedicated GPU, and deployment services.",
+    title: "About Power Champion: Model APIs and GPU Infrastructure",
+    description: "Meet Power Champion Investment Limited in Taipei and explore our model API, dedicated GPU, and deployment services.",
   },
   "/contact": {
     title: "Contact Our Team | Power Champion",
@@ -80,7 +80,7 @@ const routeMetadata = {
     description: "Check your prepaid API balance with your key. Queries the gateway live; the key is never stored.",
   },
   "/faq": {
-    title: "FAQ | Power Champion",
+    title: "FAQ: Model APIs, Billing and GPU Services | Power Champion",
     description: "Answers about model API access, prepaid credits, billing, integration, and dedicated GPU services.",
   },
   "/terms": {
@@ -158,7 +158,7 @@ test("server-renders a complete English marketplace shell with social metadata",
     assert.match(html, /rel="shortcut icon" href="\/favicon\.png"/);
     assert.match(html, /rel="icon" href="\/favicon\.png"/);
     assert.doesNotMatch(html, /Explore leading open AI models with one API and one prepaid balance\./);
-    assert.match(html, /property="og:image" content="https:\/\/powerchampion\.ai\/og-platform\.png"/);
+    assert.match(html, /property="og:image" content="https:\/\/powerchampion\.ai\/og-platform\.png\?v=[0-9a-f]{8}"/);
     assert.match(html, /name="twitter:card" content="summary_large_image"/);
     assertRouteUrls(html, pathname, "https://powerchampion.ai");
   }
@@ -167,7 +167,7 @@ test("server-renders a complete English marketplace shell with social metadata",
   const publicHtml = await publicResponse.text();
   assert.match(
     publicHtml,
-    /property="og:image" content="https:\/\/powerchampion\.ai\/og-platform\.png"/,
+    /property="og:image" content="https:\/\/powerchampion\.ai\/og-platform\.png\?v=[0-9a-f]{8}"/,
   );
 });
 
@@ -289,7 +289,7 @@ test("measures public pages only, and only when the operator turns it on", async
 test("server-renders complete model social metadata and breadcrumbs", async () => {
   const html = await (await render("/models/bge-m3")).text();
   assertRouteUrls(html, "/models/bge-m3", "https://powerchampion.ai");
-  assert.match(html, /property="og:image" content="https:\/\/powerchampion\.ai\/og-platform\.png"/);
+  assert.match(html, /property="og:image" content="https:\/\/powerchampion\.ai\/og-platform\.png\?v=[0-9a-f]{8}"/);
   assert.match(html, /name="twitter:title" content="BGE-M3/);
   const structured = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].flatMap((match) => JSON.parse(match[1]));
   const breadcrumb = structured.find((entry) => entry["@type"] === "BreadcrumbList");
@@ -342,10 +342,10 @@ test("server-renders localized primary content with reciprocal search annotation
 
 test("server-renders the full premium homepage and usable controls in all four languages", async () => {
   const homepages = [
-    { path: "/", language: "en", title: "One API. Every possibility.", picker: "Language: English", filter: "Filter models", code: "Code language", pause: "Pause motion" },
-    { path: "/zh-Hant", language: "zh-Hant", title: "一組 API。 無限可能。", picker: "語言：繁體中文", filter: "篩選模型", code: "程式碼語言", pause: "暫停動態" },
-    { path: "/ja", language: "ja", title: "ひとつの API。 広がる可能性。", picker: "言語: 日本語", filter: "モデルを絞り込む", code: "コードの言語", pause: "動きを止める" },
-    { path: "/ko", language: "ko", title: "하나의 API. 무한한 가능성.", picker: "언어: 한국어", filter: "모델 필터", code: "코드 언어", pause: "동작 일시 정지" },
+    { path: "/", language: "en", title: "Leading models. One key.", picker: "Language: English", filter: "Filter models", code: "Code language" },
+    { path: "/zh-Hant", language: "zh-Hant", title: "主流模型， 一把金鑰。", picker: "語言：繁體中文", filter: "篩選模型", code: "程式碼語言" },
+    { path: "/ja", language: "ja", title: "主要な AI モデルを、 ひとつのキーで。", picker: "言語: 日本語", filter: "モデルを絞り込む", code: "コードの言語" },
+    { path: "/ko", language: "ko", title: "주요 AI 모델을 키 하나로.", picker: "언어: 한국어", filter: "모델 필터", code: "코드 언어" },
   ];
   for (const homepage of homepages) {
     const response = await render(homepage.path);
@@ -358,12 +358,13 @@ test("server-renders the full premium homepage and usable controls in all four l
     assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, homepage.path);
     assert.equal((html.match(/<main[ >]/g) ?? []).length, 1, homepage.path);
     assert.match(html, new RegExp(`aria-label="${escaped(homepage.picker)}"`), homepage.path);
-    for (const id of ["brand-capabilities-title", "models-title", "applications-title", "developer-title", "model-service-title", "infrastructure-title", "company-title", "faq-title", "cta-title"]) {
+    for (const id of ["home-title", "vendors-title", "choose-title", "models-title", "developer-title", "model-service-title", "infrastructure-title", "company-title", "faq-title", "cta-title"]) {
       assert.match(html, new RegExp(`id="${id}"`), `${homepage.path} includes ${id}`);
     }
-    assert.match(html, /id="hero-model-0"[^>]*role="tab"[^>]*aria-selected="true"/, homepage.path);
-    assert.match(html, /id="hero-model-panel"[^>]*role="tabpanel"/, homepage.path);
-    assert.match(html, /id="brand-service-panel"[^>]*role="tabpanel"/, homepage.path);
+    assert.equal((html.match(/href="https:\/\/www\.power-champion\.ai\/pricing\?vendor=/g) ?? []).length, 8, `${homepage.path} links each lab to its models`);
+    assert.match(html, /href="https:\/\/www\.power-champion\.ai\/sign-up"/, homepage.path);
+    assert.match(html, /href="https:\/\/www\.power-champion\.ai\/sign-in"/, homepage.path);
+    assert.ok((html.match(/href="https:\/\/www\.power-champion\.ai\/"/g) ?? []).length >= 3, `${homepage.path} links to the API platform from header, closing section and footer`);
     const showcase = html.match(/<section class="agent-showcase"[\s\S]*?<\/section>/)?.[0];
     assert.ok(showcase, `${homepage.path} includes the agent capability walkthrough`);
     assert.match(showcase, /data-showcase-playing="false"/, `${homepage.path} starts with a readable still`);
@@ -374,9 +375,6 @@ test("server-renders the full premium homepage and usable controls in all four l
     assert.match(html, new RegExp(`role="group" aria-label="${escaped(homepage.code)}"`), homepage.path);
     assert.match(html, /<button[^>]*aria-pressed="true"[^>]*>Python<\/button>/, homepage.path);
     assert.match(html, /<button[^>]*>cURL<\/button>/, homepage.path);
-    const pauseButton = [...html.matchAll(/<button\b([^>]*)>(.*?)<\/button>/gs)].find((match) => match[2].replace(/<[^>]+>/g, "").endsWith(homepage.pause));
-    assert.ok(pauseButton, `${homepage.path} has a labeled motion control`);
-    assert.match(pauseButton[1], /aria-pressed="false"/, homepage.path);
     assert.match(html, /<details[^>]*>.*?<summary>/s, homepage.path);
     for (const section of ["models", "pricing", "infrastructure", "company"]) {
       const destination = homepage.language === "en" ? `/${section}` : `/${homepage.language}/${section}`;
@@ -442,8 +440,8 @@ test("keeps the brand homepage canonical while chat remains a separate tool", as
     assert.equal(response.status, 200, path);
     const html = await response.text();
     assertRouteUrls(html, path, "https://powerchampion.ai");
-    assert.match(html, /One API\./, path);
-    assert.match(html, /Every possibility\./, path);
+    assert.match(html, /Leading models\./, path);
+    assert.match(html, /One key\./, path);
     assert.match(html, /<link rel="alternate" href="https:\/\/powerchampion\.ai" hreflang="en"/, path);
     assert.match(html, /<link rel="alternate" href="https:\/\/powerchampion\.ai" hreflang="x-default"/, path);
     assert.doesNotMatch(html, /<textarea[^>]*id="ai-prompt"/, path);
@@ -482,7 +480,7 @@ test("server-renders assistant discovery and a clearly scoped agent builder", as
 
 test("server-renders route-specific launch boundaries and protected facts", async () => {
   const homeHtml = await (await render("/")).text();
-  assert.match(homeHtml, /href="#models"[^>]*>Explore models/i);
+  assert.match(homeHtml, /href="https:\/\/www\.power-champion\.ai\/pricing"[^>]*>See models and prices/i);
   assert.match(homeHtml, /href="\/contact"[^>]*>Talk to our team/i);
 
   const statusHtml = await (await render("/status")).text();
@@ -530,7 +528,7 @@ test("server-renders the cited company evidence brief", async () => {
   const response = await render("/company");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /<title>Company \| Power Champion<\/title>/);
+  assert.match(html, /<title>About Power Champion: Model APIs and GPU Infrastructure<\/title>/);
   assert.match(html, /Approximately 3\.1 MW/);
   assert.match(html, /Approximately US\$27\.9M over the initial contract term/);
   assert.match(html, /Up to 12 MW if expansion rights are exercised/);
@@ -546,9 +544,9 @@ test("server-renders the complete brand homepage with models and infrastructure"
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /Power Champion/i);
-  assert.match(html, /One API\./i);
-  assert.match(html, /Every possibility\./i);
-  assert.match(html, /THE MODEL COLLECTION/i);
+  assert.match(html, /Leading models\./);
+  assert.match(html, /One key\./);
+  assert.match(html, /Open models we host/);
   assert.match(html, /Check service availability/i);
   assert.match(html, /Configuration, capacity, and delivery are scoped to your project\./i);
   assert.doesNotMatch(html, /codex-preview|Building your site|react-loading-skeleton/i);
