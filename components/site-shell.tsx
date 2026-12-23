@@ -8,6 +8,7 @@ import { useModalIsolation } from "./use-modal-isolation";
 import { PlatformFrame, isPlatformPath } from "./platform-frame";
 import { useScrollReveal } from "./use-scroll-reveal";
 import { AiWorkspaceShell, isAiWorkspacePath } from "./ai-workspace-shell";
+import { API_PLATFORM_COPY, API_PLATFORM_LINKS } from "../lib/api-platform";
 import type { CopyDictionary, Locale } from "../lib/content";
 import {
   getInternationalRoute,
@@ -114,7 +115,7 @@ function BrandMark() {
       <rect width="36" height="36" rx="8" fill="currentColor" />
       <path
         d="m8 24 4-8h4l-4 8H8Zm7 0 7-14h4l-7 14h-4Zm7 0 5-10h4l-5 10h-4Z"
-        fill="#191817"
+        fill="#050509"
       />
     </svg>
   );
@@ -242,6 +243,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
     "/agent-platform",
   ].includes(pathname);
   const languages = <LanguagePicker />;
+  const apiPlatformName = API_PLATFORM_COPY[locale === "en" ? "en" : "zh-Hant"].name;
 
   return (
     <div className={`site-shell${isPlatform ? " site-shell-platform" : ""}`}>
@@ -274,12 +276,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <a className="site-account-link" href="/account">
               {locale === "en" ? "Account" : "帳戶"}
             </a>
-            {!isPlatform && (
-              <a className="platform-entry-link" href="/platform">
-                {locale === "en" ? "Open platform" : "進入平台"}
-                <span aria-hidden="true">↗</span>
-              </a>
-            )}
             {languages}
             <button
               className="token-button"
@@ -287,8 +283,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
               type="button"
             >
               {copy.nav.getTokens}
-              <span aria-hidden="true">↗</span>
             </button>
+            {/* A separate service on its own domain, with its own account. */}
+            <a className="api-platform-link" href={API_PLATFORM_LINKS.home}>
+              {apiPlatformName}
+            </a>
             <button
               aria-controls="mobile-navigation"
               aria-expanded={isMobileMenuOpen}
@@ -338,12 +337,20 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <span>Power Champion</span>
           </p>
           <nav aria-label={copy.nav.mobileLabel}>
+            <a
+              className="mobile-api-platform-link"
+              href={API_PLATFORM_LINKS.home}
+              onClick={closeMobileMenu}
+            >
+              {apiPlatformName}
+              <span aria-hidden="true">↗</span>
+            </a>
             <a href="/account" onClick={closeMobileMenu}>
               {locale === "en" ? "My account" : "我的帳戶"}
               <span aria-hidden="true">↗</span>
             </a>
             <a href="/platform" onClick={closeMobileMenu}>
-              {locale === "en" ? "Open platform" : "進入平台"}
+              {locale === "en" ? "Developer tools" : "開發工具"}
               <span aria-hidden="true">↗</span>
             </a>
             {mobileDestinations.map(([key, href]) => (
@@ -393,8 +400,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </a>
           <p>
             {locale === "en"
-              ? "Intelligence, ready to build on."
-              : "智慧就緒，讓創新即刻展開。"}
+              ? "AI models and GPU infrastructure for your applications."
+              : "為你的應用提供 AI 模型與 GPU 算力。"}
           </p>
           <a
             className="footer-contact-link"
@@ -407,6 +414,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
           {footerDestinationGroups.map((group) => (
             <nav aria-label={copy.footer[group.label]} key={group.label}>
               <h2>{copy.footer[group.label]}</h2>
+              {group.label === "product" && (
+                <a href={API_PLATFORM_LINKS.home}>{apiPlatformName}</a>
+              )}
               {group.destinations.map(([key, href]) => (
                 <a href={href} key={key}>
                   {footerDestinationLabel(copy, locale, key)}

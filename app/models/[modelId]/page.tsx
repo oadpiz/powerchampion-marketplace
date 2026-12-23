@@ -5,7 +5,7 @@ import { MODEL_CATALOG, MODEL_PAGE_ALIASES, MODEL_SEO_TITLES } from "../../../li
 import { JsonLd } from "../../../components/json-ld";
 import { metadataForPage } from "../../../lib/metadata";
 import { SITE_ORIGIN } from "../../../lib/seo";
-import { modelServiceJsonLd } from "../../../lib/structured-data";
+import { modelDescription, modelServiceJsonLd } from "../../../lib/structured-data";
 
 type ModelPageProps = { params: Promise<{ modelId: string }> };
 
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: ModelPageProps): Promise<Meta
   if (!model) return { title: "Model not found | Power Champion", robots: { index: false, follow: false } };
 
   const title = MODEL_SEO_TITLES[model.id] ?? `${model.name} — API, pricing & capabilities | Power Champion`;
-  return metadataForPage(`/models/${model.id}`, title, model.servingRole.en);
+  return metadataForPage(`/models/${model.id}`, title, modelDescription(model));
 }
 
 export default async function ModelPage({ params }: ModelPageProps) {

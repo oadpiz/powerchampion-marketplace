@@ -83,8 +83,9 @@ describe("SiteShell", () => {
         link.getAttribute("href"),
       ]);
     expect(englishMobile).toEqual([
+      ["AI API platform", "https://www.power-champion.ai/"],
       ["My account", "/account"],
-      ["Open platform", "/platform"],
+      ["Developer tools", "/platform"],
       ...englishPrimary,
       ["Deployment review", "/contact"],
     ]);
@@ -115,8 +116,9 @@ describe("SiteShell", () => {
           link.getAttribute("href"),
         ]),
     ).toEqual([
+      ["AI API 平台", "https://www.power-champion.ai/"],
       ["我的帳戶", "/account"],
-      ["進入平台", "/platform"],
+      ["開發工具", "/platform"],
       ...chinesePrimary,
       ["部署審查", "/contact"],
     ]);
@@ -183,7 +185,7 @@ describe("SiteShell", () => {
       within(footer).getByRole("button", { name: "繁中" }),
     ).toBeInTheDocument();
     expect(
-      within(footer).getByText("Intelligence, ready to build on."),
+      within(footer).getByText("AI models and GPU infrastructure for your applications."),
     ).toBeVisible();
     expect(
       within(footer).getByText("Power Champion Investment Limited"),
@@ -225,7 +227,7 @@ describe("SiteShell", () => {
     ).toBeInTheDocument();
     expect(
       within(screen.getByRole("contentinfo", { name: "頁尾" })).getByText(
-        "智慧就緒，讓創新即刻展開。",
+        "為你的應用提供 AI 模型與 GPU 算力。",
       ),
     ).toBeVisible();
     expect(

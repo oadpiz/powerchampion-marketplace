@@ -1,6 +1,7 @@
 /** Public URL and indexation rules shared by page metadata and the edge entry. */
 export const SITE_ORIGIN = "https://powerchampion.ai";
-export const SOCIAL_IMAGE = `${SITE_ORIGIN}/og-platform.png`;
+// Fingerprinted so link previews refresh when the image changes.
+export const SOCIAL_IMAGE = `${SITE_ORIGIN}/og-platform.png?v=42db3994`;
 export const INTERNATIONAL_LOCALES = ["zh-Hant", "ja", "ko"] as const;
 export type InternationalLocale = (typeof INTERNATIONAL_LOCALES)[number];
 export const LOCALIZED_SECTIONS = ["/", "/models", "/pricing", "/infrastructure", "/company", "/agent-platform"] as const;

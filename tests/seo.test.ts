@@ -71,7 +71,7 @@ describe("Localized search metadata", () => {
   });
 
   it("keeps the brand homepage canonical and the chat tool independently scoped", () => {
-    expect(metadataForRoute("/").title).toBe("Power Champion — One API. Every possibility.");
+    expect(metadataForRoute("/").title).toBe("AI Model API Platform: Claude, GPT, Gemini | Power Champion");
     expect(metadataForRoute("/").alternates?.languages).toEqual(languageAlternates("/"));
     expect(metadataForRoute("/").alternates?.canonical).toBe(`${SITE_ORIGIN}/`);
     expect(metadataForRoute("/solutions").alternates?.canonical).toBe(`${SITE_ORIGIN}/`);

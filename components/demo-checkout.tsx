@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { API_PLATFORM_LINKS } from "../lib/api-platform";
 import { useLocale } from "./locale-provider";
 import { useModalIsolation } from "./use-modal-isolation";
 
@@ -33,7 +34,9 @@ export function LaunchAccessDialog({ open }: { initialInterest?: AccessInterestI
   const text = locale === "en" ? {
     eyebrow: "API access",
     title: "Get your API key",
-    lead: "Keys are issued per customer with prepaid balance. Tell us what you plan to build and we will set you up.",
+    lead: "This key is for the open models we host ourselves. Keys are issued per customer with prepaid balance.",
+    platformHint: "Looking for Claude, GPT or Gemini?",
+    platformLink: "Sign up on the AI API platform",
     stepsTitle: "How access works",
     steps: [
       { title: "Request a key", detail: "Email us with your intended use case. We reply with your key and top-up instructions." },
@@ -48,7 +51,9 @@ export function LaunchAccessDialog({ open }: { initialInterest?: AccessInterestI
   } : {
     eyebrow: "API 存取",
     title: "取得你的 API Key",
-    lead: "Keys 以客戶為單位發放，採預付儲值制。告訴我們你打算建造什麼，我們會為你設定。",
+    lead: "這把金鑰用於本站自行託管的開放模型，以客戶為單位發放，採預付儲值制。",
+    platformHint: "想用 Claude、GPT 或 Gemini？",
+    platformLink: "到 AI API 平台註冊",
     stepsTitle: "存取流程",
     steps: [
       { title: "申請 Key", detail: "Email 告知你的使用情境，我們會回覆 Key 與儲值說明。" },
@@ -139,6 +144,7 @@ export function LaunchAccessDialog({ open }: { initialInterest?: AccessInterestI
           <button aria-label={text.close} className="checkout-close" onClick={close} ref={closeRef} type="button">×</button>
         </div>
         <p className="access-lead">{text.lead}</p>
+        <p className="access-lead access-platform">{text.platformHint} <a href={API_PLATFORM_LINKS.signUp}>{text.platformLink}</a></p>
         <div className="access-steps">
           <h3>{text.stepsTitle}</h3>
           <ol>

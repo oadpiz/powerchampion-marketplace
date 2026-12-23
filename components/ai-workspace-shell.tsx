@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { useLocale } from "./locale-provider";
 
-function BrandMark() { return <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="m8 24 4-8h4l-4 8H8Zm7 0 7-14h4l-7 14h-4Zm7 0 5-10h4l-5 10h-4Z" fill="#191817"/></svg>; }
+function BrandMark() { return <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="m8 24 4-8h4l-4 8H8Zm7 0 7-14h4l-7 14h-4Zm7 0 5-10h4l-5 10h-4Z" fill="#050509"/></svg>; }
 
 export function isAiWorkspacePath(path: string) {
   return path === "/chat" || path === "/agents" || path === "/agents/build";

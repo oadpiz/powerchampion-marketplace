@@ -19,12 +19,15 @@ describe("model and infrastructure journeys", () => {
       </LocaleProvider>,
     );
     const closing = screen.getByRole("region", {
-      name: "Let’s build what’s next.",
+      name: "Connect today",
     });
     await user.click(
-      within(closing).getByRole("button", { name: "Get API access" }),
+      within(closing).getByRole("button", { name: "Get hosted model access" }),
     );
     expect(onAccess).toHaveBeenCalledOnce();
+    expect(
+      within(closing).getByRole("link", { name: "Go to the API platform" }),
+    ).toHaveAttribute("href", "https://www.power-champion.ai/");
     expect(
       within(closing).getByRole("link", { name: "Talk to our team" }),
     ).toHaveAttribute("href", "/contact");

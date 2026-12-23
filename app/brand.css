@@ -1,16 +1,16 @@
 /* Power Champion: one visual language for model services and infrastructure. */
 :root {
-  --pc-ground: #111113;
-  --pc-panel: #19191c;
-  --pc-raised: #222225;
-  --pc-ink: #eeebe5;
-  --pc-muted: #aaa69e;
-  --pc-subtle: #89857e;
-  --pc-line: #343438;
-  --pc-line-strong: #5e584e;
-  --pc-accent: #c2aa7d;
-  --pc-accent-hover: #d5c39f;
-  --pc-on-accent: #191817;
+  --pc-ground: #050509;
+  --pc-panel: #0f0f18;
+  --pc-raised: #181726;
+  --pc-ink: #f4f5fb;
+  --pc-muted: #b4b5ca;
+  --pc-subtle: #9091ac;
+  --pc-line: #2b2b3d;
+  --pc-line-strong: #5c5b7c;
+  --pc-accent: #7fdcff;
+  --pc-accent-hover: #b5ebff;
+  --pc-on-accent: #050509;
   --surface-product: var(--pc-ground);
   --surface-product-raised: var(--pc-panel);
   --surface-trust: var(--pc-ground);
@@ -63,10 +63,10 @@ body {
   color-scheme: dark;
 }
 button, a, input, select, textarea {
-  -webkit-tap-highlight-color: rgb(194 170 125 / 14%);
+  -webkit-tap-highlight-color: rgb(134 176 255 / 14%);
 }
 ::selection {
-  background: #c2aa7d40;
+  background: #7fdcff40;
   color: var(--pc-ink);
 }
 .sr-only {
@@ -85,10 +85,7 @@ button, a, input, select, textarea {
   background: var(--pc-ground);
   color: var(--pc-ink);
 }
-.unified-home h1,
-.unified-home h2,
-.unified-home h3,
-.unified-home p {
+:where(.unified-home h1, .unified-home h2, .unified-home h3, .unified-home p) {
   margin: 0;
 }
 .unified-home button,
@@ -110,7 +107,7 @@ button, a, input, select, textarea {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
   letter-spacing: 0.14em;
   font-weight: 600;
@@ -118,7 +115,7 @@ button, a, input, select, textarea {
 .pc-section-number {
   color: var(--pc-subtle);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0;
   margin-right: 3px;
 }
@@ -127,7 +124,7 @@ button, a, input, select, textarea {
   height: 7px;
   border-radius: 50%;
   background: var(--pc-accent);
-  box-shadow: 0 0 0 4px #c2aa7d18;
+  box-shadow: 0 0 0 4px #7fdcff18;
 }
 .pc-hero {
   position: relative;
@@ -181,9 +178,9 @@ button, a, input, select, textarea {
 }
 .pc-hero-copy h1 span {
   color: var(--pc-accent);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   padding-right: .08em;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   letter-spacing: -0.065em;
 }
@@ -242,7 +239,7 @@ button, a, input, select, textarea {
   display: flex;
   gap: 20px;
   color: var(--pc-muted);
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 24px;
 }
 .pc-hero-notes span {
@@ -262,7 +259,7 @@ button, a, input, select, textarea {
   right: 6%;
   bottom: 103px;
   padding: 15px 20px;
-  background: #19191ceb;
+  background: #0f0f18eb;
   backdrop-filter: blur(10px);
   border: 1px solid var(--pc-line);
   border-radius: 7px;
@@ -281,7 +278,7 @@ button, a, input, select, textarea {
 }
 .pc-art-label div > span {
   display: block;
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   color: var(--pc-muted);
 }
@@ -291,7 +288,7 @@ button, a, input, select, textarea {
   display: flex;
   gap: 22px;
   align-items: center;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   color: var(--pc-muted);
 }
@@ -307,7 +304,7 @@ button, a, input, select, textarea {
 }
 .pc-model-families > p {
   color: var(--pc-muted);
-  font-size: 11px;
+  font-size: 12px;
   white-space: pre-line;
   line-height: 1.8;
   min-width: 190px;
@@ -326,7 +323,7 @@ button, a, input, select, textarea {
   font-weight: 600;
 }
 .pc-family-glm b {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.03em;
   margin-left: 8px;
   font-weight: 500;
@@ -342,7 +339,7 @@ button, a, input, select, textarea {
   font-weight: 800;
 }
 .pc-family-whisper {
-  font-family: Georgia, serif;
+  font-family: inherit;
   font-size: 26px;
   letter-spacing: -0.03em;
 }
@@ -452,7 +449,7 @@ button, a, input, select, textarea {
   color: var(--pc-accent);
 }
 .pc-model-category {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.09em;
   color: var(--pc-muted);
 }
@@ -478,7 +475,7 @@ button, a, input, select, textarea {
   gap: 3px;
 }
 .pc-model-card-bottom > span {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--pc-muted);
 }
 .pc-model-card-bottom strong {
@@ -505,7 +502,7 @@ button, a, input, select, textarea {
   margin-top: 21px;
   gap: 20px;
   color: var(--pc-muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 .pc-models-footnote a {
   display: inline-flex;
@@ -549,7 +546,7 @@ button, a, input, select, textarea {
 }
 .pc-benefit-top > span:last-child {
   color: var(--pc-subtle);
-  font-size: 10px;
+  font-size: 12px;
   font-family: var(--font-geist-mono), monospace;
 }
 .pc-benefit-icon {
@@ -579,7 +576,7 @@ button, a, input, select, textarea {
   font-size: 53px;
 }
 .unified-home h2 em {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: inherit;
   font-weight: 400;
   color: var(--pc-accent);
 }
@@ -611,7 +608,7 @@ button, a, input, select, textarea {
   display: grid;
   place-items: center;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
 }
 .pc-code-window {
   min-width: 0;
@@ -627,7 +624,7 @@ button, a, input, select, textarea {
   justify-content: space-between;
   padding: 13px 20px;
   align-items: center;
-  border-bottom: 1px solid #343438;
+  border-bottom: 1px solid #2b2b3d;
   background: var(--pc-panel);
 }
 .pc-code-toolbar > div {
@@ -639,7 +636,7 @@ button, a, input, select, textarea {
   color: var(--pc-muted);
   padding: 6px 0;
   border: 0;
-  font-size: 11px;
+  font-size: 12px;
 }
 .pc-code-toolbar button[aria-pressed="true"] {
   color: var(--pc-ink);
@@ -647,14 +644,14 @@ button, a, input, select, textarea {
 }
 .pc-code-toolbar .pc-copy-button {
   color: var(--pc-ink);
-  font-size: 10px;
+  font-size: 12px;
 }
 .pc-code-window pre {
   margin: 0;
   padding: 22px 23px;
   overflow-x: auto;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 2;
   background: transparent;
   color: var(--pc-ink);
@@ -667,7 +664,7 @@ button, a, input, select, textarea {
   user-select: none;
 }
 .pc-code-string {
-  color: #d1c5a9;
+  color: #7bdcff;
 }
 .pc-code-keyword {
   color: var(--pc-ink);
@@ -676,9 +673,9 @@ button, a, input, select, textarea {
   display: flex;
   gap: 10px;
   padding: 14px 20px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--pc-muted);
-  border-top: 1px solid #343438;
+  border-top: 1px solid #2b2b3d;
 }
 .pc-infrastructure {
   background: var(--pc-panel);
@@ -719,7 +716,7 @@ button, a, input, select, textarea {
 }
 .pc-infra-tags span {
   padding: 5px 10px;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--pc-ink);
   border: 1px solid var(--pc-line);
   border-radius: 3px;
@@ -733,7 +730,7 @@ button, a, input, select, textarea {
   background: var(--pc-accent-hover);
 }
 .pc-infra-small {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--pc-muted);
   margin-top: 16px !important;
 }
@@ -746,7 +743,7 @@ button, a, input, select, textarea {
   align-items: center;
   justify-content: space-between;
   letter-spacing: 0.12em;
-  font-size: 8px;
+  font-size: 12px;
   color: var(--pc-muted);
   border-bottom: 1px solid var(--pc-line);
   padding-bottom: 13px;
@@ -782,7 +779,7 @@ button, a, input, select, textarea {
   display: flex;
   justify-content: space-between;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 7px;
+  font-size: 12px;
   color: var(--pc-muted);
   padding-bottom: 16px;
 }
@@ -829,7 +826,7 @@ button, a, input, select, textarea {
   box-shadow: 0 0 5px var(--pc-accent);
 }
 .pc-rack-base {
-  font-size: 5px;
+  font-size: 12px;
   letter-spacing: 0.15em;
   color: var(--pc-muted);
   padding-block: 18px 4px;
@@ -841,7 +838,7 @@ button, a, input, select, textarea {
   border-top: 1px solid var(--pc-line);
   padding-top: 16px;
   color: var(--pc-muted);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.1em;
 }
 .pc-company {
@@ -867,7 +864,7 @@ button, a, input, select, textarea {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   color: var(--pc-muted);
 }
@@ -926,7 +923,7 @@ button, a, input, select, textarea {
 }
 .pc-final-cta .pc-overline {
   justify-content: center;
-  font-size: 9px;
+  font-size: 12px;
 }
 .pc-final-cta h2 {
   margin-top: 20px;
@@ -1058,7 +1055,7 @@ textarea::placeholder { color: var(--pc-subtle); opacity: 1; }
 .model-usage-fill.llama { background: var(--pc-accent); }
 .model-usage-track { background: var(--pc-line); }
 .usage-chart > span {
-  background: linear-gradient(180deg, var(--pc-accent), #c2aa7d20);
+  background: linear-gradient(180deg, var(--pc-accent), #7fdcff20);
 }
 .code-sample-panel pre { color: var(--pc-ink); }
 .code-sample-panel .code-sample-actions {
@@ -1163,10 +1160,10 @@ textarea::placeholder { color: var(--pc-subtle); opacity: 1; }
     padding: 12px;
   }
   .pc-art-label strong {
-    font-size: 10px;
+    font-size: 12px;
   }
   .pc-art-label div > span {
-    font-size: 7px;
+    font-size: 12px;
   }
   .pc-art-label-icon {
     font-size: 26px;
@@ -1228,7 +1225,7 @@ textarea::placeholder { color: var(--pc-subtle); opacity: 1; }
     height: 21px;
   }
   .pc-rack-caption {
-    font-size: 6px;
+    font-size: 12px;
   }
   .pc-company {
     gap: 35px;
@@ -1254,7 +1251,7 @@ textarea::placeholder { color: var(--pc-subtle); opacity: 1; }
     padding-block: 64px;
   }
   .pc-overline {
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 0.12em;
   }
   .pc-hero {
@@ -1311,7 +1308,7 @@ textarea::placeholder { color: var(--pc-subtle); opacity: 1; }
     gap: 9px;
   }
   .pc-hero-notes {
-    font-size: 10px;
+    font-size: 12px;
     margin-top: 21px;
   }
   .pc-art-label {
@@ -1320,21 +1317,21 @@ textarea::placeholder { color: var(--pc-subtle); opacity: 1; }
     padding: 13px 17px;
   }
   .pc-art-label strong {
-    font-size: 11px;
+    font-size: 12px;
   }
   .pc-art-label div > span {
-    font-size: 7px;
+    font-size: 12px;
   }
   .pc-scroll-cue {
     bottom: 21px;
-    font-size: 8px;
+    font-size: 12px;
   }
   .pc-model-families {
     padding-block: 26px 30px;
     gap: 21px;
   }
   .pc-model-families > p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .pc-model-families > div {
     gap: 17px;
@@ -1345,7 +1342,7 @@ textarea::placeholder { color: var(--pc-subtle); opacity: 1; }
     font-size: 25px;
   }
   .pc-family-glm b {
-    font-size: 8px;
+    font-size: 12px;
     margin-left: 3px;
   }
   .pc-family-qwen {
@@ -1381,7 +1378,7 @@ textarea::placeholder { color: var(--pc-subtle); opacity: 1; }
     padding-bottom: 19px;
   }
   .pc-filter-bar button {
-    font-size: 10px;
+    font-size: 12px;
     padding: 8px 10px;
     min-height: 35px;
   }
@@ -1397,7 +1394,7 @@ textarea::placeholder { color: var(--pc-subtle); opacity: 1; }
     margin-bottom: 12px;
   }
   .pc-model-category {
-    font-size: 7px;
+    font-size: 12px;
     letter-spacing: 0.03em;
   }
   .unified-home .pc-model-card h3 {
@@ -1405,14 +1402,14 @@ textarea::placeholder { color: var(--pc-subtle); opacity: 1; }
     line-height: 1.3;
   }
   .pc-model-card > p {
-    font-size: 11px;
+    font-size: 12px;
     padding-bottom: 20px;
   }
   .pc-model-card-bottom {
     padding-block: 12px;
   }
   .pc-model-card-bottom > span {
-    font-size: 8px;
+    font-size: 12px;
   }
   .pc-model-card-bottom > span > span {
     display: block;
@@ -1427,7 +1424,7 @@ textarea::placeholder { color: var(--pc-subtle); opacity: 1; }
   .pc-models-footnote {
     flex-direction: column;
     gap: 10px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .pc-benefits-wrap .pc-section {
     padding-block: 55px;
@@ -1463,14 +1460,14 @@ textarea::placeholder { color: var(--pc-subtle); opacity: 1; }
     font-size: 42px;
   }
   .pc-code-window pre {
-    font-size: 8.5px;
+    font-size: 12px;
     padding: 20px 12px;
   }
   .pc-line-number {
     width: 22px;
   }
   .pc-code-note {
-    font-size: 8px;
+    font-size: 12px;
     padding: 14px;
   }
   .pc-code-toolbar {
@@ -1485,7 +1482,7 @@ textarea::placeholder { color: var(--pc-subtle); opacity: 1; }
     font-size: 39px;
   }
   .pc-infra-tags span {
-    font-size: 8px;
+    font-size: 12px;
   }
   .pc-rack-visual {
     max-width: 400px;
@@ -1502,7 +1499,7 @@ textarea::placeholder { color: var(--pc-subtle); opacity: 1; }
     height: 27px;
   }
   .pc-rack-caption {
-    font-size: 7px;
+    font-size: 12px;
   }
   .pc-company {
     grid-template-columns: 1fr;
@@ -1515,7 +1512,7 @@ textarea::placeholder { color: var(--pc-subtle); opacity: 1; }
     gap: 23px;
   }
   .pc-company-location {
-    font-size: 7px;
+    font-size: 12px;
   }
   .pc-faq {
     grid-template-columns: 1fr;
@@ -1553,19 +1550,19 @@ textarea::placeholder { color: var(--pc-subtle); opacity: 1; }
     font-size: 12px;
   }
   .pc-model-category {
-    font-size: 9px;
+    font-size: 12px;
   }
   .pc-model-card-bottom > span {
-    font-size: 9px;
+    font-size: 12px;
   }
   .pc-models-footnote {
-    font-size: 11px;
+    font-size: 12px;
   }
   .pc-code-window pre {
-    font-size: 11px;
+    font-size: 12px;
   }
   .pc-code-note {
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 

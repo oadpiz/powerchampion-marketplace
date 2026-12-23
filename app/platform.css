@@ -2,23 +2,6 @@
 .site-footer[hidden] {
   display: none;
 }
-.platform-entry-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--focus);
-  font-size: 12px;
-  white-space: nowrap;
-}
-.site-header:has(.platform-entry-link) .site-navigation {
-  gap: 20px;
-}
-.site-header:has(.platform-entry-link) {
-  gap: 24px;
-}
-.site-header:has(.platform-entry-link) .site-actions > .token-button {
-  display: none;
-}
 .site-shell-platform .site-header {
   width: calc(100% - 48px);
   min-height: 72px;
@@ -64,14 +47,14 @@
   border: 1px solid var(--line);
   border-radius: 7px;
   color: var(--focus);
-  font-family: Georgia, serif;
-  font-style: italic;
+  font-family: inherit;
+  font-style: normal;
   font-size: 20px;
 }
 .platform-workspace small {
   display: block;
   color: var(--muted);
-  font-size: 7px;
+  font-size: 12px;
   letter-spacing: 0.13em;
   font-weight: 400;
   margin-top: 5px;
@@ -81,7 +64,7 @@
 }
 .platform-nav-group > p {
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   margin: 0 12px 9px;
 }
@@ -103,7 +86,7 @@
   line-height: 1;
 }
 .platform-nav-group > a > small {
-  font-size: 8px;
+  font-size: 12px;
   border: 1px solid var(--line);
   border-radius: 3px;
   padding: 1px 4px;
@@ -115,7 +98,7 @@
 }
 .platform-nav-group > a[aria-current="page"] {
   color: var(--focus);
-  background: #c2aa7d10;
+  background: #7fdcff10;
   box-shadow: inset 2px 0 var(--focus);
 }
 .platform-sidebar-bottom {
@@ -123,12 +106,12 @@
   padding: 24px 10px 0;
 }
 .platform-sidebar-bottom > p {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   margin: 0 0 7px;
 }
 .platform-sidebar-bottom > a {
-  font-size: 10px;
+  font-size: 12px;
   display: flex;
   justify-content: space-between;
   gap: 8px;
@@ -137,7 +120,7 @@
   display: flex;
   gap: 12px;
   padding-top: 24px;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
   flex-wrap: wrap;
 }
@@ -158,7 +141,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 11px;
+  font-size: 12px;
   margin: 0;
   color: var(--muted);
 }
@@ -171,7 +154,7 @@
   gap: 15px;
   align-items: center;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
   border: 0;
   background: none;
@@ -182,7 +165,7 @@
   color: var(--focus);
 }
 .platform-copy-error {
-  font-size: 10px;
+  font-size: 12px;
   color: #e8b48e;
 }
 .platform-mobile-nav {
@@ -206,7 +189,7 @@
 }
 .platform-eyebrow {
   margin: 0 0 14px;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--focus);
   letter-spacing: 0.12em;
 }
@@ -227,7 +210,7 @@
 }
 .platform-page-heading > button {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: 12px;
 }
 .platform-overview-summary {
   display: grid;
@@ -247,7 +230,7 @@
 }
 .platform-overview-summary > div > span {
   color: var(--muted);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.12em;
 }
 .platform-overview-summary strong {
@@ -261,14 +244,14 @@
   padding-top: 13px;
 }
 .platform-overview-summary strong small {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
   color: var(--muted);
 }
 .platform-overview-summary p {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   margin: 10px 0 0;
   line-height: 1.8;
 }
@@ -316,7 +299,7 @@
 }
 .platform-section-title > span,
 .platform-section-title > a {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
 }
 .platform-tool-grid {
@@ -347,14 +330,14 @@
   place-items: center;
   width: 33px;
   height: 33px;
-  background: #c2aa7d0c;
-  border: 1px solid #c2aa7d30;
+  background: #7fdcff0c;
+  border: 1px solid #7fdcff30;
   border-radius: 5px;
   font-size: 21px;
   color: var(--focus);
 }
 .platform-tool-card small {
-  font-size: 9px;
+  font-size: 12px;
   font-family: var(--font-geist-mono), monospace;
   color: var(--muted);
 }
@@ -368,7 +351,7 @@
 }
 .platform-tool-card p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.8;
   margin: 0 0 24px;
   flex: 1;
@@ -378,7 +361,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
 }
 .platform-tool-card > strong span {
@@ -413,7 +396,7 @@
 }
 .platform-model-list small {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
   line-height: 1.8;
   padding-top: 4px;
@@ -446,13 +429,13 @@
   margin: 0 0 24px;
 }
 .platform-balance-prompt .pc-button {
-  font-size: 11px;
+  font-size: 12px;
   min-height: 42px;
 }
 .platform-balance-prompt .pc-link {
   display: flex;
   margin-top: 19px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .platform-content > main:not(.platform-page) {
   width: 100%;
@@ -491,7 +474,7 @@
   margin-top: 0;
 }
 .platform-note {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.9;
   color: var(--muted);
   margin: 23px 0;
@@ -525,7 +508,7 @@
 .comparison-selectors label,
 .comparison-inputs label {
   min-width: 0;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 .comparison-selectors select,
@@ -560,7 +543,7 @@
   margin: 0 0 9px;
 }
 .comparison-workload p {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   line-height: 1.8;
   margin: 0;
@@ -600,7 +583,7 @@
 .comparison-table th:first-child {
   width: 170px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 .comparison-table thead th {
   background: var(--surface);
@@ -619,11 +602,11 @@
   display: block;
   margin-top: 8px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.8;
 }
 .comparison-estimate {
-  background: #c2aa7d05;
+  background: #7fdcff05;
 }
 .comparison-estimate strong {
   font-size: 32px;
@@ -636,11 +619,11 @@
 }
 .comparison-unavailable {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 .comparison-invalid {
   color: #eca698;
-  font-size: 11px;
+  font-size: 12px;
 }
 .platform-empty-state {
   text-align: center;
@@ -690,7 +673,7 @@
 .pc-platform-paths small {
   display: block;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   margin-top: 5px;
 }
 @media (max-width: 1200px) {
@@ -742,7 +725,7 @@
   }
   .platform-mobile-nav > span {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 12px;
   }
   .platform-mobile-nav select {
     padding: 9px 12px;
@@ -768,9 +751,6 @@
   }
 }
 @media (max-width: 580px) {
-  .site-header:has(.platform-entry-link) .platform-entry-link {
-    display: none;
-  }
   .platform-page,
   .platform-content > main:not(.platform-page) {
     padding: 30px 20px 50px;
@@ -780,10 +760,10 @@
     gap: 13px;
   }
   .platform-toolbar > p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .platform-endpoint-copy {
-    font-size: 8px;
+    font-size: 12px;
     gap: 8px;
   }
   .platform-mobile-nav {
@@ -820,16 +800,16 @@
     margin-bottom: 20px;
   }
   .platform-tool-card p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .platform-tool-card > strong {
-    font-size: 9px;
+    font-size: 12px;
   }
   .platform-section-title h2 {
     font-size: 17px;
   }
   .platform-section-title > span {
-    font-size: 8px;
+    font-size: 12px;
   }
   .platform-model-list > a {
     gap: 10px;
@@ -838,7 +818,7 @@
     font-size: 12px;
   }
   .platform-model-list small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .platform-balance-prompt {
     padding: 25px;
@@ -871,7 +851,7 @@
     grid-template-columns: 1fr 1fr;
   }
   .comparison-inputs label {
-    font-size: 9px;
+    font-size: 12px;
   }
   .comparison-table {
     min-width: 600px;
@@ -884,9 +864,9 @@
   }
   .pc-platform-paths > a {
     padding: 21px 15px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .pc-platform-paths small {
-    font-size: 8px;
+    font-size: 12px;
   }
 }

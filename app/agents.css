@@ -35,7 +35,7 @@
   color: var(--focus);
 }
 .agents-page .agents-eyebrow {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--focus);
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -70,15 +70,15 @@
   padding: 12px 19px;
   border: 1px solid var(--focus);
   background: var(--focus);
-  color: #191817;
+  color: #050509;
   font-weight: 550;
   font-size: 12px;
   cursor: pointer;
 }
 .agents-page .agents-button:hover {
-  color: #191817;
-  background: #d5c39f;
-  border-color: #d5c39f;
+  color: #050509;
+  background: #b5ebff;
+  border-color: #b5ebff;
 }
 .agents-text-link {
   background: transparent;
@@ -135,7 +135,7 @@
 }
 .agents-flow-node > span {
   color: var(--focus);
-  font-size: 10px;
+  font-size: 12px;
   font-family: var(--font-geist-mono), monospace;
 }
 .agents-flow-result {
@@ -159,7 +159,7 @@
   padding: 36px;
   margin-block: 36px;
   border: 1px solid var(--line);
-  background: linear-gradient(115deg, rgba(194, 170, 125, 0.06), transparent 70%);
+  background: linear-gradient(115deg, rgba(134, 176, 255, 0.06), transparent 70%);
 }
 .agents-task-entry .agents-eyebrow {
   margin-bottom: 15px;
@@ -193,7 +193,7 @@
 .agents-task-steps span {
   color: var(--focus);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
 }
 .agents-gallery-section {
   padding-block: 65px;
@@ -256,7 +256,7 @@
   gap: 8px;
 }
 .agents-filters button {
-  font-size: 11px;
+  font-size: 12px;
   padding: 8px 13px;
   background: transparent;
   border: 1px solid var(--line);
@@ -267,10 +267,10 @@
 .agents-filters button[aria-pressed="true"] {
   color: var(--ink);
   background: var(--surface-raised);
-  border-color: #6c6150;
+  border-color: #4c4b72;
 }
 .agents-result-count {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   flex-shrink: 0;
 }
@@ -292,7 +292,7 @@
   margin-bottom: 25px;
 }
 .agents-card-heading > span:last-child {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
 }
 .agents-card-icon {
@@ -302,7 +302,7 @@
   place-items: center;
   font-size: 28px;
   color: var(--focus);
-  border: 1px solid #5d5547;
+  border: 1px solid #47465d;
   background: var(--ground);
   border-radius: 9px;
 }
@@ -323,7 +323,7 @@
   list-style: none;
 }
 .agents-tags li {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
   border: 1px solid var(--line);
   border-radius: 3px;
@@ -332,17 +332,17 @@
 .agents-starter {
   padding: 16px 18px;
   background: var(--ground);
-  border-left: 2px solid #6e6250;
+  border-left: 2px solid #4c4b73;
   min-height: 116px;
 }
 .agents-starter > span {
   display: block;
   color: var(--focus);
-  font-size: 9px;
+  font-size: 12px;
   margin-bottom: 8px;
 }
 .agents-starter p {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -355,13 +355,13 @@
 }
 .agents-instructions summary {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
   padding-block: 8px;
 }
 .agents-instructions p {
   padding-top: 10px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .agents-card-actions {
   display: flex;
@@ -379,7 +379,7 @@
   flex: 1;
 }
 .agents-boundary {
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 23px !important;
   max-width: 900px;
 }
@@ -451,7 +451,7 @@
 .agents-process li > span {
   display: block;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--focus);
   margin-bottom: 22px;
 }
@@ -460,7 +460,7 @@
   margin-bottom: 15px;
 }
 .agents-process p {
-  font-size: 11px;
+  font-size: 12px;
 }
 .agents-brief {
   display: grid;
@@ -498,7 +498,7 @@
 }
 .agents-brief-form label > span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
 }
 .agents-brief-form :is(input, textarea),
 .agents-draft > textarea {
@@ -508,7 +508,7 @@
   width: 100%;
   min-width: 0;
   background: var(--surface);
-  border: 1px solid #4b4945;
+  border: 1px solid #222235;
   color: var(--ink);
   border-radius: 3px;
   font-size: 12px;
@@ -531,7 +531,7 @@
   background: var(--surface);
 }
 .agents-draft > p {
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 14px;
 }
 .agents-draft > textarea {
@@ -658,12 +658,12 @@
     gap: 14px;
   }
   .agents-flow-top {
-    font-size: 11px;
+    font-size: 12px;
     gap: 10px;
   }
   .agents-flow-node,
   .agents-flow-result {
-    font-size: 10px;
+    font-size: 12px;
     gap: 10px;
   }
   .agents-filter-row {
@@ -675,7 +675,7 @@
     gap: 7px;
   }
   .agents-filters button {
-    font-size: 10px;
+    font-size: 12px;
     padding: 8px 10px;
   }
   .agents-card-grid {
@@ -801,8 +801,8 @@
   white-space: nowrap;
 }
 .agents-roadmap-list li[data-state="shipped"] .agents-roadmap-state {
-  background: rgba(200, 171, 122, 0.18);
-  color: var(--pc-champagne, #c8ab7a);
+  background: rgba(134, 176, 255, 0.18);
+  color: var(--pc-champagne, #7fdcff);
 }
 .agents-roadmap-list li[data-state="building"] .agents-roadmap-state {
   background: rgba(255, 255, 255, 0.08);

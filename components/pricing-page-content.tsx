@@ -3,6 +3,7 @@
 import { MODEL_CATALOG } from "../lib/models";
 import { CREDIT_PACKS, type CreditPack } from "../lib/pricing";
 import { openLaunchAccess } from "./demo-checkout";
+import { ApiPlatformNotice } from "./api-platform-notice";
 import { useLocale } from "./locale-provider";
 import { PricingCalculator } from "./pricing-calculator";
 
@@ -35,6 +36,8 @@ export function PricingPageContent() {
         <p>{copy.pricing.lead}</p>
         <p className="pricing-notice">{copy.pricing.demoNotice}</p>
       </section>
+
+      <ApiPlatformNotice language={locale === "en" ? "en" : "zh-Hant"} />
 
       <section aria-labelledby="planning-packages-title" className="pricing-packs">
         <div className="pricing-block-heading">

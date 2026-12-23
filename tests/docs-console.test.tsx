@@ -78,7 +78,7 @@ describe("CodeSamples", () => {
 
   it("has truthful docs metadata", () => {
     expect(docsMetadata).toMatchObject({
-      title: "Documentation | Power Champion",
+      title: "OpenAI-Compatible API Quick Start and Docs | Power Champion",
       description: "Quick start for the OpenAI-compatible API at b300.powerchampion.ai — cURL, Python, and JavaScript examples.",
     });
   });

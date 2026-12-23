@@ -141,7 +141,7 @@ export function PlatformFrame({
           </span>
           <span>
             Power Champion
-            <small>{zh ? "模型開發平台" : "MODEL PLATFORM"}</small>
+            <small>{zh ? "開發工具" : "Developer tools"}</small>
           </span>
         </a>
         <nav aria-label={zh ? "平台功能" : "Platform navigation"}>
@@ -151,10 +151,10 @@ export function PlatformFrame({
                 {group === "build"
                   ? zh
                     ? "探索與開發"
-                    : "BUILD"
+                    : "Build"
                   : zh
                     ? "管理與支援"
-                    : "MANAGE"}
+                    : "Manage"}
               </p>
               {destinations
                 .filter(

@@ -4,7 +4,7 @@ import { InternationalSite } from "../../../components/international-site";
 import { JsonLd } from "../../../components/json-ld";
 import { HOME_COPY } from "../../../lib/home-copy";
 import { agentPlatformCopy } from "../../../lib/agent-platform-copy";
-import { faqPageJsonLd } from "../../../lib/structured-data";
+import { breadcrumbJsonLd, faqPageJsonLd } from "../../../lib/structured-data";
 import { INTERNATIONAL_CONTENT } from "../../../lib/international-content";
 import {
   getInternationalRoute,
@@ -12,7 +12,7 @@ import {
   INTERNATIONAL_LANGUAGES,
   INTERNATIONAL_SECTIONS,
 } from "../../../lib/languages";
-import { metadataForLocalizedPage } from "../../../lib/metadata";
+import { LOCALIZED_METADATA, metadataForLocalizedPage } from "../../../lib/metadata";
 import { pickFeaturedTextModel } from "../../../lib/featured-model";
 import { fetchGatewayStatus, type GatewayStatus } from "../../../lib/gateway-status";
 
@@ -77,13 +77,13 @@ export async function generateMetadata({
   searchParams,
 }: PageProps): Promise<Metadata> {
   const { language, section } = await resolvePage(params, searchParams);
-  const page = INTERNATIONAL_CONTENT[language].pages[section];
-  return metadataForLocalizedPage(
-    language,
-    section === "" ? "/" : `/${section}`,
-    `${page.title} | Power Champion`,
-    page.description,
-  );
+  if (section === "agent-platform") {
+    const page = INTERNATIONAL_CONTENT[language].pages[section];
+    return metadataForLocalizedPage(language, "/agent-platform", `${page.title} | Power Champion`, page.description);
+  }
+  const path = section === "" ? "/" : (`/${section}` as const);
+  const { title, description } = LOCALIZED_METADATA[language][path];
+  return metadataForLocalizedPage(language, path, title, description);
 }
 
 export default async function InternationalPage({
@@ -109,6 +109,9 @@ export default async function InternationalPage({
   return (
     <>
       {faq ? <JsonLd data={faq} /> : null}
+      {route.section === "" ? null : (
+        <JsonLd data={breadcrumbJsonLd(`/${route.language}`, `/${route.language}/${route.section}`, INTERNATIONAL_CONTENT[route.language].pages[route.section].title)} />
+      )}
       <InternationalSite {...route} featuredTextModelId={featuredTextModelId} />
     </>
   );

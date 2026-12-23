@@ -1,5 +1,7 @@
 import { InfrastructureContent } from "../../components/infrastructure-content";
 import { fetchGatewayStatus, type GatewayStatus } from "../../lib/gateway-status";
+import { JsonLd } from "../../components/json-ld";
+import { breadcrumbJsonLd } from "../../lib/structured-data";
 import { metadataForRoute } from "../../lib/metadata";
 
 export const metadata = metadataForRoute("/infrastructure");
@@ -15,5 +17,10 @@ export default async function InfrastructurePage() {
   } catch {
     gateway = null;
   }
-  return <InfrastructureContent gateway={gateway} />;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd("/", "/infrastructure", "GPU infrastructure")} />
+      <InfrastructureContent gateway={gateway} />
+    </>
+  );
 }
