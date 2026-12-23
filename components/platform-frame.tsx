@@ -101,7 +101,11 @@ const destinations = [
   },
 ] as const;
 
+/** The catalog and price pages are public pages with their own full-width layout. */
+const PUBLIC_PAGES = ["/models", "/pricing"];
+
 export function isPlatformPath(pathname: string) {
+  if (PUBLIC_PAGES.includes(pathname)) return false;
   return destinations.some(
     ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
   );

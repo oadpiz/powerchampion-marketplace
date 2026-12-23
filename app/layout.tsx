@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 import { LocaleProvider } from "../components/locale-provider";
-import { LaunchAccessDialog } from "../components/demo-checkout";
 import { PageMotion } from "../components/page-motion";
 import { SiteShell } from "../components/site-shell";
 import { BEACON_SRC, webAnalyticsToken } from "../lib/analytics";
@@ -26,11 +25,11 @@ import "./language-picker.css";
 import "./brand-experience.css";
 import "./tasks.css";
 import "./agent-showcase.css";
-import "./agent-platform.css";
 import "./admin.css";
 import "./studio.css";
 import "./seo-content.css";
 import "./home.css";
+import "./pages.css";
 import "./refresh.css";
 
 const geistSans = Geist({
@@ -72,7 +71,7 @@ const ORGANIZATION_JSON_LD = {
   logo: `${SITE_ORIGIN}/favicon.png`,
   email: COMPANY_CONTENT.en.contact.email,
   telephone: COMPANY_CONTENT.en.contact.phone,
-  description: "One API for leading AI models, hosted open-model APIs and dedicated GPU infrastructure.",
+  description: "Dedicated GPU infrastructure, custom AI agents, and an API platform for leading AI models.",
 };
 
 const WEBSITE_JSON_LD = {
@@ -85,19 +84,6 @@ const WEBSITE_JSON_LD = {
   inLanguage: ["en", "zh-Hant", "ja", "ko"],
 };
 
-const SERVICE_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "WebAPI",
-  "@id": `${SITE_ORIGIN}/#api`,
-  name: "Power Champion API",
-  description:
-    "OpenAI-compatible API for leading open AI models. Prepaid balance, one key, pay per use.",
-  url: "https://powerchampion.ai",
-  documentation: "https://powerchampion.ai/docs",
-  termsOfService: "https://powerchampion.ai/terms",
-  provider: { "@id": `${SITE_ORIGIN}/#organization` },
-};
-
 function StructuredData() {
   return (
     <script
@@ -106,7 +92,6 @@ function StructuredData() {
         __html: JSON.stringify([
           ORGANIZATION_JSON_LD,
           WEBSITE_JSON_LD,
-          SERVICE_JSON_LD,
         ]).replace(/</g, "\\u003c"),
       }}
     />
@@ -134,7 +119,6 @@ export default async function RootLayout({
         <LocaleProvider>
           <PageMotion />
           <SiteShell>{children}</SiteShell>
-          <LaunchAccessDialog />
         </LocaleProvider>
         {analytics ? (
           <script

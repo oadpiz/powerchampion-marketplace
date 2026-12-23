@@ -9,21 +9,12 @@ import type { HomeLanguage } from "../lib/home-copy";
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Agent platform product page", () => {
-  it("offers real task, builder, gallery and enterprise destinations with the access requirement", () => {
+  it("sends every enquiry to the contact page", () => {
     render(<AgentPlatformContent />);
     const copy = agentPlatformCopy.en;
-    const destinations = [
-      [copy.taskCta, "/tasks"],
-      [copy.buildCta, "/agents/build"],
-      [copy.galleryCta, "/agents"],
-      [copy.contactCta, "/contact"],
-    ];
-    for (const [name, destination] of destinations) {
-      for (const link of screen.getAllByRole("link", { name })) {
-        expect(link).toHaveAttribute("href", destination);
-      }
-    }
-    expect(screen.getAllByText(copy.requirement)).toHaveLength(2);
+    const enquiries = screen.getAllByRole("link", { name: copy.contactCta });
+    expect(enquiries.length).toBeGreaterThan(1);
+    for (const link of enquiries) expect(link).toHaveAttribute("href", "/contact");
     expect(screen.getByText(copy.heroVisual.label)).toBeVisible();
     const formats = screen.getByRole("list", { name: copy.fileLabel });
     expect(within(formats).getAllByRole("listitem").map((item) => item.textContent)).toEqual(["TXT", "MD", "CSV", "JSON", "DOCX"]);
@@ -37,8 +28,8 @@ describe("Agent platform product page", () => {
     render(<AgentPlatformContent />);
     const copy = agentPlatformCopy.en;
     await user.click(screen.getByRole("button", { name: copy.pause }));
-    expect(screen.getByRole("button", { name: copy.resume })).toHaveAttribute("aria-pressed", "true");
-    expect(document.querySelector(".ap-hero-figure")).toHaveAttribute("data-illustration-playing", "false");
+    expect(screen.getByRole("button", { name: copy.resume })).toBeVisible();
+    expect(document.querySelector(".pg-deliverable")).toHaveAttribute("data-illustration-playing", "false");
     await user.click(screen.getByRole("tab", { name: "Operations" }));
     await user.click(screen.getByText(copy.faqs[0].question));
     expect(screen.getByText(copy.faqs[0].answer)).toBeVisible();
@@ -50,7 +41,6 @@ describe("Agent platform product page", () => {
     const html = renderToString(<AgentPlatformContent language={language} />);
     expect(html).toContain(copy.title[0]);
     expect(html).toContain(copy.title[1]);
-    expect(html).toContain(copy.requirement);
     expect(html).toContain(copy.faqs[0].answer);
     expect(html).toContain('data-illustration-playing="false"');
     expect(html).not.toContain('opacity:0;');

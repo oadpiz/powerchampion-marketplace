@@ -62,9 +62,8 @@ describe("studio error text", () => {
 });
 
 describe("studio routing and headers", () => {
-  it("lets sign-in return to studio pages only", () => {
-    for (const path of ["/studio", "/studio/new", "/studio/credits", "/studio/p/p0123abc_-"]) expect(safeAccountReturn(path)).toBe(path);
-    for (const path of ["/studio/p/", "/studio/p/a/b", "/studio/x", "/studio/p/a%2F..", "//evil.example/studio"]) expect(safeAccountReturn(path)).toBe("/account");
+  it("never lets sign-in return to the closed studio pages", () => {
+    for (const path of ["/studio", "/studio/new", "/studio/p/p0123abc_-", "//evil.example/studio"]) expect(safeAccountReturn(path)).toBe("/admin");
   });
   it("marks studio pages private with a same-origin referrer policy", () => {
     expect(isPrivatePath("/studio/p/p1")).toBe(true);

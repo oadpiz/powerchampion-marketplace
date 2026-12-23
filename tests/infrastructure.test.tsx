@@ -8,7 +8,7 @@ import { InternationalSite } from "../components/international-site";
 
 describe("InfrastructureContent", () => {
   it("qualifies infrastructure figures beside the source-backed facts", () => {
-    render(<LocaleProvider><InfrastructureContent gateway={null} /></LocaleProvider>);
+    render(<LocaleProvider><InfrastructureContent /></LocaleProvider>);
     const capacity = screen.getByRole("region", { name: /Capacity context/i });
 
     expect(within(capacity).getByText("Approximately 3.1 MW")).toBeVisible();
@@ -21,7 +21,7 @@ describe("InfrastructureContent", () => {
   });
 
   it("presents useful configuration details before public capacity context", () => {
-    render(<LocaleProvider><InfrastructureContent gateway={null} /></LocaleProvider>);
+    render(<LocaleProvider><InfrastructureContent /></LocaleProvider>);
     const platforms = screen.getByRole("region", { name: "Choose a GPU platform for the job." });
     const capacity = screen.getByRole("region", { name: "Capacity context" });
     expect(platforms.compareDocumentPosition(capacity) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -31,15 +31,12 @@ describe("InfrastructureContent", () => {
     const inputs = screen.getByRole("region", { name: "Deployment review inputs" });
     expect(within(inputs).getAllByRole("term")).toHaveLength(6);
     expect(within(inputs).getByText(/target latency/)).toBeVisible();
-    const serving = screen.getByRole("heading", { name: "Serving controls" }).closest("li");
-    expect(serving).toHaveTextContent("Not verified");
-    expect(serving).toHaveAttribute("data-ready", "false");
   });
 
   it("changes planning questions and links to the corresponding translated infrastructure page", async () => {
     const user = userEvent.setup();
     window.history.replaceState({}, "", "/infrastructure");
-    const english = render(<LocaleProvider><SiteShell><InfrastructureContent gateway={null} /></SiteShell></LocaleProvider>);
+    const english = render(<LocaleProvider><SiteShell><InfrastructureContent /></SiteShell></LocaleProvider>);
     const training = screen.getByRole("button", { name: "Training & fine-tuning" });
     expect(screen.getByText("Which models and precision will you serve?")).toBeVisible();
     await user.click(training);
@@ -65,7 +62,7 @@ describe("InfrastructureContent", () => {
   });
 
   it("does not turn expected capacity into an ownership or deployment claim", () => {
-    render(<LocaleProvider><InfrastructureContent gateway={null} /></LocaleProvider>);
+    render(<LocaleProvider><InfrastructureContent /></LocaleProvider>);
 
     expect(document.body).not.toHaveTextContent(/we own|our data centre|deployed 3\.1 MW/i);
   });

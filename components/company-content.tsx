@@ -4,7 +4,7 @@ import {
   COMPANY_CONTENT,
   COMPANY_SOURCES,
 } from "../lib/company";
-import { MODEL_CATALOG } from "../lib/models";
+import { API_PLATFORM_LINKS } from "../lib/api-platform";
 import { SERVICE_CONTENT } from "../lib/service-content";
 import { useLocale } from "./locale-provider";
 
@@ -75,20 +75,16 @@ export function CompanyContent() {
           </div>
         </div>
         <div className="service-workload-grid">
-          {service.workloads.map((workload) => {
-            const models = MODEL_CATALOG.filter((model) => workload.modelIds.includes(model.id));
-            return (
+          {service.workloads.map((workload) => (
               <article aria-labelledby={`workload-${workload.id}`} className="service-workload" key={workload.id}>
                 <p className="service-audience">{workload.audience}</p>
                 <h3 id={`workload-${workload.id}`}>{workload.title}</h3>
                 <p>{workload.description}</p>
-                <h4>{service.modelLabel}</h4>
                 <ul className="service-model-links">
-                  {models.map((model) => <li key={model.id}><a href={`/models#${model.id}`}>{model.name}</a></li>)}
+                  <li><a href={workload.link.href}>{workload.link.label}</a></li>
                 </ul>
               </article>
-            );
-          })}
+          ))}
         </div>
         <div className="service-section-footnote">
           <p>{service.catalogNote}</p>
@@ -221,7 +217,7 @@ export function CompanyContent() {
             </div>
             <div>
               <dt>{content.contact.apiLabel}</dt>
-              <dd><a href="https://b300.powerchampion.ai">{content.contact.apiLink}</a></dd>
+              <dd><a href={API_PLATFORM_LINKS.home}>{content.contact.apiLink}</a></dd>
             </div>
           </dl>
         </div>

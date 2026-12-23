@@ -13,6 +13,7 @@ export const ADMIN_SECTIONS = [
   "credits",
   "studio",
   "audit",
+  "security",
 ] as const;
 
 export type AdminSection = (typeof ADMIN_SECTIONS)[number];

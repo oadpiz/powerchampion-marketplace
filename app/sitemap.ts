@@ -1,4 +1,3 @@
-import { MODEL_CATALOG } from "../lib/models";
 import { SITE_ORIGIN, publicSitemapPaths } from "../lib/seo";
 
 // Served at /sitemap.xml. The framework's sitemap metadata route always
@@ -8,7 +7,7 @@ import { SITE_ORIGIN, publicSitemapPaths } from "../lib/seo";
 // generated at build time as a static-asset fallback for CDN-level serving
 // and is asserted against this same source in tests/seo.test.ts.
 export default function sitemap() {
-  return publicSitemapPaths(MODEL_CATALOG.map((model) => model.id)).map((path) => ({
+  return publicSitemapPaths().map((path) => ({
     url: new URL(path, SITE_ORIGIN).href,
   }));
 }

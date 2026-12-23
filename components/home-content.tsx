@@ -3,19 +3,11 @@
 /* Vinext uses root-relative anchors for page navigation. */
 
 import { Fragment, useState } from "react";
-import { API_PLATFORM_COPY, API_PLATFORM_LINKS, HOSTED_BASE_URL, API_PLATFORM_SAMPLE_MODELS } from "../lib/api-platform";
-import { MODEL_CATALOG, type ModelDefinition } from "../lib/models";
-import { DEFAULT_FEATURED_TEXT_MODEL_ID } from "../lib/featured-model";
-import {
-  HOME_COPY,
-  type HomeCategory,
-  type HomeLanguage,
-} from "../lib/home-copy";
-import { INTERNATIONAL_CONTENT } from "../lib/international-content";
+import { API_PLATFORM_COPY, API_PLATFORM_LINKS, API_PLATFORM_SAMPLE_MODELS } from "../lib/api-platform";
+import { HOME_COPY, type HomeLanguage } from "../lib/home-copy";
 import { internationalPath, type InternationalSection } from "../lib/languages";
 import { useLocale } from "./locale-provider";
-import { ModelServiceDetails } from "./platform-story";
-import { HomeHero, ServiceChooser, VendorGrid } from "./home-hero";
+import { HomeHero, VendorGrid } from "./home-hero";
 import { PromoMotionRoot } from "./promo-motion";
 import { AgentShowcase } from "./agent-showcase";
 
@@ -28,96 +20,21 @@ function codeSamples(prompt: string, model: string): Record<CodeLanguage, string
   };
 }
 
-function ModelRow({
-  model,
-  language,
-}: {
-  model: ModelDefinition;
-  language: HomeLanguage;
-}) {
-  const copy = HOME_COPY[language];
-  const kind = model.categories.includes("image")
-    ? "image"
-    : model.categories.includes("audio")
-      ? "audio"
-      : model.categories.includes("embedding")
-        ? "embedding"
-        : model.categories.includes("vision")
-          ? "vision"
-          : "text";
-  const unit =
-    kind === "image"
-      ? copy.units.image
-      : kind === "audio"
-        ? copy.units.audio
-        : copy.units.tokens;
-  const description =
-    language === "en"
-      ? model.servingRole.en
-      : INTERNATIONAL_CONTENT[language].modelDescriptions[model.id];
-  return (
-    <article className="hm-model" aria-label={model.name}>
-      <div>
-        <h3>{model.name}</h3>
-        <span>{copy.cardCategories[kind]}</span>
-      </div>
-      <p>{description}</p>
-      <p className="hm-model-price">
-        <strong>US${model.inputPerMillion.toFixed(2)}</strong> <span>{unit}</span>
-      </p>
-      <a
-        className="hm-link"
-        href={`/models/${model.id}`}
-        aria-label={`${copy.explore} ${model.name}`}
-      >
-        {copy.explore}
-      </a>
-    </article>
-  );
-}
-
-export function HomeContent({
-  language,
-  featuredTextModelId = DEFAULT_FEATURED_TEXT_MODEL_ID,
-}: { language?: HomeLanguage; featuredTextModelId?: string } = {}) {
+export function HomeContent({ language }: { language?: HomeLanguage } = {}) {
   const { locale } = useLocale();
   const activeLanguage = language ?? (locale === "zh" ? "zh-Hant" : "en");
   const copy = HOME_COPY[activeLanguage];
   const platformCopy = API_PLATFORM_COPY[activeLanguage];
-  const [category, setCategory] = useState<HomeCategory>("featured");
   const [codeLanguage, setCodeLanguage] = useState<CodeLanguage>("Python");
   const [sampleModel, setSampleModel] = useState<(typeof API_PLATFORM_SAMPLE_MODELS)[number]>(API_PLATFORM_SAMPLE_MODELS[0]);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">(
     "idle",
   );
   const samples = codeSamples(copy.samplePrompt, sampleModel.id);
-  const categories = (Object.keys(copy.categories) as HomeCategory[]).map(
-    (id) => ({ id, label: copy.categories[id] }),
-  );
-  // The text slot follows live status; vision, image and audio stay fixed.
-  const featuredIds = [
-    featuredTextModelId,
-    "qwen3-vl-30b",
-    "flux-schnell",
-    "whisper-large-v3",
-  ];
-  const models = MODEL_CATALOG.filter((model) =>
-    category === "featured"
-      ? featuredIds.includes(model.id)
-      : category === "text"
-        ? model.categories.includes("reasoning")
-        : category === "vision"
-          ? model.categories.includes("vision")
-          : category === "creative"
-            ? model.categories.some((c) => c === "image" || c === "audio")
-            : model.categories.includes("embedding"),
-  );
   const pageHref = (section: InternationalSection) =>
     language && language !== "en"
       ? internationalPath(language, section)
       : `/${section}`;
-  const openAccess = () =>
-    window.dispatchEvent(new Event("powerchampion:launch-access"));
   async function copyCode() {
     try {
       await navigator.clipboard.writeText(samples[codeLanguage]);
@@ -213,54 +130,6 @@ export function HomeContent({
             <p className="hm-note">{copy.infraNote}</p>
           </div>
         </section>
-          <ServiceChooser
-            language={activeLanguage}
-            modelsHref={pageHref("models")}
-            hostedBaseUrl={HOSTED_BASE_URL}
-          />
-          <section
-            id="models"
-            className="hm-section hm-frame"
-            aria-labelledby="models-title"
-          >
-            <div className="hm-heading">
-              <h2 id="models-title">{copy.modelTitle}</h2>
-              <p>{copy.modelLead}</p>
-            </div>
-            <div className="hm-filter" role="group" aria-label={copy.filterModels}>
-              {categories.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={category === item.id}
-                  onClick={() => setCategory(item.id)}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            <div className="hm-models" aria-live="polite" aria-atomic="true">
-              {models.map((model) => (
-                <ModelRow key={`${category}-${model.id}`} model={model} language={activeLanguage} />
-              ))}
-            </div>
-            <div className="hm-models-foot">
-              <a className="hm-link" href={pageHref("models")}>
-                {copy.allModels.replace("{count}", String(MODEL_CATALOG.length))}
-              </a>
-              <a className="hm-link" href="/docs">
-                {copy.docs}
-              </a>
-              <a className="hm-link" href="/status">
-                {copy.checkStatus}
-              </a>
-              <span>{copy.modelRates}</span>
-            </div>
-            {activeLanguage !== "en" && activeLanguage !== "zh-Hant" && (
-              <p className="hm-note">{copy.workspaceNote}</p>
-            )}
-          </section>
-          <ModelServiceDetails language={activeLanguage} />
         <AgentShowcase language={activeLanguage} />
           <section
             className="hm-section hm-frame hm-split"
@@ -309,13 +178,6 @@ export function HomeContent({
               <a className="hm-button hm-button-large hm-button-outline" href={API_PLATFORM_LINKS.home}>
                 {platformCopy.open}
               </a>
-              <button
-                type="button"
-                className="hm-link"
-                onClick={openAccess}
-              >
-                {copy.access}
-              </button>
               <a className="hm-link" href="/contact">
                 {copy.talk}
               </a>

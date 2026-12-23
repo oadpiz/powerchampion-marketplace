@@ -74,7 +74,7 @@ button.hm-link { padding: 0; border: 0; background: none; font-family: inherit; 
 /* Dedicated compute */
 .hm-gpu { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 760px; background: #0b0b0b url("/model-core-night.jpg") 70% 42% / cover; }
 .hm-gpu h2 { max-width: 12em; }
-.hm-gpu .hm-lead { max-width: 25em; margin-bottom: 32px; color: #dcdded; font-size: 19px; }
+.hm-gpu .hm-lead { max-width: min(25em, 40vw); margin-bottom: 32px; color: #dcdded; font-size: 19px; }
 .hm-gpu .hm-note { color: #d3d4e3; }
 
 /* Service comparison */
@@ -87,19 +87,6 @@ button.hm-link { padding: 0; border: 0; background: none; font-family: inherit; 
 .hm-compare .hm-compare-actions td { border-bottom: 0; padding-top: 26px; }
 
 /* Hosted model list */
-.hm-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.hm-filter button { min-height: 44px; padding: 9px 16px; border: 1px solid var(--hm-line); border-radius: 8px; background: var(--hm-panel); color: var(--hm-muted); font: inherit; font-size: 15px; cursor: pointer; }
-.hm-filter button:hover { border-color: var(--hm-accent); color: var(--hm-accent); }
-.hm-filter button[aria-pressed="true"] { border-color: var(--hm-ink); background: var(--hm-ink); color: var(--hm-ground); }
-.hm-models { min-height: 260px; }
-.hm-model { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) 190px auto; gap: 8px 36px; align-items: center; padding-block: 22px; border-bottom: 1px solid var(--hm-line); }
-.hm-model:first-child { border-top: 1px solid var(--hm-line); }
-.hm-model div > span { color: var(--hm-muted); font-size: 14px; }
-.hm-model p { margin: 0; color: var(--hm-muted); font-size: 15px; line-height: 1.65; }
-.hm-model .hm-model-price { font-size: 14px; }
-.hm-model-price strong { display: block; color: var(--hm-ink); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.hm-models-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; margin-top: 24px; }
-.hm-models-foot span { color: var(--hm-muted); font-size: 14px; }
 
 /* Developer */
 .hm-developer { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 72px; align-items: center; }
@@ -146,6 +133,7 @@ button.hm-link { padding: 0; border: 0; background: none; font-family: inherit; 
 
 /* Company and questions */
 .hm-split { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 32px 72px; align-items: start; }
+.hm-home .hm-split h2 { font-size: clamp(34px, 3.3vw, 48px); }
 .hm-split h2 + .hm-link { margin-top: 14px; }
 .hm-company-lead { margin: 0 0 18px; font-size: 22px; line-height: 1.6; color: var(--hm-ink); }
 .hm-faq details { border-bottom: 1px solid var(--hm-line); }
@@ -164,8 +152,6 @@ button.hm-link { padding: 0; border: 0; background: none; font-family: inherit; 
 @media (max-width: 1100px) {
   .hm-vendor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hm-developer, .hm-service { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .hm-model { grid-template-columns: minmax(0, 1fr) 190px auto; }
-  .hm-model > p:not(.hm-model-price) { grid-row: 2; grid-column: 1 / -1; }
   .hm-steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
@@ -193,12 +179,10 @@ button.hm-link { padding: 0; border: 0; background: none; font-family: inherit; 
   .hm-compare td[data-column] { margin-top: 12px; }
   .hm-compare td[data-column]::before { content: attr(data-column); display: block; color: var(--hm-accent); font-size: 14px; font-weight: 600; }
   .hm-compare-actions .hm-button { width: 100%; margin-top: 12px; }
-  .hm-model { grid-template-columns: minmax(0, 1fr) auto; }
-  .hm-model > div { grid-column: 1 / -1; }
-  .hm-model > p:not(.hm-model-price) { grid-row: auto; }
   .hm-steps ol { grid-template-columns: minmax(0, 1fr); }
   .hm-estimate { padding: 22px 18px; }
   .hm-company-lead { font-size: 19px; }
+  .hm-gpu .hm-lead { max-width: 25em; }
   .hm-cta { padding-block: 96px; }
 }
 /* On small screens the light runs below the words (see hero-light.tsx). */
@@ -227,10 +211,6 @@ button.hm-link { padding: 0; border: 0; background: none; font-family: inherit; 
 
   .hm-code mark { display: inline-block; line-height: 1.35; transform-origin: left; animation: hm-swap 420ms cubic-bezier(.2, .9, .2, 1); }
   .hm-code code { display: inline-block; animation: hm-in 280ms ease-out; }
-  .hm-model { animation: hm-in 380ms cubic-bezier(.2, .8, .2, 1) backwards; }
-  .hm-model:nth-child(2) { animation-delay: 45ms; }
-  .hm-model:nth-child(3) { animation-delay: 90ms; }
-  .hm-model:nth-child(n + 4) { animation-delay: 135ms; }
 
   .hm-faq { interpolate-size: allow-keywords; }
   .hm-faq summary::after { transition: transform 260ms ease; }
@@ -251,7 +231,7 @@ button.hm-link { padding: 0; border: 0; background: none; font-family: inherit; 
 }
 @keyframes hm-in { from { opacity: 0; transform: translateY(10px); } }
 @keyframes hm-swap { from { opacity: 0; transform: translateY(-.7em) scaleX(.9); } }
-@keyframes hm-rise { from { transform: translateY(56px); } }
+@keyframes hm-rise { from { transform: translateY(12px); } }
 @keyframes hm-deal { from { transform: translateY(var(--deal, 40px)); } }
 @keyframes hm-tilt { from { transform: perspective(1200px) rotateX(14deg) translateY(60px); } }
 @keyframes hm-drift { from { background-position: 70% 0%; } to { background-position: 70% 84%; } }

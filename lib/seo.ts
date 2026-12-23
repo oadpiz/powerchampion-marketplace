@@ -7,16 +7,8 @@ export type InternationalLocale = (typeof INTERNATIONAL_LOCALES)[number];
 export const LOCALIZED_SECTIONS = ["/", "/models", "/pricing", "/infrastructure", "/company", "/agent-platform"] as const;
 export type LocalizedSection = (typeof LOCALIZED_SECTIONS)[number];
 export const PUBLIC_ROUTES = [
-  "/", "/agents", "/agent-platform", "/platform", "/models", "/compare", "/pricing", "/playground",
-  "/integrations", "/docs", "/docs/api",
-  // Per-section developer-guide pages: one citable URL per API topic.
-  "/docs/api/overview", "/docs/api/quick-start", "/docs/api/authentication", "/docs/api/models",
-  "/docs/api/chat", "/docs/api/embeddings", "/docs/api/images", "/docs/api/speech",
-  "/docs/api/video", "/docs/api/billing", "/docs/api/rate-limits", "/docs/api/errors",
-  "/docs/api/best-practices", "/docs/api/appendix",
-  "/infrastructure", "/company", "/contact",
-  "/trust", "/status", "/faq", "/terms", "/privacy", "/data-retention",
-  "/alternative-to-openai", "/for-ai",
+  "/", "/agent-platform", "/models", "/pricing", "/infrastructure", "/company", "/contact",
+  "/trust", "/faq", "/terms", "/privacy", "/data-retention",
 ] as const;
 const PRIVATE_ROUTES = ["/chat", "/tasks", "/agents/build", "/account", "/admin", "/studio", "/login", "/register", "/console", "/api"];
 
@@ -58,10 +50,9 @@ export function isIndexableRequest(url: URL): boolean {
   return url.origin === SITE_ORIGIN && !isPrivatePath(url.pathname);
 }
 
-export function publicSitemapPaths(modelIds: readonly string[]): string[] {
+export function publicSitemapPaths(): string[] {
   return [
     ...PUBLIC_ROUTES,
-    ...modelIds.map((id) => `/models/${encodeURIComponent(id)}`),
     ...INTERNATIONAL_LOCALES.flatMap((locale) => LOCALIZED_SECTIONS.map((section) => localizedPath(locale, section))),
   ];
 }

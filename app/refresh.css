@@ -78,9 +78,8 @@
 .site-shell .models-notice a { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Quiet text still has to pass 4.5:1. */
-.agent-showcase-page-number > span, .ai-secondary-nav > p, .ai-language-controls :is(button, a), .ai-legal a, .ai-brand small, .ai-sidebar small, .ap-page figcaption span { color: #b4b5ca; }
+.agent-showcase-page-number > span, .ai-secondary-nav > p, .ai-language-controls :is(button, a), .ai-legal a, .ai-brand small, .ai-sidebar small { color: #b4b5ca; }
 
-.ap-page { --ap-muted: #b4b5ca; }
 .agent-showcase .agent-showcase-footer span { color: #b4b5ca; }
 
 /* Price calculator, catalog rows and status table shrink with their column. */

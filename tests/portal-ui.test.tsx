@@ -7,6 +7,7 @@ import {
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { AdminSecuritySection } from "../components/admin-security-section";
 import { AuthForm } from "../components/auth-form";
 import { AccountPortal } from "../components/account-portal";
 import { AdminPortal } from "../components/admin-portal";
@@ -30,84 +31,51 @@ afterEach(() => {
 });
 
 describe("account portal", () => {
-  it("registers with the supplied credentials, clears the password and never stores it", async () => {
+  it("signs an administrator in, clears the password and never stores it", async () => {
     const user = userEvent.setup();
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValue(Response.json({ user: customer }));
+    const fetchMock = vi.fn().mockResolvedValue(Response.json({ user: { id: "1", email: "admin@example.com", name: "Admin", role: "admin" } }));
     vi.stubGlobal("fetch", fetchMock);
-    const storage = vi.spyOn(Storage.prototype, "setItem");
-    wrap(<AuthForm mode="register" />);
-    await user.type(screen.getByLabelText("Name"), "Person");
-    await user.type(screen.getByLabelText("Email"), "person@example.com");
-    await user.type(screen.getByLabelText("Password"), "a-long-password-test");
-    await user.click(screen.getByRole("button", { name: "Create account" }));
-    expect(
-      await screen.findByRole("link", { name: "Open workspace ↗" }),
-    ).toHaveAttribute("href", "/account");
-    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
-      email: "person@example.com",
-      password: "a-long-password-test",
-      name: "Person",
-    });
-    expect(fetchMock.mock.calls[0][0]).toBe("/api/portal/auth/register");
+    wrap(<AuthForm />);
+    await user.type(screen.getByLabelText("Email"), "admin@example.com");
+    await user.type(screen.getByLabelText("Password"), "long-password-1");
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(await screen.findByRole("link", { name: "Open administration" })).toHaveAttribute("href", "/admin");
+    expect(fetchMock.mock.calls[0][0]).toBe("/api/portal/auth/login");
     expect(screen.queryByLabelText("Password")).not.toBeInTheDocument();
-    expect(storage).not.toHaveBeenCalled();
+    expect(JSON.stringify({ ...localStorage, ...sessionStorage })).not.toContain("long-password-1");
   });
 
-  it("limits authentication return locations to known account routes", () => {
-    expect(safeAccountReturn("https://bad.example")).toBe("/account");
-    expect(safeAccountReturn("//bad.example")).toBe("/account");
-    expect(safeAccountReturn("/account/keys")).toBe("/account/keys");
-    expect(safeAccountReturn("/account/security")).toBe("/account/security");
-    expect(safeAccountReturn("/account/ssh-key")).toBe("/account/ssh-key");
-    expect(safeAccountReturn("/account/ssh-key/extra")).toBe("/account");
-    expect(safeAccountReturn("/account/ssh-keys")).toBe("/account");
-    expect(safeAccountReturn("/account/voice")).toBe("/account/voice");
-    expect(safeAccountReturn("/account/voice/setup")).toBe("/account/voice/setup");
-    expect(safeAccountReturn("/account/voice/faq")).toBe("/account/voice/faq");
-    expect(safeAccountReturn("/account/voice/try")).toBe("/account/voice/try");
-    expect(safeAccountReturn("/account/voice/x")).toBe("/account");
-    expect(safeAccountReturn("/account/voice/faqs")).toBe("/account");
-    expect(safeAccountReturn("/account/voice/setup/x")).toBe("/account");
-    // Phase 2 call records (phase2-contract §10.2): the list and one call, by its 32 lowercase hex id.
-    expect(safeAccountReturn("/account/voice/calls")).toBe("/account/voice/calls");
-    expect(safeAccountReturn("/account/voice/calls/a1b2c3d4e5f60718293a4b5c6d7e8f90")).toBe("/account/voice/calls/a1b2c3d4e5f60718293a4b5c6d7e8f90");
-    expect(safeAccountReturn("/account/voice/calls/A1B2C3D4E5F60718293A4B5C6D7E8F90")).toBe("/account");
-    expect(safeAccountReturn("/account/voice/calls/a1b2c3d4")).toBe("/account");
-    expect(safeAccountReturn("/account/voice/calls/a1b2c3d4e5f60718293a4b5c6d7e8f90/x")).toBe("/account");
-    expect(safeAccountReturn("/account/voice/calls/")).toBe("/account");
-    expect(safeAccountReturn("/account/voice/try/a1b2c3d4e5f60718293a4b5c6d7e8f90")).toBe("/account");
-    expect(safeAccountReturn("/admin/voice")).toBe("/admin/voice");
-    expect(safeAccountReturn("/admin/voice/x")).toBe("/account");
-    expect(safeAccountReturn("/tasks")).toBe("/tasks");
-    expect(safeAccountReturn(`/tasks?agent=${"d".repeat(32)}`)).toBe(`/tasks?agent=${"d".repeat(32)}`);
-    expect(safeAccountReturn("/tasks?starter=analysis")).toBe("/tasks?starter=analysis");
-    expect(safeAccountReturn("/tasks?starter=comparison")).toBe("/tasks?starter=comparison");
-    expect(safeAccountReturn("/tasks?starter=handover")).toBe("/tasks?starter=handover");
-    expect(safeAccountReturn(`/tasks?starter=analysis&agent=${"d".repeat(32)}`)).toBe(`/tasks?agent=${"d".repeat(32)}&starter=analysis`);
-    expect(safeAccountReturn("/tasks?starter=unknown")).toBe("/tasks");
-    expect(safeAccountReturn("/tasks?starter=https%3A%2F%2Fevil.example")).toBe("/tasks");
-    expect(safeAccountReturn("/tasks?starter=analysis&next=https://evil.example")).toBe("/account");
-    expect(safeAccountReturn("/tasks?starter=analysis&starter=handover")).toBe("/account");
-    expect(safeAccountReturn(`/tasks?agent=${"d".repeat(32)}&agent=${"f".repeat(32)}`)).toBe("/account");
-    expect(safeAccountReturn("/agents/build")).toBe("/agents/build");
-    expect(safeAccountReturn("/agents/build?template=research")).toBe("/agents/build?template=research");
-    expect(safeAccountReturn("/agents/build?template=unknown")).toBe("/account");
-    expect(safeAccountReturn(`/tasks?agent=${"d".repeat(32)}&next=https://bad.example`)).toBe("/account");
-    expect(safeAccountReturn("/tasks//evil.example")).toBe("/account");
-    expect(safeAccountReturn("/tasks?next=https://evil.example")).toBe("/account");
-    expect(safeAccountReturn("/admin")).toBe("/admin");
-    expect(safeAccountReturn("/admin/customers")).toBe("/admin/customers");
-    expect(safeAccountReturn("/admin/anything")).toBe("/account");
-    expect(safeAccountReturn("/admin/keys")).toBe("/admin/keys");
-    expect(safeAccountReturn("/admin/engineers")).toBe("/admin/engineers");
-    for (const section of ADMIN_SECTIONS) expect(safeAccountReturn(`/admin/${section}`)).toBe(`/admin/${section}`);
-    expect(safeAccountReturn("/admin/")).toBe("/account");
-    expect(safeAccountReturn("/admin/keys/extra")).toBe("/account");
-    expect(safeAccountReturn("/admin/keys?next=https://evil.example")).toBe("/account");
-    expect(safeAccountReturn("/admin//evil.example")).toBe("/account");
-    expect(safeAccountReturn("/admin/constructor")).toBe("/account");
+  it("sends a customer to the API platform instead of a closed account page", async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ user: { id: "2", email: "person@example.com", name: "Person", role: "customer" } })));
+    wrap(<AuthForm />);
+    await user.type(screen.getByLabelText("Email"), "person@example.com");
+    await user.type(screen.getByLabelText("Password"), "long-password-1");
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(await screen.findByText("This account does not have administration permissions.")).toBeVisible();
+    expect(screen.queryByRole("link", { name: "Open administration" })).not.toBeInTheDocument();
+    for (const link of screen.getAllByRole("link")) expect(link.getAttribute("href")).not.toMatch(/^\/(?:account|register)/);
+  });
+
+  it("changes the administrator's password and rejects a mismatch before sending", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn().mockResolvedValue(Response.json({ ok: true }));
+    vi.stubGlobal("fetch", fetchMock);
+    wrap(<AdminSecuritySection />);
+    await user.type(screen.getByLabelText("Current password"), "old-password-1");
+    await user.type(screen.getByLabelText("New password"), "new-password-123");
+    await user.type(screen.getByLabelText("Confirm new password"), "new-password-124");
+    await user.click(screen.getByRole("button", { name: "Update password" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("do not match");
+    expect(fetchMock).not.toHaveBeenCalled();
+    await user.type(screen.getByLabelText("Confirm new password"), "{Backspace}3");
+    await user.click(screen.getByRole("button", { name: "Update password" }));
+    expect(await screen.findByRole("status")).toHaveTextContent("Password updated");
+    const change = fetchMock.mock.calls.find(([url]) => url === "/api/portal/password")!;
+    expect(JSON.parse(change[1].body)).toEqual({ currentPassword: "old-password-1", newPassword: "new-password-123" });
+  });
+
+  it("explains each portal and gateway error in both languages", () => {
     expect(portalErrorText(new PortalError(503, "usage_pricing_incomplete", "Internal details"), "en")).toContain("Pricing data is incomplete");
     expect(portalErrorText(new PortalError(404, "gateway_rejected", "Model not found on the gateway."), "en")).toBe("Model not found on the gateway.");
     expect(portalErrorText(new PortalError(404, "gateway_rejected", ""), "en")).toBe("The gateway rejected the request.");
@@ -143,26 +111,11 @@ describe("account portal", () => {
     expect(portalErrorText(new PortalError(403, "account_disabled", "x"), "en")).toBe("This account has been disabled. Contact support.");
   });
 
-  it("preserves the saved-agent destination when switching from login to registration", async () => {
-    const destination = `/tasks?agent=${"d".repeat(32)}`;
-    window.history.replaceState({}, "", `/login?next=${encodeURIComponent(destination)}`);
-    wrap(<AuthForm mode="login" />);
-    expect(await screen.findByRole("link", { name: "Create account" })).toHaveAttribute("href", `/register?next=${encodeURIComponent(destination)}`);
-  });
-
-  it.each(["login", "register"] as const)("keeps the task starter through %s and the authentication mode switch", async (mode) => {
-    const user = userEvent.setup();
-    const destination = `/tasks?agent=${"d".repeat(32)}&starter=comparison`;
-    window.history.replaceState({}, "", `/${mode}?next=${encodeURIComponent(destination)}`);
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ user: customer })));
-    wrap(<AuthForm mode={mode} />);
-    const otherMode = mode === "login" ? "register" : "login";
-    expect(await screen.findByRole("link", { name: mode === "login" ? "Create account" : "Sign in" })).toHaveAttribute("href", `/${otherMode}?next=${encodeURIComponent(destination)}`);
-    if (mode === "register") await user.type(screen.getByLabelText("Name"), "Person");
-    await user.type(screen.getByLabelText("Email"), "person@example.com");
-    await user.type(screen.getByLabelText("Password"), "a-long-password-test");
-    await user.click(screen.getByRole("button", { name: mode === "login" ? "Sign in" : "Create account" }));
-    expect(await screen.findByRole("link", { name: "Open workspace ↗" })).toHaveAttribute("href", destination);
+  it("returns from sign-in to administration pages only", () => {
+    for (const section of ADMIN_SECTIONS) expect(safeAccountReturn(`/admin/${section}`)).toBe(`/admin/${section}`);
+    for (const value of [null, "/admin", "/admin/", "/admin/anything", "/admin/constructor", "/admin/keys/extra", "/admin/keys?next=https://evil.example",
+      "/admin//evil.example", "//bad.example", "https://bad.example", "/account", "/account/keys", "/account/voice", "/tasks", "/agents/build"])
+      expect(safeAccountReturn(value)).toBe("/admin");
   });
 
   it("shows a sign-in requirement without fake account statistics", async () => {
@@ -1187,6 +1140,6 @@ describe("admin navigation for gateway sections", () => {
     const labels = within(screen.getByRole("navigation", { name: /administration/i }))
       .getAllByRole("link")
       .map((link) => link.textContent);
-    expect(labels).toEqual(["Overview", "Customers", "API keys", "Redeem codes", "Usage", "Gateway", "Personas", "Node allocation", "Engineers", "Phone agent", "Credit requests", "Video studio", "Audit log"]);
+    expect(labels).toEqual(["Overview", "Customers", "API keys", "Redeem codes", "Usage", "Gateway", "Personas", "Node allocation", "Engineers", "Phone agent", "Credit requests", "Video studio", "Audit log", "Change password"]);
   });
 });

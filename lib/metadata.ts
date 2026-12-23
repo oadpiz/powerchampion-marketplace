@@ -40,13 +40,13 @@ export type RoutePath =
 
 const HOME_METADATA = {
   title: "AI Model API Platform: Claude, GPT, Gemini | Power Champion",
-  description: "Use Claude, GPT, Gemini and DeepSeek through one OpenAI-compatible API and pay for what you use. Hosted open models and dedicated NVIDIA GPUs are also available.",
+  description: "Use Claude, GPT, Gemini and DeepSeek through one OpenAI-compatible API and pay for what you use. We also plan dedicated NVIDIA GPUs and build custom AI agents.",
 };
 
 export const ROUTE_METADATA = {
   "/agent-platform": {
     title: "AI Agents for Reports, Analysis & Action Lists | Power Champion",
-    description: "Turn CSV data, proposals and meeting notes into editable Word reports, decision briefs and action lists. Start with a task template or discuss a custom business agent.",
+    description: "Custom AI agents that turn CSV data, proposals and meeting notes into editable Word reports, decision briefs and action lists, built around your team's workflow.",
   },
   "/tasks": {
     title: "Agent Tasks | Power Champion",
@@ -70,7 +70,7 @@ export const ROUTE_METADATA = {
     title: "Video Studio | Power Champion",
     description: "Make product videos with AI: storyboard, edit shot by shot, generate and export.",
   },
-  "/login": { title: "Sign In | Power Champion", description: "Sign in to your Power Champion account." },
+  "/login": { title: "Administrator Sign-in | Power Champion", description: "Sign in to Power Champion administration." },
   "/register": { title: "Create an Account | Power Champion", description: "Create your Power Champion account." },
   "/platform": { title: "Model Platform | Power Champion", description: "Explore, compare, test, and integrate model APIs in the Power Champion development platform." },
   "/compare": { title: "Compare Models | Power Champion", description: "Compare model capabilities, billing units, and estimated costs for your workload." },
@@ -79,12 +79,12 @@ export const ROUTE_METADATA = {
   "/": HOME_METADATA,
   "/solutions": HOME_METADATA,
   "/models": {
-    title: "Open AI Model API Catalog: GLM, Qwen, FLUX | Power Champion",
-    description: "Explore open AI models for text, vision, images, speech, and retrieval. Compare published API rates, capabilities, and integration requirements.",
+    title: "Claude, GPT, Gemini and DeepSeek Models on One API | Power Champion",
+    description: "Browse Claude, GPT, Gemini, DeepSeek, Kimi, GLM, MiniMax and Seedance models on the Power Champion AI API platform, and connect with one OpenAI-compatible API.",
   },
   "/pricing": {
-    title: "AI Model API Pricing: Tokens, Images, Audio | Power Champion",
-    description: "Published AI model API rates per million tokens, per image and per audio minute, with prepaid credit options and a workload cost calculator.",
+    title: "AI Model API, GPU and Agent Pricing | Power Champion",
+    description: "How Power Champion services are billed: pay-per-use model APIs with prices listed on the AI API platform, and project quotes for dedicated GPUs and custom agents.",
   },
   "/infrastructure": {
     title: "Dedicated NVIDIA HGX GPU Infrastructure | Power Champion",
@@ -100,27 +100,27 @@ export const ROUTE_METADATA = {
   },
   "/trust": {
     title: "Trust and Service Policies | Power Champion",
-    description: "Understand Power Champion service responsibilities, data handling, API access, and published company information.",
+    description: "How this website handles data, where Power Champion's published figures come from, and which terms are confirmed in a written proposal.",
   },
   "/status": {
     title: "Service status | Power Champion",
     description: "Check the latest available gateway and model service status for Power Champion API services.",
   },
   "/company": {
-    title: "About Power Champion: Model APIs and GPU Infrastructure",
-    description: "Meet Power Champion Investment Limited in Taipei and explore our model API, dedicated GPU, and deployment services.",
+    title: "About Power Champion: GPU Infrastructure and AI Agents",
+    description: "Meet Power Champion Investment Limited in Taipei: dedicated GPU infrastructure, custom AI agents and an AI API platform for leading models.",
   },
   "/contact": {
     title: "Contact Our Team | Power Champion",
-    description: "Discuss model API access, GPU capacity, and enterprise deployment requirements with the Power Champion team.",
+    description: "Talk to the Power Champion team about dedicated GPU capacity, custom AI agents, enterprise deployment and the AI API platform.",
   },
   "/console": {
     title: "Console | Power Champion",
     description: "Check your prepaid API balance with your key. Queries the gateway live; the key is never stored.",
   },
   "/faq": {
-    title: "FAQ: Model APIs, Billing and GPU Services | Power Champion",
-    description: "Answers about model API access, prepaid credits, billing, integration, and dedicated GPU services.",
+    title: "FAQ: API Keys, GPU Quotes and Custom Agents | Power Champion",
+    description: "Answers about API keys and model prices, dedicated GPU quotes, custom AI agents, and how this website handles your information.",
   },
   "/terms": {
     title: "Terms | Power Champion",
@@ -205,24 +205,24 @@ export function metadataForLocalizedPage(
  */
 export const LOCALIZED_METADATA: Record<InternationalLocale, Record<Exclude<LocalizedSection, "/agent-platform">, { title: string; description: string }>> = {
   "zh-Hant": {
-    "/": { title: "AI 模型 API 平台：Claude、GPT、Gemini 一把金鑰 | Power Champion", description: "用一把金鑰呼叫 Claude、GPT、Gemini、DeepSeek 等 AI 模型。介面相容 OpenAI，用多少付多少。另有自行託管的開放模型 API 與專屬 NVIDIA GPU 算力。" },
-    "/models": { title: "開放 AI 模型 API 目錄：GLM、Qwen、FLUX、Whisper | Power Champion", description: "比較 GLM、Qwen、FLUX、Whisper 等開放模型的 API 費率與能力，涵蓋文字推理、程式開發、文件理解、圖像生成、語音轉文字與檢索。" },
-    "/pricing": { title: "AI 模型 API 價格與計費方式 | Power Champion", description: "查看 AI 模型 API 的公開費率：文字按 Token、圖像按張數、語音按分鐘計費。採預付餘額，不需訂閱，串接前就能估算成本。" },
+    "/": { title: "AI 模型 API 平台：Claude、GPT、Gemini 一把金鑰 | Power Champion", description: "用一把金鑰呼叫 Claude、GPT、Gemini、DeepSeek 等 AI 模型。介面相容 OpenAI，用多少付多少。另提供專屬 NVIDIA GPU 算力與客製智能體。" },
+    "/models": { title: "Claude、GPT、Gemini、DeepSeek 模型，同一個 API | Power Champion", description: "查看 AI API 平台上的 Claude、GPT、Gemini、DeepSeek、Kimi、GLM、MiniMax 與 Seedance 模型，透過相容 OpenAI 的 API 開始使用。" },
+    "/pricing": { title: "AI 模型 API、GPU 算力與智能體價格 | Power Champion", description: "了解各項服務的計費方式：模型 API 依用量付費，價格列在 AI API 平台；專屬 GPU 算力與客製智能體依專案報價。" },
     "/infrastructure": { title: "專屬 GPU 算力與企業部署：NVIDIA HGX B300、H200 | Power Champion", description: "規劃模型推論與訓練用的專屬 NVIDIA HGX GPU 算力，包含 B300、B200、H200、H100，支援單租戶裸機與客戶指定資料中心部署。" },
-    "/company": { title: "關於 Power Champion：模型 API 與 GPU 算力服務", description: "Power Champion 位於台北，提供 AI 模型 API 與企業 GPU 部署規劃，協助開發者、產品團隊與企業把 AI 需求落實為可運作的應用。" },
+    "/company": { title: "關於 Power Champion：GPU 算力、智能體與 AI API 平台", description: "Power Champion 位於台北，提供專屬 GPU 算力、客製智能體與 AI API 平台，協助產品團隊與企業把 AI 需求落實為可運作的應用。" },
   },
   ja: {
-    "/": { title: "AI モデル API プラットフォーム：Claude・GPT・Gemini | Power Champion", description: "Claude、GPT、Gemini、DeepSeek などの AI モデルを、ひとつのキーで呼び出せる OpenAI 互換 API。料金は使った分だけ。オープンモデル API と専用 NVIDIA GPU も提供します。" },
-    "/models": { title: "オープン AI モデル API 一覧：GLM・Qwen・FLUX・Whisper | Power Champion", description: "GLM、Qwen、FLUX、Whisper などのオープンモデル API の料金と機能を比較。文章生成、コード、文書理解、画像生成、文字起こし、検索に対応します。" },
-    "/pricing": { title: "AI モデル API の料金と課金方式 | Power Champion", description: "AI モデル API の公開料金を確認できます。テキストはトークン、画像は枚数、音声は分単位。前払いの従量課金で、サブスクリプションは不要です。" },
+    "/": { title: "AI モデル API プラットフォーム：Claude・GPT・Gemini | Power Champion", description: "Claude、GPT、Gemini、DeepSeek などの AI モデルを、ひとつのキーで呼び出せる OpenAI 互換 API。料金は使った分だけ。専用 NVIDIA GPU とカスタムエージェントも提供します。" },
+    "/models": { title: "Claude・GPT・Gemini・DeepSeek をひとつの API で | Power Champion", description: "AI API プラットフォームで使える Claude、GPT、Gemini、DeepSeek、Kimi、GLM、MiniMax、Seedance のモデルを確認し、OpenAI 互換 API で使い始められます。" },
+    "/pricing": { title: "AI モデル API・GPU・エージェントの料金 | Power Champion", description: "サービスごとの料金体系をご案内します。モデル API は従量課金で、料金は AI API プラットフォームに掲載。専用 GPU とカスタムエージェントは案件ごとに見積もります。" },
     "/infrastructure": { title: "専用 GPU インフラ：NVIDIA HGX B300・H200 | Power Champion", description: "推論と学習のための専用 NVIDIA HGX GPU。B300、B200、H200、H100 の構成、シングルテナントのベアメタル、指定データセンターへの導入を相談できます。" },
-    "/company": { title: "Power Champion について：モデル API と GPU インフラ", description: "Power Champion は台北を拠点に、AI モデル API と企業向け GPU 導入計画を提供し、開発者や企業の AI 活用を支援します。" },
+    "/company": { title: "Power Champion について：GPU インフラと AI エージェント", description: "Power Champion は台北を拠点に、専用 GPU、カスタムエージェント、AI API プラットフォームを提供し、製品チームと企業の AI 活用を支援します。" },
   },
   ko: {
-    "/": { title: "AI 모델 API 플랫폼: Claude, GPT, Gemini | Power Champion", description: "Claude, GPT, Gemini, DeepSeek 등 AI 모델을 키 하나로 호출하는 OpenAI 호환 API. 사용한 만큼만 냅니다. 오픈 모델 API와 전용 NVIDIA GPU도 제공합니다." },
-    "/models": { title: "오픈 AI 모델 API 목록: GLM, Qwen, FLUX, Whisper | Power Champion", description: "GLM, Qwen, FLUX, Whisper 등 오픈 모델 API의 요금과 기능을 비교하세요. 텍스트 추론, 코딩, 문서 이해, 이미지 생성, 음성 인식, 검색을 지원합니다." },
-    "/pricing": { title: "AI 모델 API 요금 및 과금 방식 | Power Champion", description: "AI 모델 API 공개 요금을 확인하세요. 텍스트는 토큰, 이미지는 장수, 음성은 분 단위로 계산합니다. 구독 없이 선불 잔액에서 사용한 만큼 차감됩니다." },
+    "/": { title: "AI 모델 API 플랫폼: Claude, GPT, Gemini | Power Champion", description: "Claude, GPT, Gemini, DeepSeek 등 AI 모델을 키 하나로 호출하는 OpenAI 호환 API. 사용한 만큼만 냅니다. 전용 NVIDIA GPU와 맞춤형 에이전트도 제공합니다." },
+    "/models": { title: "Claude, GPT, Gemini, DeepSeek를 API 하나로 | Power Champion", description: "AI API 플랫폼에서 쓸 수 있는 Claude, GPT, Gemini, DeepSeek, Kimi, GLM, MiniMax, Seedance 모델을 살펴보고 OpenAI 호환 API로 시작하세요." },
+    "/pricing": { title: "AI 모델 API, GPU, 에이전트 요금 | Power Champion", description: "서비스별 과금 방식을 안내합니다. 모델 API는 사용한 만큼 결제하며 요금은 AI API 플랫폼에 있습니다. 전용 GPU와 맞춤형 에이전트는 프로젝트별로 견적을 드립니다." },
     "/infrastructure": { title: "전용 GPU 인프라: NVIDIA HGX B300, H200 | Power Champion", description: "모델 추론과 학습을 위한 전용 NVIDIA HGX GPU. B300, B200, H200, H100 구성과 단일 테넌트 베어메탈, 지정 데이터센터 배포를 상담하세요." },
-    "/company": { title: "Power Champion 소개: 모델 API와 GPU 인프라", description: "Power Champion은 타이베이에 있는 회사로, AI 모델 API와 기업용 GPU 배포 계획을 제공해 개발자와 기업의 AI 도입을 돕습니다." },
+    "/company": { title: "Power Champion 소개: GPU 인프라와 AI 에이전트", description: "Power Champion은 타이베이에서 전용 GPU, 맞춤형 에이전트, AI API 플랫폼을 제공하며 제품 팀과 기업의 AI 활용을 돕습니다." },
   },
 };

@@ -19,14 +19,13 @@ import {
 } from "../lib/languages";
 
 type NavigationKey = keyof CopyDictionary["nav"];
-type FooterDestinationKey = NavigationKey | "about" | "terms" | "privacy" | "dataRetention" | "apiReference";
+type FooterDestinationKey = NavigationKey | "about" | "terms" | "privacy" | "dataRetention";
 
 const primaryDestinations: readonly [NavigationKey, string][] = [
   ["models", "/models"],
   ["agents", "/agent-platform"],
   ["pricing", "/pricing"],
   ["infrastructure", "/infrastructure"],
-  ["docs", "/docs"],
   ["company", "/company"],
 ];
 
@@ -45,9 +44,6 @@ const footerDestinationGroups: readonly {
       ["models", "/models"],
       ["agents", "/agent-platform"],
       ["pricing", "/pricing"],
-      ["docs", "/docs"],
-      ["apiReference", "/docs/api"],
-      ["console", "/console"],
     ],
   },
   {
@@ -56,7 +52,6 @@ const footerDestinationGroups: readonly {
       ["about", "/company"],
       ["infrastructure", "/infrastructure"],
       ["trust", "/trust"],
-      ["status", "/status"],
       ["contact", "/contact"],
     ],
   },
@@ -80,7 +75,6 @@ function navigationLabel(
 ) {
   if (key === "infrastructure")
     return locale === "en" ? "GPU Cloud" : "算力服務";
-  if (key === "docs") return locale === "en" ? "Developers" : "開發文件";
   return copy.nav[key];
 }
 
@@ -89,14 +83,11 @@ function footerDestinationLabel(
   locale: Locale,
   key: FooterDestinationKey,
 ) {
-  if (key === "apiReference")
-    return locale === "en" ? "API reference" : "API 參考手冊";
   if (
     key === "about" ||
     key === "terms" ||
     key === "privacy" ||
-    key === "dataRetention" ||
-    key === "status"
+    key === "dataRetention"
   ) {
     return copy.footer[key];
   }
@@ -121,14 +112,6 @@ function BrandMark() {
   );
 }
 
-function dispatchLaunchAccess(restoreFocusTarget?: HTMLElement | null) {
-  window.dispatchEvent(
-    new CustomEvent("powerchampion:launch-access", {
-      detail: restoreFocusTarget ? { restoreFocusTarget } : undefined,
-    }),
-  );
-}
-
 export function SiteShell({ children }: { children: ReactNode }) {
   const { copy, locale, setLocale } = useLocale();
   const pathname = usePathname();
@@ -136,7 +119,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
-  const pendingMobileCheckoutRef = useRef(false);
 
   useModalIsolation(isMobileMenuOpen, mobileMenuRef);
   useScrollReveal();
@@ -195,15 +177,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
     return () => document.removeEventListener("keydown", containFocus);
   }, [isMobileMenuOpen]);
 
-  useEffect(() => {
-    if (isMobileMenuOpen || !pendingMobileCheckoutRef.current) {
-      return;
-    }
-
-    pendingMobileCheckoutRef.current = false;
-    queueMicrotask(() => dispatchLaunchAccess(menuTriggerRef.current));
-  }, [isMobileMenuOpen]);
-
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
     queueMicrotask(() => menuTriggerRef.current?.focus());
@@ -211,11 +184,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
   const openMobileMenu = () => {
     setIsMobileMenuOpen(true);
-  };
-
-  const openLaunchAccessFromMobileMenu = () => {
-    pendingMobileCheckoutRef.current = true;
-    setIsMobileMenuOpen(false);
   };
 
   // Localized public pages own their translated navigation and footer.
@@ -252,7 +220,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       </a>
       <div className="site-header-wrapper">
         <header className="site-header">
-          {/* Native navigation preserves the server-rendered language and account boundary. */}
+          {/* Native navigation preserves the server-rendered language. */}
           <a className="site-brand" href="/">
             <BrandMark />
             <span>Power Champion</span>
@@ -273,17 +241,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="site-actions">
-            <a className="site-account-link" href="/account">
-              {locale === "en" ? "Account" : "帳戶"}
-            </a>
             {languages}
-            <button
-              className="token-button"
-              onClick={() => dispatchLaunchAccess()}
-              type="button"
-            >
-              {copy.nav.getTokens}
-            </button>
             {/* A separate service on its own domain, with its own account. */}
             <a className="api-platform-link" href={API_PLATFORM_LINKS.home}>
               {apiPlatformName}
@@ -345,14 +303,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
               {apiPlatformName}
               <span aria-hidden="true">↗</span>
             </a>
-            <a href="/account" onClick={closeMobileMenu}>
-              {locale === "en" ? "My account" : "我的帳戶"}
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="/platform" onClick={closeMobileMenu}>
-              {locale === "en" ? "Developer tools" : "開發工具"}
-              <span aria-hidden="true">↗</span>
-            </a>
             {mobileDestinations.map(([key, href]) => (
               <a
                 aria-current={
@@ -370,14 +320,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           {languages}
-          <button
-            className="token-button"
-            onClick={openLaunchAccessFromMobileMenu}
-            type="button"
-          >
-            {copy.nav.getTokens}
-            <span aria-hidden="true">↗</span>
-          </button>
         </div>
       )}
 
@@ -400,8 +342,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </a>
           <p>
             {locale === "en"
-              ? "AI models and GPU infrastructure for your applications."
-              : "為你的應用提供 AI 模型與 GPU 算力。"}
+              ? "Leading AI models, dedicated GPUs and custom agents."
+              : "主流 AI 模型、專屬 GPU 算力與客製智能體。"}
           </p>
           <a
             className="footer-contact-link"
@@ -438,9 +380,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </div>
           <div className="footer-contact-details">
             <a href="tel:+886223960605">+886 2 2396 0605</a>
-            <a href="https://b300.powerchampion.ai">
-              b300.powerchampion.ai<span aria-hidden="true">↗</span>
-            </a>
           </div>
           <p className="footer-credit">
             Website by{" "}

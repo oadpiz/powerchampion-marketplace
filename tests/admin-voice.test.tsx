@@ -480,10 +480,10 @@ describe("admin phone agent: opening a store", () => {
     expect(within(opened).getByText(password)).toBeVisible();
     expect(within(opened).getByText(/^Sign-in email: new@clinic\.example\. The temporary password below is shown only once/)).toBeVisible();
     expect(within(opened).getByText(/Give it to the store privately/)).toBeVisible();
-    // Verifier finding 2026-10-22: the store needs an address that leads to the phone agent, not the overview.
+    // Store accounts closed with the customer pages on 2026-12-23: the address still shows, but sign-in now ends at administration.
     const signIn = `${window.location.origin}/login?next=/account/voice`;
     expect(within(opened).getByText(signIn)).toBeVisible();
-    expect(safeAccountReturn(new URL(VOICE_SIGN_IN_PATH, "https://portal.example").searchParams.get("next"))).toBe("/account/voice");
+    expect(safeAccountReturn(new URL(VOICE_SIGN_IN_PATH, "https://portal.example").searchParams.get("next"))).toBe("/admin");
     // Verifier finding 2026-10-22: the hint said "switch to 繁中", but the top-right control is a language button that
     // says "English" and offers "繁體中文". The words of the hint must be the ones the picker shows on /login.
     expect(

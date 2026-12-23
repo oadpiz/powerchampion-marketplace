@@ -6,7 +6,6 @@ import { LocaleProvider } from "../components/locale-provider";
 import { API_REFERENCE_COPY, API_REFERENCE_MODEL_IDS } from "../lib/api-reference";
 import type { GatewayStatus } from "../lib/gateway-status";
 import { metadata as apiReferenceMetadata } from "../app/docs/api/page";
-import { PUBLIC_ROUTES } from "../lib/seo";
 
 const MODEL_IDS = [
   "glm-5.2-fp8",
@@ -303,12 +302,11 @@ describe("API developer guide page", () => {
     expect(prose.textContent).not.toMatch(/\*\*|\]\(/);
   });
 
-  it("is linked from /docs and published as a public route with metadata", () => {
+  it("is linked from /docs and keeps its metadata", () => {
     window.history.replaceState({}, "", "/docs");
     render(<LocaleProvider><DocsPageContent gateway={null} /></LocaleProvider>);
     expect(screen.getByRole("link", { name: "Full API reference" })).toHaveAttribute("href", "/docs/api");
 
-    expect(PUBLIC_ROUTES).toContain("/docs/api");
     expect(apiReferenceMetadata).toMatchObject({ title: "API Reference | Power Champion" });
     expect(String(apiReferenceMetadata.description)).toMatch(/developer guide/);
   });
