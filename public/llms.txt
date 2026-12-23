@@ -1,44 +1,27 @@
 # Power Champion
 
-> Power Champion (https://powerchampion.ai) is an AI platform by Power Champion Investment Limited: one OpenAI-compatible API at b300.powerchampion.ai for open AI models covering text, vision, images, speech, and retrieval — with published API pricing, prepaid credits, integration tools, and dedicated NVIDIA HGX GPU infrastructure for enterprise AI workloads. Site languages: English, 繁體中文, 日本語, 한국어.
-
-Optional: the extended reference with the full model catalog (rates per model), prepaid packs, and the 14-section API endpoint summary is at https://powerchampion.ai/llms-full.txt.
-
-## Company
-
-- Legal name: Power Champion Investment Limited — founded 2018, Taipei City, Taiwan
-- Address: 7F, No. 38-1, Section 1, Ren'ai Rd, Zhongzheng District, Taipei City 100, Taiwan
-- Tel: +886 2 2396 0605 · Email: info@powerchampion.org
-- Capacity context is counterparty-reported (Azio AI Holdings SEC Exhibit 99.1, July 9, 2026): expected initial hosting capacity of approximately 3.1 MW with potential expansion up to 12 MW. This does not state that Power Champion has completed deployment or owns a data centre.
+> Power Champion (https://powerchampion.ai) is a Taipei company, Power Champion Investment Limited. It plans dedicated NVIDIA GPU infrastructure, builds custom AI agents, and runs an AI API platform for leading models at https://www.power-champion.ai. Site languages: English, 繁體中文, 日本語, 한국어.
 
 ## AI API platform (Claude, GPT, Gemini, DeepSeek and more)
 
 - [AI API platform](https://www.power-champion.ai): one key and one OpenAI-compatible API for models from Anthropic, OpenAI, Google, DeepSeek, Moonshot AI, Zhipu AI, MiniMax and ByteDance. Pay per use. Base URL: https://www.power-champion.ai/v1
-- [Models and prices](https://www.power-champion.ai/pricing) · [Sign up](https://www.power-champion.ai/sign-up)
-- Accounts, keys and balances are separate from the hosted open-model API described below.
+- [Current models and prices](https://www.power-champion.ai/pricing) · [Sign up](https://www.power-champion.ai/sign-up)
+- Accounts, API keys and payments are on the platform. powerchampion.ai has no customer accounts and takes no payments.
+- [Models by brand](https://powerchampion.ai/models) · [How each service is billed](https://powerchampion.ai/pricing)
 
-## Hosted open-model API
+## Dedicated GPU infrastructure
 
-- OpenAI-compatible API at b300.powerchampion.ai: chat, embeddings, image, and speech endpoints; prepaid balance, one key, pay per use.
-- [Model catalog](https://powerchampion.ai/models): open AI models for text, vision, images, speech, and retrieval with published API rates.
-- [Pricing](https://powerchampion.ai/pricing): published API rates for tokens, images, and audio, with prepaid credit options and a workload cost calculator.
-- [API playground](https://powerchampion.ai/playground): test model API requests with your own key and inspect responses and token usage.
-- [Console](https://powerchampion.ai/console): check your prepaid API balance with your key.
-- [Integrations](https://powerchampion.ai/integrations): model-specific Python, JavaScript, and cURL examples.
-- [Docs](https://powerchampion.ai/docs) · [API reference](https://powerchampion.ai/docs/api)
-- [Platform](https://powerchampion.ai/platform) · [Compare models](https://powerchampion.ai/compare) · [Service status](https://powerchampion.ai/status)
+- [GPU infrastructure](https://powerchampion.ai/infrastructure): dedicated NVIDIA HGX capacity for inference, training and fine-tuning, including bare metal, isolated enterprise clusters and deployment in a facility the customer specifies.
+- Configuration, availability, delivery and price are confirmed in a proposal for each project. Listed GPU families are not immediately reservable inventory.
 
-## AI Agents
+## Custom AI agents
 
-- [Agent platform](https://powerchampion.ai/agent-platform): turn CSV data, proposals and meeting notes into editable Word reports, decision briefs and action lists.
-- [AI assistants & custom agent services](https://powerchampion.ai/agents): instruction-based assistants for support, research, content, and coding; custom agents built around company knowledge, systems, and workflows.
+- [Custom agents](https://powerchampion.ai/agent-platform): agents that turn CSV data, proposals and meeting notes into editable Word reports, decision briefs and action lists. Scope and price are agreed for each project.
 
-## GPU Infrastructure
+## Company
 
-- [Dedicated GPU infrastructure](https://powerchampion.ai/infrastructure): dedicated NVIDIA HGX GPU capacity (H100/H200, HGX H200, L40S/A100) on NVIDIA HGX reference architecture with 400G/800G InfiniBand networking, bare-metal deployments, isolated enterprise clusters, and custom IDC deployment.
-- Services: serverless GPU compute, always-on GPU instances, S3-compatible storage, model training, enterprise clusters.
-
-## About
-
-- [Company](https://powerchampion.ai/company) · [Contact](https://powerchampion.ai/contact) · [FAQ](https://powerchampion.ai/faq)
-- [Trust & service policies](https://powerchampion.ai/trust) · [Terms](https://powerchampion.ai/terms) · [Privacy](https://powerchampion.ai/privacy) · [Data retention](https://powerchampion.ai/data-retention)
+- Legal name: Power Champion Investment Limited, founded 2018, Taipei City, Taiwan
+- Address: 7F, No. 38-1, Section 1, Ren'ai Rd, Zhongzheng District, Taipei City 100, Taiwan
+- Tel: +886 2 2396 0605 · Email: info@powerchampion.org
+- Capacity context is counterparty-reported (Azio AI Holdings SEC Exhibit 99.1, July 9, 2026): expected initial hosting capacity of approximately 3.1 MW with potential expansion up to 12 MW. This does not state that Power Champion has completed deployment or owns a data centre.
+- [About](https://powerchampion.ai/company) · [Contact](https://powerchampion.ai/contact) · [FAQ](https://powerchampion.ai/faq) · [Trust](https://powerchampion.ai/trust) · [Terms](https://powerchampion.ai/terms) · [Privacy](https://powerchampion.ai/privacy) · [Data retention](https://powerchampion.ai/data-retention)

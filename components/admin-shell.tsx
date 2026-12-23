@@ -18,6 +18,7 @@ const NAV = [
   { href: "/admin/credits", en: "Credit requests", zh: "儲值申請" },
   { href: "/admin/studio", en: "Video studio", zh: "影片工作室" },
   { href: "/admin/audit", en: "Audit log", zh: "操作紀錄" },
+  { href: "/admin/security", en: "Change password", zh: "變更密碼" },
 ] as const;
 
 export function AdminShell({
@@ -59,7 +60,6 @@ export function AdminShell({
         <header className="admin-shell-topbar">
           <Link href="/">← {zh ? "回官網" : "Back to site"}</Link>
           <div className="admin-shell-topbar-actions">
-            <Link href="/account">{zh ? "我的帳戶" : "My account"}</Link>
             <button type="button" onClick={signOut} disabled={signingOut}>
               {zh ? "登出" : "Sign out"}
             </button>

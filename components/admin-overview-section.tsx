@@ -75,8 +75,8 @@ export function OverviewSection() {
             ? "此狀態代表連線設定是否存在，不代表即時健康檢查。儲值申請的審核紀錄不會變更 Gateway 餘額。"
             : "This indicates whether a connection is configured, not a live health check. Reviewing a credit request does not change a gateway balance."}
         </p>
-        <Link href="/status">
-          {zh ? "查看即時服務狀態" : "View service status"} →
+        <Link href="/admin/gateway">
+          {zh ? "查看閘道狀態" : "View gateway status"} →
         </Link>
       </section>
       <section className="portal-panel">

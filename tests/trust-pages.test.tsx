@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import FaqPage from "../app/faq/page";
 import DataRetentionPage from "../app/data-retention/page";
 import PrivacyPage from "../app/privacy/page";
@@ -55,7 +55,7 @@ describe("public trust pages", () => {
   it("offers accessible bilingual FAQ disclosures", async () => {
     const user = userEvent.setup();
     localized(<FaqPage />);
-    const question = screen.getByRole("button", { name: /Can I buy tokens now/i });
+    const question = screen.getByRole("button", { name: /Where do I get an API key/i });
     expect(question).toHaveAttribute("aria-expanded", "false");
     await user.click(question);
     expect(question).toHaveAttribute("aria-expanded", "true");
@@ -81,15 +81,13 @@ describe("public trust pages", () => {
     window.history.replaceState({}, "", "/infrastructure");
     const english = render(
       <LocaleProvider>
-        <SiteShell><InfrastructureContent gateway={null} /></SiteShell>
+        <SiteShell><InfrastructureContent /></SiteShell>
       </LocaleProvider>,
     );
 
     expect(screen.getByRole("heading", { level: 1, name: /Compute, shaped around your workload/i })).toBeVisible();
     expect(screen.getAllByText(/counterparty-reported expected hosting capacity; not live or completed deployment/i)).not.toHaveLength(0);
-    // Serving availability is reported as measured/unverified, not claimed live.
-    expect(screen.getByText(/measured live by the b300 gateway/i)).toBeVisible();
-    expect(screen.getByText(/deployed at b300\.powerchampion\.ai/i)).toBeVisible();
+    expect(document.body).not.toHaveTextContent(/b300\.powerchampion/);
     expect(screen.getByRole("link", { name: "Deployment review" })).toHaveAttribute("href", "/contact");
 
     await user.click(within(screen.getByRole("banner")).getByRole("button", { name: "Language: English" }));
@@ -102,51 +100,17 @@ describe("public trust pages", () => {
   });
 
   it("renders the trust evidence sections with policy and source links", () => {
-    localized(<TrustContent gateway={null} />);
+    localized(<TrustContent />);
 
     expect(screen.getByRole("heading", { level: 1, name: "Evidence before promises." })).toBeVisible();
-    expect(screen.getByRole("heading", { level: 2, name: "Current data behavior" })).toBeVisible();
-    expect(screen.getByRole("heading", { level: 2, name: "Model provenance" })).toBeVisible();
-    expect(screen.getByRole("heading", { level: 2, name: "Release controls" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 2, name: "Data on this website" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 2, name: "Models and providers" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 2, name: "Project commitments" })).toBeVisible();
     expect(screen.getByRole("heading", { level: 2, name: "Policies and sources" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
     expect(screen.getByRole("link", { name: "Terms" })).toHaveAttribute("href", "/terms");
-    expect(screen.getByRole("link", { name: "Status" })).toHaveAttribute("href", "/status");
     expect(screen.getByRole("link", { name: "Company" })).toHaveAttribute("href", "/company");
     expect(document.body).not.toHaveTextContent(/\b(?:SOC 2|ISO|GDPR|uptime|availability)\b/i);
   });
 
-  it("renders distinguishable localized service-name and state pairs without duplicate React keys", async () => {
-    const user = userEvent.setup();
-    const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
-
-    try {
-      window.history.replaceState({}, "", "/trust");
-      render(<LocaleProvider><SiteShell><TrustContent gateway={gatewayWith("ok")} /></SiteShell></LocaleProvider>);
-
-      for (const [name, state] of [
-        ["Provider manifest", "Not verified"],
-        ["Inference API", "Ready"],
-        ["Payments", "Not verified"],
-      ]) {
-        const row = screen.getByRole("listitem", { name: `${name}: ${state}` });
-        expect(row).toHaveTextContent(`${name} — ${state}`);
-      }
-
-      await user.click(within(screen.getByRole("banner")).getByRole("button", { name: "Language: English" }));
-      await user.click(within(screen.getByRole("navigation", { name: "Website language" })).getByRole("button", { name: "繁體中文" }));
-      expect(window.location.pathname).toBe("/trust");
-      for (const [name, state] of [
-        ["供應商 Manifest", "未驗證"],
-        ["推論 API", "已就緒"],
-        ["付款", "未驗證"],
-      ]) {
-        const row = screen.getByRole("listitem", { name: `${name}：${state}` });
-        expect(row).toHaveTextContent(`${name} — ${state}`);
-      }
-      expect(consoleError.mock.calls.flat().join(" ")).not.toMatch(/same key/i);
-    } finally {
-      consoleError.mockRestore();
-    }
-  });
 });

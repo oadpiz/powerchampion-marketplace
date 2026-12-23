@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
+/** Two linear RGB colours the bands run between; without one they use the homepage spectrum. */
+export type LightTone = [[number, number, number], [number, number, number]];
+
 const VERTEX = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
 
 /**
@@ -12,7 +15,9 @@ const FRAGMENT = `precision highp float;
 uniform vec2 size; uniform float scale; uniform float time; uniform float reveal;
 uniform float from; uniform float to; uniform float fan; uniform vec2 opens;
 uniform vec2 hand; uniform float hold; uniform float stir; uniform float pour;
+uniform vec3 toneA; uniform vec3 toneB; uniform float toned;
 vec3 hue(float i){
+  if(toned>.5)return mix(toneA,toneB,i/7.);
   if(i<1.)return vec3(1.,.48,.24); if(i<2.)return vec3(1.,.24,.44); if(i<3.)return vec3(.68,.3,1.); if(i<4.)return vec3(.34,.36,1.);
   if(i<5.)return vec3(.2,.48,1.); if(i<6.)return vec3(.12,.68,1.); if(i<7.)return vec3(.08,.8,.62); return vec3(.72,.74,.88);
 }
@@ -69,12 +74,18 @@ function compile(gl: WebGLRenderingContext) {
  * as it scrolls. It is decorative: without WebGL the section keeps its plain dark
  * background, and with reduced motion a single still frame is drawn.
  */
-export function HeroLight({ pause, play }: { pause: string; play: string }) {
+export function HeroLight({ pause, play, tone, late = false, paused: held }: { pause: string; play: string; tone?: LightTone; /** Opens the bands further right. */ late?: boolean; /** Set when the page has its own pause button. */ paused?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pausedRef = useRef(false);
   const wakeRef = useRef<() => void>(() => {});
   const [animated, setAnimated] = useState(false);
   const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (held === undefined) return;
+    pausedRef.current = held;
+    wakeRef.current();
+  }, [held]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -94,6 +105,11 @@ export function HeroLight({ pause, play }: { pause: string; play: string }) {
       from: uniform("from"), to: uniform("to"), fan: uniform("fan"), opens: uniform("opens"),
       hand: uniform("hand"), hold: uniform("hold"), stir: uniform("stir"), pour: uniform("pour"),
     };
+    if (tone) {
+      gl.uniform3fv(uniform("toneA"), tone[0]);
+      gl.uniform3fv(uniform("toneB"), tone[1]);
+    }
+    gl.uniform1f(uniform("toned"), tone ? 1 : 0);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let visible = true;
@@ -119,7 +135,7 @@ export function HeroLight({ pause, play }: { pause: string; play: string }) {
       gl.uniform1f(at.from, small ? height - 120 : height - 84);
       gl.uniform1f(at.to, small ? height - 190 : height * 0.47);
       gl.uniform1f(at.fan, small ? 135 : height * 0.4);
-      gl.uniform2f(at.opens, small ? 0 : 0.2, small ? 0.95 : 1.02);
+      gl.uniform2f(at.opens, small ? 0 : late ? 0.44 : 0.2, small ? 0.95 : late ? 1.16 : 1.02);
     };
     const paint = () => {
       const still = reduced.matches;
@@ -197,7 +213,7 @@ export function HeroLight({ pause, play }: { pause: string; play: string }) {
       area.removeEventListener("pointercancel", leave);
       wakeRef.current = () => {};
     };
-  }, []);
+  }, [tone, late]);
 
   const toggle = () => {
     pausedRef.current = !paused;
@@ -208,7 +224,7 @@ export function HeroLight({ pause, play }: { pause: string; play: string }) {
   return (
     <>
       <canvas ref={canvasRef} className="hm-hero-light" aria-hidden="true" />
-      {animated && (
+      {animated && held === undefined && (
         <button type="button" className="hm-hero-pause" onClick={toggle} aria-label={paused ? play : pause}>
           <svg viewBox="0 0 20 20" aria-hidden="true">
             {paused ? <path d="M6 3.5v13l11-6.5z" /> : <path d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z" />}

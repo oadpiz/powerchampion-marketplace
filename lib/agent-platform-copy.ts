@@ -9,54 +9,36 @@ export type AgentPlatformOutcome = {
 };
 
 export type AgentPlatformCopy = {
-  eyebrow: string;
   title: [string, string];
   lead: string;
-  taskCta: string;
-  buildCta: string;
-  galleryCta: string;
   contactCta: string;
-  requirement: string;
   pause: string;
   resume: string;
-  heroBenefits: string[];
   previewCta: string;
-  outcomesEyebrow: string;
   outcomesTitle: string;
   outcomesLead: string;
   inputLabel: string;
   outputLabel: string;
-  outcomeCta: string;
   outcomes: AgentPlatformOutcome[];
   heroVisual: {
     label: string;
     brief: string;
-    plan: string;
     material: string;
     deliverable: string;
-    review: string;
     filename: string;
     sections: Array<{ title: string; body: string }>;
   };
-  capabilitiesEyebrow: string;
   capabilitiesTitle: string;
   capabilitiesLead: string;
   capabilities: Array<{ title: string; body: string }>;
   fileLabel: string;
   fileNote: string;
-  valueEyebrow: string;
-  valueTitle: string;
-  valueLead: string;
-  values: Array<{ title: string; body: string }>;
-  workflowEyebrow: string;
   workflowTitle: string;
   workflow: Array<{ title: string; body: string }>;
-  serviceEyebrow: string;
   serviceTitle: string;
   serviceLead: string;
   serviceItems: string[];
   serviceNote: string;
-  faqEyebrow: string;
   faqTitle: string;
   faqs: Array<{ question: string; answer: string }>;
   closingTitle: string;
@@ -65,26 +47,19 @@ export type AgentPlatformCopy = {
 
 export const agentPlatformCopy: Record<HomeLanguage, AgentPlatformCopy> = {
   en: {
-    eyebrow: "POWER CHAMPION AGENTS",
     title: [
       "Give AI your data.",
       "Get reports and action lists."
     ],
-    lead: "Turn CSVs, proposals, and meeting notes into editable reports and action lists. Guide the work as it runs, then review the files before you use them.",
-    taskCta: "Start with a task",
-    buildCta: "Create your agent",
-    galleryCta: "Explore use cases",
+    lead: "We build custom agents that turn CSVs, proposals and meeting notes into editable reports and action lists. Your team reviews the files before using them.",
     contactCta: "Discuss a custom agent",
-    requirement: "Tasks require a signed-in account and your own customer API key. Check Tasks for current service availability.",
     pause: "Pause page motion",
     resume: "Resume page motion",
     heroVisual: {
       label: "Illustrative deliverable example",
       brief: "Prepare this week’s operations review",
-      plan: "Summarize. Check. Plan.",
       material: "Weekly figures + reference notes",
       deliverable: "Weekly operations review",
-      review: "A draft for your review.",
       filename: "weekly-review.docx",
       sections: [
         {
@@ -101,7 +76,6 @@ export const agentPlatformCopy: Record<HomeLanguage, AgentPlatformCopy> = {
         }
       ]
     },
-    capabilitiesEyebrow: "LESS SORTING. MORE TO WORK WITH.",
     capabilitiesTitle: "Let the agent prepare. Keep the decisions.",
     capabilitiesLead: "Bring the source material and define the result. The agent helps organize the work; you can follow, guide, and review it.",
     capabilities: [
@@ -131,66 +105,56 @@ export const agentPlatformCopy: Record<HomeLanguage, AgentPlatformCopy> = {
       }
     ],
     fileLabel: "DELIVERABLES YOU CAN KEEP EDITING",
-    fileNote: "Download TXT, MD, CSV, JSON, or DOCX outputs. Check the content, make your edits, and share when it is ready.",
-    workflowEyebrow: "YOUR FIRST TASK",
-    workflowTitle: "Define it. Run it. Review the files.",
+    fileNote: "Agents can prepare TXT, MD, CSV, JSON or DOCX files. Check the content, make your edits, and share when it is ready.",
+    workflowTitle: "From a recurring task to a working agent",
     workflow: [
       {
-        title: "Choose a task or create an agent",
-        body: "Start from a task template, or create a reusable agent for work you repeat."
+        title: "Describe the task",
+        body: "Show us the recurring work, the source material and the result you expect."
       },
       {
-        title: "Add your material and run the task",
-        body: "Add your sources, review the task and service availability, then confirm execution. Follow progress and add guidance when needed."
+        title: "Agree on the scope",
+        body: "We confirm data access, integrations, review steps, deliverables and price before building."
       },
       {
-        title: "Review and take it forward",
-        body: "Check the result, refine what needs attention, and download the files you need."
+        title: "Test and hand over",
+        body: "Check the agent against your own examples, then agree on deployment and support."
       }
     ],
-    serviceEyebrow: "CUSTOM AGENT DEVELOPMENT",
     serviceTitle: "Your recurring work. Your company’s agent.",
-    serviceLead: "Turn recurring reports, proposal reviews, or handovers into an agent built around your team. Custom development is a separate service, with the workflow, data access, and deliverables agreed before implementation.",
+    serviceLead: "Turn recurring reports, proposal reviews, or handovers into an agent built around your team. We agree on the workflow, data access, and deliverables before we build.",
     serviceItems: [
       "Define the recurring task, expected outputs, and acceptance criteria",
       "Confirm source data, permissions, and any required connections",
       "Agree on deliverables, deployment, and handover"
     ],
-    serviceNote: "Company integrations and deployment arrangements are assessed and priced for each project; they are not included automatically with self-service tasks.",
-    faqEyebrow: "A FEW THINGS TO KNOW",
-    faqTitle: "Before your first task.",
+    serviceNote: "Integrations and deployment are assessed and priced for each project.",
+    faqTitle: "Before we start.",
     faqs: [
       {
-        question: "What do I need to run a task?",
-        answer: "Sign in to your account and provide your own customer API key. You can start directly from a task template in Tasks; choosing a saved agent is optional. Add your material, review the task, and run it when the service is available."
+        question: "What do you need from us to start?",
+        answer: "A description of the recurring task, a few examples of the source material, and the result you expect. We then discuss data access, integrations and acceptance criteria."
       },
       {
-        question: "What can an agent do today?",
-        answer: "Read reference material, analyze CSV data, read approved HTTPS sources within defined limits, and prepare file outputs. Plans and progress are visible, and you can pause, steer, or cancel. Web access is limited reading; it does not provide general browser automation."
+        question: "What kind of work suits an agent?",
+        answer: "Work that starts from reference material and ends in a file: analysing CSV data, comparing proposals, summarising notes, and preparing reports or action lists."
       },
       {
-        question: "Can I download the results?",
-        answer: "Yes. Tasks can produce downloadable TXT, MD, CSV, JSON, and DOCX files. These are output formats. Review the generated content before relying on it or sharing it."
+        question: "Can an agent connect to our systems?",
+        answer: "Integrations are assessed for each project. Before building, we agree on the systems, the permissions, and the actions that need a person’s approval."
       },
       {
-        question: "Can you build an agent for our company?",
-        answer: "Yes. Custom agent development is a separate service. We work with you to define the use case and agree on company data, connections, permissions, deployment, and delivery scope."
+        question: "How is a custom agent priced?",
+        answer: "Each project gets its own quote, based on the workflow, data access, integrations and deployment."
       }
     ],
     closingTitle: "What would you like to take off your desk?",
-    closingLead: "Start with a CSV, a set of proposals, or meeting notes. Leave with files you can review and take forward.",
-    heroBenefits: [
-      "Editable files to download",
-      "Visible plans and progress",
-      "An agent you can reuse"
-    ],
+    closingLead: "Tell us about a report, review or handover your team repeats. We will discuss what an agent could prepare for you.",
     previewCta: "See example deliverables",
-    outcomesEyebrow: "START WITH THE RESULT",
     outcomesTitle: "Your material in. Useful files out.",
-    outcomesLead: "Choose a task, supply your own material, and ask for the files you need. These three starting points are available in Tasks.",
+    outcomesLead: "These are three common starting points. We shape the material, checks and files around how your team works.",
     inputLabel: "You provide",
     outputLabel: "You take away",
-    outcomeCta: "Start this task",
     outcomes: [
       {
         title: "From CSV to report.",
@@ -214,45 +178,21 @@ export const agentPlatformCopy: Record<HomeLanguage, AgentPlatformCopy> = {
         benefit: "Make the next steps clear; missing owners or dates stay marked."
       }
     ],
-    valueEyebrow: "WHY POWER CHAMPION",
-    valueTitle: "One partner for the work ahead.",
-    valueLead: "Start with a practical task. Keep a clear path to the models, agent development, and compute your next step may need.",
-    values: [
-      {
-        title: "Models, agents, and GPU infrastructure",
-        body: "Discuss model APIs, agent applications, and GPU capacity with one technical partner as your requirements develop."
-      },
-      {
-        title: "A process you can intervene in",
-        body: "Visible plans and progress keep you involved. Pause, add direction, or cancel instead of waiting until the end to respond."
-      },
-      {
-        title: "Start yourself. Build further with us.",
-        body: "Try a defined workflow with the available tools. Company data access and tailored processes can become a separately scoped development project."
-      }
-    ]
   },
   "zh-Hant": {
-    eyebrow: "POWER CHAMPION 智能體",
     title: [
       "把資料交給 AI，",
       "帶走報告與行動清單。"
     ],
-    lead: "把 CSV、提案與會議紀錄，整理成可編輯的報告與行動清單。過程能補充指示，成果由你審閱後使用。",
-    taskCta: "從一個任務開始",
-    buildCta: "建立你的智能體",
-    galleryCta: "探索應用情境",
+    lead: "我們依團隊需求打造智能體，把 CSV、提案與會議紀錄整理成可編輯的報告與行動清單。成果由你審閱後使用。",
     contactCta: "洽詢智能體客製服務",
-    requirement: "執行任務需登入帳號，並使用自己的客戶 API 金鑰。服務目前是否可用，請查看任務工作台。",
     pause: "暫停頁面動態",
     resume: "繼續頁面動態",
     heroVisual: {
       label: "交付成果示意範例",
       brief: "整理本週營運資料，準備下週行動",
-      plan: "彙整、查核、列出下一步",
       material: "本週數據 + 參考紀錄",
       deliverable: "營運週報",
-      review: "供你審閱與修改的草稿。",
       filename: "weekly-review.docx",
       sections: [
         {
@@ -269,9 +209,8 @@ export const agentPlatformCopy: Record<HomeLanguage, AgentPlatformCopy> = {
         }
       ]
     },
-    capabilitiesEyebrow: "把整理工作，變成可用成果",
-    capabilitiesTitle: "讓 Agent 整理，由你掌握決策。",
-    capabilitiesLead: "提供資料、說清楚想拿到什麼。Agent 協助梳理與產出，你能看進度、補充方向並檢查結果。",
+    capabilitiesTitle: "讓智能體整理，由你掌握決策。",
+    capabilitiesLead: "提供資料、說清楚想拿到什麼。智能體協助梳理與產出，你能看進度、補充方向並檢查結果。",
     capabilities: [
       {
         title: "把分散資料，集中成重點",
@@ -299,66 +238,56 @@ export const agentPlatformCopy: Record<HomeLanguage, AgentPlatformCopy> = {
       }
     ],
     fileLabel: "可以接著編輯的交付檔案",
-    fileNote: "下載 TXT、MD、CSV、JSON 或 DOCX 成果。確認內容、完成修改，再交付或分享。",
-    workflowEyebrow: "從第一個任務開始",
-    workflowTitle: "設定、執行、帶走檔案。",
+    fileNote: "智能體可以產出 TXT、MD、CSV、JSON 或 DOCX 檔案。確認內容、完成修改，再交付或分享。",
+    workflowTitle: "從重複的工作，到可用的智能體",
     workflow: [
       {
-        title: "選任務範本，或建立可重用 Agent",
-        body: "直接從任務範本開始；經常重複的工作，也可以先建立自己的 Agent。"
+        title: "說明工作內容",
+        body: "告訴我們哪些工作一再重複、資料從哪裡來，以及你期待的成果。"
       },
       {
-        title: "補上資料，確認後執行",
-        body: "加入來源資料，確認任務內容與服務可用狀態後執行。過程能查看進度並補充指示。"
+        title: "確認專案範圍",
+        body: "動工前，先確認資料存取、系統串接、審核步驟、交付項目與報價。"
       },
       {
-        title: "審閱、下載、接著用",
-        body: "檢查結果，調整需要留意的內容，下載工作所需的檔案。"
+        title: "測試與交接",
+        body: "用你自己的案例檢查智能體，再約定部署方式與後續支援。"
       }
     ],
-    serviceEyebrow: "智能體客製開發",
-    serviceTitle: "把重複工作，做成企業自己的 Agent。",
-    serviceLead: "從定期彙報、提案審閱或跨團隊交接開始，打造符合團隊流程的智能體。客製開發是另一項服務，實作前先確認工作流程、資料存取與交付成果。",
+    serviceTitle: "把重複工作，做成企業自己的智能體。",
+    serviceLead: "從定期彙報、提案審閱或跨團隊交接開始，打造符合團隊流程的智能體。動工前，先確認工作流程、資料存取與交付成果。",
     serviceItems: [
       "定義重複任務、預期成果與驗收條件",
       "確認資料來源、權限與必要串接範圍",
       "約定交付項目、部署方式與交接內容"
     ],
-    serviceNote: "企業系統串接與部署條件需依專案評估、另行報價，不會隨自助任務自動提供。",
-    faqEyebrow: "開始前，先了解",
-    faqTitle: "關於你的第一個任務。",
+    serviceNote: "系統串接與部署條件，依專案評估與報價。",
+    faqTitle: "開始之前，常見的問題。",
     faqs: [
       {
-        question: "執行任務需要準備什麼？",
-        answer: "需登入帳號，並提供自己的客戶 API 金鑰。可直接在任務工作台從範本開始，選用已儲存的 Agent 是選填。補上資料、確認任務內容，並在服務可用時執行即可。"
+        question: "開始前需要提供什麼？",
+        answer: "請說明重複的工作、附上幾份資料範例，以及你期待的成果。接著我們會討論資料存取、系統串接與驗收條件。"
       },
       {
-        question: "目前智能體可以做哪些工作？",
-        answer: "可閱讀參考資料、分析 CSV、在限定範圍內讀取核准的 HTTPS 來源，並產出檔案。計畫與進度可見，也能暫停、補充指示或取消。網頁存取僅限讀取內容，不提供通用瀏覽器自動操作。"
+        question: "哪些工作適合交給智能體？",
+        answer: "從參考資料開始、以檔案結束的工作：分析 CSV、比較提案、彙整紀錄，以及準備報告或行動清單。"
       },
       {
-        question: "完成的結果可以下載嗎？",
-        answer: "可以。任務可產出 TXT、MD、CSV、JSON 與 DOCX 檔案供下載；這些是輸出格式。採用或分享產出內容前，請先審閱確認。"
+        question: "智能體可以連接公司的系統嗎？",
+        answer: "系統串接依專案評估。動工前，我們會先約定要連接的系統、權限，以及哪些動作需要人工核准。"
       },
       {
-        question: "可以為公司客製智能體嗎？",
-        answer: "可以。客製開發為另行規劃的服務。我們會一起釐清應用需求，確認公司資料、系統串接、權限、部署方式與交付範圍。"
+        question: "客製智能體怎麼計價？",
+        answer: "依專案報價，取決於工作流程、資料存取、系統串接與部署方式。"
       }
     ],
     closingTitle: "下一份報告，從你手上的資料開始。",
-    closingLead: "帶入 CSV、提案或會議紀錄，取得能審閱、修改並接著使用的檔案。",
-    heroBenefits: [
-      "可編輯的交付檔案",
-      "看得見、能介入的過程",
-      "設定一次，重複使用"
-    ],
+    closingLead: "告訴我們團隊反覆在做的報告、審閱或交接，一起討論智能體能幫你準備什麼。",
     previewCta: "看交付成果範例",
-    outcomesEyebrow: "先看你能帶走什麼",
     outcomesTitle: "交入資料，帶走可用的檔案。",
-    outcomesLead: "選一個工作情境，加入自己的資料，指定要交付的成果。這三種起點，都能在任務工作台直接開始。",
+    outcomesLead: "這是三種常見的起點。資料、檢查方式與交付檔案，都依團隊的工作方式調整。",
     inputLabel: "你提供",
     outputLabel: "你帶走",
-    outcomeCta: "用這個情境開始",
     outcomes: [
       {
         title: "數據，變成分析報告。",
@@ -382,46 +311,22 @@ export const agentPlatformCopy: Record<HomeLanguage, AgentPlatformCopy> = {
         benefit: "把已定事項和下一步分開；缺少的負責人與日期保留待補。"
       }
     ],
-    valueEyebrow: "為什麼選擇 POWER CHAMPION",
-    valueTitle: "從第一個任務，到下一階段需求。",
-    valueLead: "先把一件具體工作做起來。後續需要模型、智能體開發或 GPU 算力，也有同一個團隊可以討論。",
-    values: [
-      {
-        title: "模型、Agent、GPU，同一個技術夥伴",
-        body: "從模型 API、智能體應用到 GPU 算力，可向同一團隊討論需求與後續擴充。"
-      },
-      {
-        title: "工作過程，你可以介入",
-        body: "計畫與進度看得見；有新資訊時能暫停、補充方向或取消，不必等到最後才回應。"
-      },
-      {
-        title: "先自己開始，再走向企業客製",
-        body: "先用現有工具驗證一項工作；需要公司資料權限與專屬流程時，再另案規劃開發。"
-      }
-    ]
   },
 
   ja: {
-    eyebrow: "POWER CHAMPION AGENTS",
     title: [
       "資料を AI に渡して、",
       "レポートと行動リストを手元に。"
     ],
-    lead: "CSV、提案書、会議メモを、編集できるレポートと行動リストに。途中で指示を加え、内容を確認してから使えます。",
-    taskCta: "タスクから始める",
-    buildCta: "エージェントを作成",
-    galleryCta: "活用シーンを見る",
+    lead: "CSV、提案書、会議メモを、編集できるレポートと行動リストに整えるエージェントを開発します。内容を確認してからお使いいただけます。",
     contactCta: "カスタム開発を相談",
-    requirement: "タスクの実行には、アカウントへのログインとご自身の顧客用 API キーが必要です。現在の提供状況はタスク画面で確認できます。",
     pause: "ページの動きを停止",
     resume: "ページの動きを再開",
     heroVisual: {
       label: "成果物の構成例",
       brief: "今週の業務を振り返り、来週の行動を整理",
-      plan: "まとめる。確かめる。計画する。",
       material: "今週のデータ ＋ 参考メモ",
       deliverable: "業務週報",
-      review: "確認・編集用の下書き。",
       filename: "weekly-review.docx",
       sections: [
         {
@@ -438,7 +343,6 @@ export const agentPlatformCopy: Record<HomeLanguage, AgentPlatformCopy> = {
         }
       ]
     },
-    capabilitiesEyebrow: "整理する時間を、次の検討へ",
     capabilitiesTitle: "準備はエージェントに。判断はあなたに。",
     capabilitiesLead: "資料と欲しい成果物を伝えれば、エージェントが整理を支援。過程を確認し、方向を調整しながら進められます。",
     capabilities: [
@@ -468,66 +372,56 @@ export const agentPlatformCopy: Record<HomeLanguage, AgentPlatformCopy> = {
       }
     ],
     fileLabel: "引き続き編集できる成果物",
-    fileNote: "TXT、MD、CSV、JSON、DOCX をダウンロード。内容を確認・修正し、準備ができてから共有できます。",
-    workflowEyebrow: "最初のタスクへ",
-    workflowTitle: "設定して、実行して、ファイルを確認。",
+    fileNote: "エージェントは TXT、MD、CSV、JSON、DOCX のファイルを作成できます。内容を確認・修正し、準備ができてから共有できます。",
+    workflowTitle: "繰り返す業務から、使えるエージェントへ",
     workflow: [
       {
-        title: "タスクを選ぶ、またはエージェントを作る",
-        body: "タスクのテンプレートから直接開始。繰り返す仕事には、再利用できるエージェントも作れます。"
+        title: "業務を共有",
+        body: "繰り返す業務、資料の出典、期待する成果物をお聞かせください。"
       },
       {
-        title: "資料を追加し、確認して実行",
-        body: "資料を追加し、タスクの内容と提供状況を確認して実行します。進捗を見ながら指示を加えられます。"
+        title: "範囲を合意",
+        body: "データへのアクセス、システム連携、確認の手順、成果物、費用を開発前に確認します。"
       },
       {
-        title: "確認して、次へつなげる",
-        body: "結果を確かめ、必要な内容を整えて、使いたいファイルをダウンロードします。"
+        title: "検証して引き渡し",
+        body: "実際の事例でエージェントを確認し、導入方法と支援の内容を決めます。"
       }
     ],
-    serviceEyebrow: "エージェントのカスタム開発",
     serviceTitle: "繰り返す仕事を、自社のエージェントに。",
-    serviceLead: "定期レポート、提案の検討、部署間の引き継ぎなど、チームの手順に合わせたエージェントを開発します。カスタム開発は別サービスとして、実装前に業務手順、データへのアクセス、成果物を合意します。",
+    serviceLead: "定期レポート、提案の検討、部署間の引き継ぎなど、チームの手順に合わせたエージェントを開発します。業務手順、データへのアクセス、成果物は、開発前に合意します。",
     serviceItems: [
       "繰り返す仕事、期待する成果物、受入条件を定義",
       "データ源、権限、必要な接続の範囲を確認",
       "納品物、導入方法、引き継ぎ内容を合意"
     ],
-    serviceNote: "社内システムへの接続や導入条件は、案件ごとに評価・見積もりを行います。セルフサービスのタスクに自動で含まれるものではありません。",
-    faqEyebrow: "はじめに知っておきたいこと",
-    faqTitle: "最初のタスクの前に。",
+    serviceNote: "システム連携と導入条件は、案件ごとに評価し、お見積もりします。",
+    faqTitle: "ご相談の前に。",
     faqs: [
       {
-        question: "タスクの実行には何が必要ですか？",
-        answer: "アカウントにログインし、ご自身の顧客用 API キーを用意してください。タスク画面のテンプレートから直接開始でき、保存済みエージェントの選択は任意です。資料を追加し、内容と提供状況を確認して実行してください。"
+        question: "相談の前に何を用意すればよいですか？",
+        answer: "繰り返している業務の説明、資料の例をいくつか、期待する成果物をご用意ください。その後、データへのアクセス、システム連携、受入条件を話し合います。"
       },
       {
-        question: "現在、どのような仕事ができますか？",
-        answer: "参考資料の読み取り、CSV の分析、許可された HTTPS 情報源の限定的な読み取り、ファイルの作成に対応しています。計画と進捗を確認でき、一時停止、指示の追加、キャンセルも可能です。ウェブへのアクセスは読み取りに限られ、汎用的なブラウザー操作の自動化には対応していません。"
+        question: "どのような業務に向いていますか？",
+        answer: "参考資料から始まり、ファイルで終わる業務です。CSV の分析、提案の比較、メモの要約、レポートや行動リストの作成などが当てはまります。"
       },
       {
-        question: "成果物はダウンロードできますか？",
-        answer: "はい。TXT、MD、CSV、JSON、DOCX のファイルを作成し、ダウンロードできます。これらは出力形式です。内容を利用、共有する前にご確認ください。"
+        question: "社内システムと連携できますか？",
+        answer: "連携は案件ごとに評価します。開発前に、対象のシステム、権限、人の承認が必要な操作を合意します。"
       },
       {
-        question: "自社向けのエージェントを開発できますか？",
-        answer: "はい。カスタム開発は別途ご相談いただくサービスです。用途を整理し、社内データ、接続先、権限、導入方法、納品範囲を個別に合意します。"
+        question: "料金はどのように決まりますか？",
+        answer: "業務手順、データへのアクセス、システム連携、導入方法をもとに、案件ごとにお見積もりします。"
       }
     ],
     closingTitle: "次のレポートは、手元の資料から。",
-    closingLead: "CSV、提案書、会議メモから、確認・編集して次の仕事に使えるファイルへ。",
-    heroBenefits: [
-      "編集できるファイル",
-      "計画と進捗が見える",
-      "繰り返し使えるエージェント"
-    ],
+    closingLead: "チームで繰り返しているレポート、確認作業、引き継ぎをお聞かせください。エージェントに任せられる準備を一緒に考えます。",
     previewCta: "成果物の例を見る",
-    outcomesEyebrow: "受け取れる成果物から選ぶ",
     outcomesTitle: "手元の資料を、使えるファイルへ。",
-    outcomesLead: "仕事を選び、ご自身の資料と欲しい成果物を伝えてください。この 3 つのタスクは、タスク画面から始められます。",
+    outcomesLead: "よくある 3 つの出発点です。資料、確認の手順、成果物は、チームの進め方に合わせて決めます。",
     inputLabel: "用意するもの",
     outputLabel: "受け取るもの",
-    outcomeCta: "このタスクを始める",
     outcomes: [
       {
         title: "データから分析レポートへ。",
@@ -551,45 +445,21 @@ export const agentPlatformCopy: Record<HomeLanguage, AgentPlatformCopy> = {
         benefit: "決定事項と次の行動を分け、不明な担当者や日付は未確認として残します。"
       }
     ],
-    valueEyebrow: "POWER CHAMPION を選ぶ理由",
-    valueTitle: "最初のタスクから、その先の要件まで。",
-    valueLead: "まずは具体的な仕事から。次に必要になるモデル、エージェント開発、GPU 基盤も、同じチームに相談できます。",
-    values: [
-      {
-        title: "モデル・エージェント・GPU を一つの窓口で",
-        body: "モデル API、エージェントの活用、GPU の計算資源まで、要件の変化に合わせて同じ技術パートナーと検討できます。"
-      },
-      {
-        title: "途中で関われる作業プロセス",
-        body: "計画と進捗を確認し、新しい情報があれば一時停止、追加指示、キャンセル。最後まで待たずに方向を伝えられます。"
-      },
-      {
-        title: "自分で始めて、個別開発へ広げる",
-        body: "既存のツールで一つの仕事を試し、社内データへのアクセスや独自の手順が必要になれば、別途開発を相談できます。"
-      }
-    ]
   },
   ko: {
-    eyebrow: "POWER CHAMPION AGENTS",
     title: [
       "자료를 AI에 맡기고,",
       "보고서와 할 일 목록을 받으세요."
     ],
-    lead: "CSV, 제안서, 회의 메모를 편집 가능한 보고서와 할 일 목록으로 정리하세요. 진행 중 지시를 더하고, 결과를 검토한 뒤 활용할 수 있습니다.",
-    taskCta: "작업부터 시작하기",
-    buildCta: "에이전트 만들기",
-    galleryCta: "활용 사례 살펴보기",
+    lead: "CSV, 제안서, 회의 메모를 편집 가능한 보고서와 실행 목록으로 정리하는 맞춤형 에이전트를 개발합니다. 결과는 직접 검토한 뒤 사용하세요.",
     contactCta: "맞춤 에이전트 상담",
-    requirement: "작업을 실행하려면 계정에 로그인하고 본인의 고객용 API 키를 사용해야 합니다. 현재 서비스 이용 가능 여부는 작업 화면에서 확인하세요.",
     pause: "페이지 움직임 일시 정지",
     resume: "페이지 움직임 다시 시작",
     heroVisual: {
       label: "결과물 구성 예시",
       brief: "이번 주 운영 자료와 다음 주 할 일 정리",
-      plan: "요약하고, 확인하고, 계획하기",
       material: "주간 데이터 + 참고 메모",
       deliverable: "주간 운영 보고서",
-      review: "검토하고 수정할 초안.",
       filename: "weekly-review.docx",
       sections: [
         {
@@ -606,7 +476,6 @@ export const agentPlatformCopy: Record<HomeLanguage, AgentPlatformCopy> = {
         }
       ]
     },
-    capabilitiesEyebrow: "자료 정리에서 활용할 결과로",
     capabilitiesTitle: "준비는 에이전트와. 판단은 직접.",
     capabilitiesLead: "자료와 원하는 결과를 알려주세요. 에이전트의 정리 과정을 확인하고 방향을 안내하며 결과를 검토할 수 있습니다.",
     capabilities: [
@@ -636,66 +505,56 @@ export const agentPlatformCopy: Record<HomeLanguage, AgentPlatformCopy> = {
       }
     ],
     fileLabel: "계속 편집할 수 있는 결과물",
-    fileNote: "TXT, MD, CSV, JSON, DOCX를 다운로드하세요. 내용을 검토하고 수정한 뒤 준비되면 공유할 수 있습니다.",
-    workflowEyebrow: "첫 작업 시작하기",
-    workflowTitle: "설정하고, 실행하고, 파일을 검토하세요.",
+    fileNote: "에이전트는 TXT, MD, CSV, JSON, DOCX 파일을 만들 수 있습니다. 내용을 검토하고 수정한 뒤 준비되면 공유하세요.",
+    workflowTitle: "반복 업무에서 실제로 쓰는 에이전트로",
     workflow: [
       {
-        title: "작업 템플릿 선택 또는 에이전트 만들기",
-        body: "작업 템플릿에서 바로 시작하세요. 반복하는 업무에는 다시 쓸 수 있는 에이전트도 만들 수 있습니다."
+        title: "업무 설명",
+        body: "반복되는 업무, 자료의 출처, 기대하는 결과를 알려주세요."
       },
       {
-        title: "자료를 추가하고 확인 후 실행",
-        body: "자료를 추가하고 작업 내용과 서비스 이용 가능 여부를 확인한 뒤 실행하세요. 진행 상황을 보며 지시를 더할 수 있습니다."
+        title: "범위 합의",
+        body: "개발 전에 데이터 접근, 시스템 연동, 검토 단계, 결과물, 비용을 확인합니다."
       },
       {
-        title: "검토하고 다음 단계로",
-        body: "결과를 확인하고 필요한 부분을 다듬은 뒤, 사용할 파일을 다운로드하세요."
+        title: "검증과 인계",
+        body: "실제 사례로 에이전트를 확인한 뒤 배포 방식과 지원 범위를 정합니다."
       }
     ],
-    serviceEyebrow: "맞춤 에이전트 개발",
     serviceTitle: "반복 업무를 우리 회사의 에이전트로.",
-    serviceLead: "정기 보고, 제안 검토, 팀 간 인수인계를 팀의 절차에 맞는 에이전트로 만드세요. 맞춤 개발은 별도 서비스이며, 구현 전에 업무 흐름, 데이터 접근, 결과물을 협의합니다.",
+    serviceLead: "정기 보고, 제안 검토, 팀 간 인수인계를 팀의 절차에 맞는 에이전트로 만드세요. 개발 전에 업무 흐름, 데이터 접근, 결과물을 협의합니다.",
     serviceItems: [
       "반복 업무, 기대 결과물, 검수 기준 정의",
       "자료 출처, 권한, 필요한 연결 범위 확인",
       "제공 결과물, 배포 방식, 인수인계 내용 합의"
     ],
-    serviceNote: "사내 시스템 연결과 배포 조건은 프로젝트마다 검토하고 별도로 견적을 산정합니다. 셀프서비스 작업에 자동으로 포함되지 않습니다.",
-    faqEyebrow: "시작하기 전에",
-    faqTitle: "첫 작업을 위한 안내.",
+    serviceNote: "시스템 연동과 배포 조건은 프로젝트마다 검토하고 견적을 드립니다.",
+    faqTitle: "시작하기 전에.",
     faqs: [
       {
-        question: "작업을 실행하려면 무엇이 필요한가요?",
-        answer: "계정에 로그인하고 본인의 고객용 API 키를 제공하세요. 작업 화면의 템플릿에서 바로 시작할 수 있으며, 저장한 에이전트 선택은 선택 사항입니다. 자료를 추가하고 작업 내용을 검토한 뒤 서비스 이용이 가능하면 실행하세요."
+        question: "상담 전에 무엇을 준비해야 하나요?",
+        answer: "반복되는 업무 설명, 자료 예시 몇 개, 기대하는 결과를 준비해 주세요. 이후 데이터 접근, 시스템 연동, 인수 기준을 함께 논의합니다."
       },
       {
-        question: "현재 어떤 업무를 할 수 있나요?",
-        answer: "참고 자료 읽기, CSV 분석, 승인된 HTTPS 자료의 제한적인 읽기, 파일 생성이 가능합니다. 계획과 진행 상황을 확인하고 일시 정지, 지시 추가, 취소를 할 수 있습니다. 웹 접근은 자료 읽기로 한정되며, 범용 브라우저 자동화는 제공하지 않습니다."
+        question: "어떤 업무에 적합한가요?",
+        answer: "참고 자료에서 시작해 파일로 끝나는 업무입니다. CSV 분석, 제안 비교, 메모 요약, 보고서나 실행 목록 작성이 해당합니다."
       },
       {
-        question: "결과를 다운로드할 수 있나요?",
-        answer: "네. 작업에서 TXT, MD, CSV, JSON, DOCX 파일을 생성하고 다운로드할 수 있습니다. 이 목록은 출력 형식입니다. 결과를 사용하거나 공유하기 전에 내용을 검토하세요."
+        question: "사내 시스템과 연결할 수 있나요?",
+        answer: "연동은 프로젝트마다 검토합니다. 개발 전에 연결할 시스템, 권한, 사람의 승인이 필요한 작업을 합의합니다."
       },
       {
-        question: "회사에 맞는 에이전트도 개발할 수 있나요?",
-        answer: "네. 맞춤 개발은 별도로 협의하는 서비스입니다. 활용 목적을 정하고 회사 데이터, 시스템 연결, 권한, 배포 방식, 제공 범위를 함께 합의합니다."
+        question: "비용은 어떻게 정해지나요?",
+        answer: "업무 흐름, 데이터 접근, 시스템 연동, 배포 방식에 따라 프로젝트별로 견적을 드립니다."
       }
     ],
     closingTitle: "다음 보고서는 내 자료에서 시작하세요.",
-    closingLead: "CSV, 제안서, 회의 메모를 검토하고 수정해 다음 업무에 쓸 수 있는 파일로 정리하세요.",
-    heroBenefits: [
-      "편집 가능한 파일",
-      "계획과 진행 상황 확인",
-      "다시 쓰는 내 에이전트"
-    ],
+    closingLead: "팀에서 반복하는 보고, 검토, 인수인계를 알려주세요. 에이전트가 무엇을 준비할 수 있을지 함께 논의합니다.",
     previewCta: "결과물 예시 보기",
-    outcomesEyebrow: "받고 싶은 결과부터",
     outcomesTitle: "내 자료를, 쓸 수 있는 파일로.",
-    outcomesLead: "업무를 선택하고 직접 자료를 제공한 뒤 필요한 결과물을 요청하세요. 이 세 가지 작업은 작업 화면에서 시작할 수 있습니다.",
+    outcomesLead: "자주 시작하는 세 가지 업무입니다. 자료, 확인 절차, 결과 파일은 팀의 업무 방식에 맞춥니다.",
     inputLabel: "제공할 자료",
     outputLabel: "받을 결과물",
-    outcomeCta: "이 작업 시작하기",
     outcomes: [
       {
         title: "데이터를 분석 보고서로.",
@@ -719,22 +578,5 @@ export const agentPlatformCopy: Record<HomeLanguage, AgentPlatformCopy> = {
         benefit: "결정과 다음 할 일을 구분하고, 없는 담당자나 날짜는 미정으로 남깁니다."
       }
     ],
-    valueEyebrow: "POWER CHAMPION을 선택하는 이유",
-    valueTitle: "첫 작업부터 다음 단계의 요구까지.",
-    valueLead: "구체적인 업무부터 시작하세요. 이후 필요한 모델, 에이전트 개발, GPU 인프라도 같은 팀과 논의할 수 있습니다.",
-    values: [
-      {
-        title: "모델·에이전트·GPU를 한 기술 파트너와",
-        body: "모델 API, 에이전트 활용, GPU 자원까지 요구사항이 발전하는 과정에서 같은 팀과 검토할 수 있습니다."
-      },
-      {
-        title: "직접 개입할 수 있는 작업 과정",
-        body: "계획과 진행 상황을 확인하고, 새 정보가 생기면 일시 정지하거나 지시를 더하고 취소할 수 있습니다."
-      },
-      {
-        title: "직접 시작하고 맞춤 개발로 확장",
-        body: "기존 도구로 한 가지 업무를 검토한 뒤, 회사 데이터 권한이나 고유한 절차가 필요하면 별도 개발을 논의할 수 있습니다."
-      }
-    ]
   }
 };

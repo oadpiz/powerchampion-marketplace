@@ -1,17 +1,12 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ApiReferenceContent } from "../components/api-reference-content";
 import { IntegrationBuilder } from "../components/integration-builder";
-import { InternationalSite } from "../components/international-site";
 import { LocaleProvider } from "../components/locale-provider";
 import { ModelComparison } from "../components/model-comparison";
 import { ModelDetailContent } from "../components/model-detail-content";
-import { ModelMarketplace } from "../components/model-marketplace";
-import { PricingCalculator } from "../components/pricing-calculator";
 import { buildIntegrationExample } from "../lib/integration-examples";
-import { INTERNATIONAL_CONTENT } from "../lib/international-content";
-import { INTERNATIONAL_LANGUAGES } from "../lib/languages";
 import { estimateModelCost } from "../lib/model-comparison";
 import { MODEL_CATALOG, filterModels } from "../lib/models";
 import { modelServiceJsonLd } from "../lib/structured-data";
@@ -22,10 +17,6 @@ const video = MODEL_CATALOG.find((model) => model.id === VIDEO_ID)!;
 beforeEach(() => act(() => window.history.replaceState({}, "", "/models")));
 afterEach(() => act(() => window.history.replaceState({}, "", "/")));
 
-function normalizedText(element: Element) {
-  return element.textContent?.replace(/\s+/g, " ").trim();
-}
-
 describe("video model listing", () => {
   it("is a video-category catalog entry priced at US$0.05 per output second", () => {
     expect(video).toBeDefined();
@@ -35,18 +26,6 @@ describe("video model listing", () => {
     expect(video.outputPerMillion).toBe(0);
     expect(filterModels(MODEL_CATALOG, "", "video").map((model) => model.id)).toEqual([VIDEO_ID]);
     expect(filterModels(MODEL_CATALOG, "", "image").map((model) => model.id)).not.toContain(VIDEO_ID);
-  });
-
-  it("shows the per-second rate on the models page and filters by the Video category", async () => {
-    const user = userEvent.setup();
-    render(<LocaleProvider><ModelMarketplace /></LocaleProvider>);
-    const row = screen.getByRole("article", { name: video.name });
-    expect(within(row).getByText((_, element) => normalizedText(element!) === "$0.05 per second of video")).toBeVisible();
-    expect(within(row).queryByText(/per 1M/)).not.toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "Video" }));
-    expect(screen.getByRole("article", { name: video.name })).toBeVisible();
-    expect(screen.queryByRole("article", { name: "Flux Schnell" })).not.toBeInTheDocument();
   });
 
   it("describes the async job flow and per-second billing on the detail page", () => {
@@ -70,14 +49,6 @@ describe("video model listing", () => {
     expect(screen.getByText("每秒影片")).toBeVisible();
     expect(screen.getByText("10 秒影片")).toBeVisible();
     expect(screen.getByText("影片", { selector: ".md-category-line span" })).toBeVisible();
-  });
-
-  it("names the billing unit in the calculator note", async () => {
-    const user = userEvent.setup();
-    act(() => window.history.replaceState({}, "", "/pricing"));
-    render(<LocaleProvider><PricingCalculator /></LocaleProvider>);
-    await user.selectOptions(screen.getByLabelText("Select a model"), VIDEO_ID);
-    expect(screen.getByText(/Wan 2.2 TI2V-5B 720p is billed per second of video at \$0\.05 each/)).toBeVisible();
   });
 
   it("estimates video cost from seconds and rejects invalid seconds", () => {
@@ -134,16 +105,6 @@ describe("video model listing", () => {
     expect(data.offers.priceSpecification).toMatchObject({ price: "0.05", priceCurrency: "USD", unitText: "second of video" });
   });
 
-  for (const language of INTERNATIONAL_LANGUAGES) {
-    it(`prices the video model per second on the ${language} catalog`, () => {
-      const copy = INTERNATIONAL_CONTENT[language];
-      render(<LocaleProvider><InternationalSite language={language} section="models" /></LocaleProvider>);
-      const card = screen.getByRole("article", { name: video.name });
-      expect(card).toHaveTextContent("US$0.05");
-      expect(card).toHaveTextContent(copy.catalog.second);
-      expect(card).toHaveTextContent(copy.modelDescriptions[VIDEO_ID]);
-    });
-  }
 });
 
 describe("video section of the API developer guide", () => {

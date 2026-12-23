@@ -1,5 +1,5 @@
 /** Schema.org descriptions of content that already exists on the page. */
-import { MODEL_CATALOG, type ModelDefinition } from "./models";
+import type { ModelDefinition } from "./models";
 import { SITE_ORIGIN } from "./seo";
 
 export type FaqSource = { question: string; answer: string };
@@ -47,24 +47,6 @@ function offer(model: ModelDefinition) {
   };
 }
 
-/** The full published rate card, mirroring the table the pricing page renders. */
-export function offerCatalogJsonLd(path: string) {
-  const url = new URL(path, SITE_ORIGIN).href;
-  return {
-    "@context": "https://schema.org",
-    "@type": "OfferCatalog",
-    "@id": `${url}#offer-catalog`,
-    url,
-    name: "Power Champion model API rate card",
-    numberOfItems: MODEL_CATALOG.length,
-    itemListElement: MODEL_CATALOG.map((model) => ({
-      name: `${model.name} API`,
-      itemOffered: { "@type": "Service", name: `${model.name} API`, url: `${SITE_ORIGIN}/models/${model.id}` },
-      ...offer(model),
-    })),
-  };
-}
-
 /** The hosted model API as a described service, with its published input rate. */
 export function modelServiceJsonLd(model: ModelDefinition) {
   const url = `${SITE_ORIGIN}/models/${model.id}`;
@@ -95,23 +77,6 @@ export function breadcrumbJsonLd(home: string, path: string, name: string) {
       { "@type": "ListItem", position: 1, name: "Power Champion", item: new URL(home, SITE_ORIGIN).href },
       { "@type": "ListItem", position: 2, name, item: new URL(path, SITE_ORIGIN).href },
     ],
-  };
-}
-
-/** The catalog page as an ordered list of the model pages it links to. */
-export function modelListJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "@id": `${SITE_ORIGIN}/models#catalog`,
-    name: "Power Champion open model APIs",
-    numberOfItems: MODEL_CATALOG.length,
-    itemListElement: MODEL_CATALOG.map((model, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: model.name,
-      url: `${SITE_ORIGIN}/models/${model.id}`,
-    })),
   };
 }
 

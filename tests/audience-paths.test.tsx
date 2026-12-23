@@ -1,16 +1,14 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { HomeContent } from "../components/home-content";
 import { InternationalSite } from "../components/international-site";
 import { LocaleProvider } from "../components/locale-provider";
 import { SiteShell } from "../components/site-shell";
 
 describe("model and infrastructure journeys", () => {
-  it("connects the model CTA to access and preserves a separate enterprise enquiry", async () => {
+  it("sends API users to the platform and keeps a separate enterprise enquiry", async () => {
     const user = userEvent.setup();
-    const onAccess = vi.fn();
-    window.addEventListener("powerchampion:launch-access", onAccess);
     const english = render(
       <LocaleProvider>
         <SiteShell>
@@ -21,10 +19,6 @@ describe("model and infrastructure journeys", () => {
     const closing = screen.getByRole("region", {
       name: "Connect today",
     });
-    await user.click(
-      within(closing).getByRole("button", { name: "Get hosted model access" }),
-    );
-    expect(onAccess).toHaveBeenCalledOnce();
     expect(
       within(closing).getByRole("link", { name: "Go to the API platform" }),
     ).toHaveAttribute("href", "https://www.power-champion.ai/");
@@ -39,6 +33,5 @@ describe("model and infrastructure journeys", () => {
     window.history.replaceState({}, "", "/zh-Hant");
     render(<LocaleProvider><InternationalSite language="zh-Hant" section="" /></LocaleProvider>);
     expect(screen.getByRole("link", { name: "與我們聊聊" })).toHaveAttribute("href", "/contact");
-    window.removeEventListener("powerchampion:launch-access", onAccess);
   });
 });

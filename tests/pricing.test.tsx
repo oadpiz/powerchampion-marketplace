@@ -5,152 +5,13 @@ import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import PricingPage, { metadata } from "../app/pricing/page";
 import { LaunchAccessDialog, openLaunchAccess } from "../components/demo-checkout";
-import { InternationalSite } from "../components/international-site";
 import { LocaleProvider } from "../components/locale-provider";
-import { PricingCalculator } from "../components/pricing-calculator";
-import { PricingPageContent } from "../components/pricing-page-content";
+import { API_PLATFORM_LINKS, API_PLATFORM_VENDORS, vendorModelsUrl } from "../lib/api-platform";
+import { MODEL_PAGES_COPY } from "../lib/model-pages-copy";
 import { SiteShell } from "../components/site-shell";
 
 beforeEach(() => act(() => window.history.replaceState({}, "", "/pricing")));
 afterEach(() => act(() => window.history.replaceState({}, "", "/")));
-
-const EXPECTED_MODEL_RATES = [
-  { name: "GLM 5.2 FP8", input: "0.93", output: "3.00" },
-  { name: "GLM 5.3 Flash Uncensored", input: "0.30", output: "1.00" },
-  { name: "Qwen3-VL 30B", input: "0.30", output: "1.20" },
-  { name: "Flux Schnell", input: "0.01", output: "0.00" },
-  { name: "Chroma1 HD", input: "0.01", output: "0.00" },
-  { name: "Whisper Large v3", input: "0.01", output: "0.00" },
-  { name: "IndexTTS2", input: "0.03", output: "0.00" },
-  { name: "Wan 2.2 TI2V-5B 720p", input: "0.05", output: "0.00" },
-  { name: "BGE-M3", input: "0.02", output: "0.00" },
-  { name: "BGE Reranker v2-m3", input: "0.02", output: "0.00" },
-] as const;
-
-function normalizedText(element: Element) {
-  return element.textContent?.replace(/\s+/g, " ").trim();
-}
-
-describe("PricingCalculator", () => {
-  it("calculates the selected model estimate", async () => {
-    const user = userEvent.setup();
-    render(
-      <LocaleProvider>
-        <PricingCalculator />
-      </LocaleProvider>,
-    );
-
-    await user.selectOptions(screen.getByLabelText("Select a model"), "qwen3-vl-30b");
-    await user.clear(screen.getByLabelText("Input tokens"));
-    await user.type(screen.getByLabelText("Input tokens"), "1000000");
-    await user.clear(screen.getByLabelText("Output tokens"));
-    await user.type(screen.getByLabelText("Output tokens"), "500000");
-
-    expect(screen.getByText("$0.90")).toBeInTheDocument();
-  });
-
-  it("shows inline validation for a negative amount", async () => {
-    const user = userEvent.setup();
-    render(
-      <LocaleProvider>
-        <PricingCalculator />
-      </LocaleProvider>,
-    );
-
-    await user.clear(screen.getByLabelText("Input tokens"));
-    await user.type(screen.getByLabelText("Input tokens"), "-1");
-
-    expect(screen.getByText("Enter non-negative token amounts.")).toBeInTheDocument();
-  });
-
-  it("rejects non-finite token text with alert semantics", async () => {
-    const user = userEvent.setup();
-    render(
-      <LocaleProvider>
-        <PricingCalculator />
-      </LocaleProvider>,
-    );
-
-    await user.clear(screen.getByLabelText("Input tokens"));
-    await user.type(screen.getByLabelText("Input tokens"), "Infinity");
-
-    expect(screen.getByRole("alert")).toHaveTextContent("Enter non-negative token amounts.");
-    expect(screen.queryByText("Estimated cost")).not.toBeInTheDocument();
-  });
-
-  it("rejects empty and whitespace-only token fields with alert semantics", async () => {
-    const user = userEvent.setup();
-    render(
-      <LocaleProvider>
-        <PricingCalculator />
-      </LocaleProvider>,
-    );
-
-    const input = screen.getByLabelText("Input tokens");
-    await user.clear(input);
-    expect(screen.getByRole("alert")).toHaveTextContent("Enter non-negative token amounts.");
-    expect(screen.queryByText("Estimated cost")).not.toBeInTheDocument();
-
-    await user.type(input, "   ");
-    expect(screen.getByRole("alert")).toHaveTextContent("Enter non-negative token amounts.");
-  });
-
-  it("announces valid estimates politely", () => {
-    render(
-      <LocaleProvider>
-        <PricingCalculator />
-      </LocaleProvider>,
-    );
-
-    expect(screen.getByText("Estimated cost").parentElement).toHaveAttribute("aria-live", "polite");
-  });
-
-  it("names browser-only estimator fields and disables autofill", () => {
-    render(
-      <LocaleProvider>
-        <PricingCalculator />
-      </LocaleProvider>,
-    );
-
-    expect(screen.getByLabelText("Select a model")).toHaveAttribute("name", "estimator-model");
-    expect(screen.getByLabelText("Select a model")).toHaveAttribute("autocomplete", "off");
-    expect(screen.getByLabelText("Input tokens")).toHaveAttribute("name", "input-tokens");
-    expect(screen.getByLabelText("Input tokens")).toHaveAttribute("autocomplete", "off");
-    expect(screen.getByLabelText("Output tokens")).toHaveAttribute("name", "output-tokens");
-    expect(screen.getByLabelText("Output tokens")).toHaveAttribute("autocomplete", "off");
-  });
-
-  it("uses non-negative whole-number controls for token quantities", () => {
-    render(
-      <LocaleProvider>
-        <PricingCalculator />
-      </LocaleProvider>,
-    );
-
-    for (const name of ["Input tokens", "Output tokens"]) {
-      const input = screen.getByLabelText(name);
-      expect(input).toHaveAttribute("type", "number");
-      expect(input).toHaveAttribute("min", "0");
-      expect(input).toHaveAttribute("step", "1");
-      expect(input).toHaveAttribute("inputmode", "numeric");
-    }
-  });
-
-  it("rejects fractional token quantities", async () => {
-    const user = userEvent.setup();
-    render(
-      <LocaleProvider>
-        <PricingCalculator />
-      </LocaleProvider>,
-    );
-
-    const input = screen.getByLabelText("Input tokens");
-    await user.clear(input);
-    await user.type(input, "1.5");
-
-    expect(screen.getByRole("alert")).toHaveTextContent("Enter non-negative token amounts.");
-  });
-});
 
 describe("LaunchAccessDialog", () => {
   it("shows the real access flow: request by email, no fake completion", async () => {
@@ -272,177 +133,23 @@ it("keeps checkout step labels at least 13px in every stylesheet rule", async ()
 });
 
 describe("PricingPage", () => {
-  it("keeps the mobile menu navigable and shows the header CTA on pricing", async () => {
-    const user = userEvent.setup();
-    act(() => window.history.replaceState({}, "", "/pricing"));
-    const { unmount } = render(
-      <LocaleProvider>
-        <SiteShell><PricingPageContent /></SiteShell>
-        <LaunchAccessDialog />
-      </LocaleProvider>,
-    );
-
-    await user.click(screen.getByRole("button", { name: "Open menu" }));
-    const menu = screen.getByRole("dialog", { name: "Open menu" });
-    expect(within(menu).getByRole("link", { name: "Deployment review" })).toHaveAttribute("href", "/contact");
-    expect(within(menu).getByRole("link", { name: "Pricing" })).toHaveAttribute("href", "/pricing");
-    expect(within(screen.getByRole("main", { hidden: true })).getByRole("button", { name: "Get API access", hidden: true })).toBeVisible();
-    unmount();
-    act(() => window.history.replaceState({}, "", "/"));
+  it("opens every lab's current price list on the API platform", () => {
+    render(<LocaleProvider><PricingPage /></LocaleProvider>);
+    const finder = within(screen.getByRole("region", { name: MODEL_PAGES_COPY.en.pricing.findTitle }));
+    expect(finder.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(API_PLATFORM_VENDORS.map(vendorModelsUrl));
   });
 
-  it("explains separate token billing and offers one non-binding launch action", () => {
-    render(
-      <LocaleProvider>
-        <PricingPage />
-      </LocaleProvider>,
-    );
-
-    expect(screen.getByRole("heading", { level: 2, name: "How token billing works" })).toBeVisible();
-    expect(screen.getByText(/text models bill per million input and output tokens/i)).toBeVisible();
-    expect(screen.getAllByRole("button", { name: "Get API access" })).toHaveLength(1);
-    expect(document.body).not.toHaveTextContent(/buy now|checkout|funded balance/i);
+  it("states how each service is billed without publishing a price of its own", () => {
+    render(<LocaleProvider><PricingPage /></LocaleProvider>);
+    const services = within(screen.getByRole("region", { name: MODEL_PAGES_COPY.en.pricing.servicesTitle }));
+    expect(services.getAllByRole("listitem")).toHaveLength(3);
+    expect(services.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([API_PLATFORM_LINKS.models, "/infrastructure", "/agent-platform"]);
+    expect(screen.getByRole("main")).not.toHaveTextContent(/\$\s?\d|prepaid|top up/i);
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   });
 
   it("has truthful pricing metadata", () => {
-    expect(metadata).toMatchObject({
-      title: "AI Model API Pricing: Tokens, Images, Audio | Power Champion",
-      description: "Published AI model API rates per million tokens, per image and per audio minute, with prepaid credit options and a workload cost calculator.",
-    });
-  });
-
-  it("lists every model rate with honest units (per-token vs per-image/minute)", () => {
-    render(
-      <LocaleProvider>
-        <PricingPage />
-      </LocaleProvider>,
-    );
-
-    const rows = screen.getAllByRole("row").filter((candidate) => within(candidate).queryAllByRole("cell").length > 0);
-    expect(rows).toHaveLength(EXPECTED_MODEL_RATES.length);
-
-    for (const model of EXPECTED_MODEL_RATES) {
-      const row = rows.find((candidate) => within(candidate).queryByRole("cell", { name: model.name }));
-      expect(row).toBeDefined();
-
-      const cells = within(row!).getAllByRole("cell");
-      const name = model.name;
-      const isPerUse = /Flux|Chroma|Whisper|IndexTTS|Wan/i.test(name);
-      if (isPerUse) {
-        expect(cells).toHaveLength(2);
-        const unit = /Wan/i.test(name) ? "second of video" : /Whisper|IndexTTS/i.test(name) ? "minute of audio" : "image";
-        expect(normalizedText(cells[1])).toBe(`$${model.input} per ${unit}`);
-      } else {
-        expect(cells).toHaveLength(3);
-        expect(normalizedText(cells[1])).toBe(`$${model.input} per 1M input`);
-        expect(normalizedText(cells[2])).toBe(`$${model.output} per 1M output`);
-      }
-    }
-  });
-
-  it("labels the keyboard-scrollable rate comparison with a visible cue", () => {
-    render(
-      <LocaleProvider>
-        <PricingPage />
-      </LocaleProvider>,
-    );
-
-    const cue = screen.getByText("Scroll horizontally to compare every rate column.");
-    const region = screen.getByRole("region", { name: "Model rate comparison" });
-
-    expect(cue).toHaveAttribute("id", "rate-table-scroll-cue");
-    expect(region).toHaveAttribute("tabindex", "0");
-    expect(region).toHaveAttribute("aria-describedby", "rate-table-scroll-cue");
-    const table = within(region).getByRole("table", { name: "Model rate comparison" });
-    expect(table).toBeVisible();
-    expect(table.tagName).toBe("TABLE");
-    expect(table.querySelector("thead")).not.toBeNull();
-    expect(table.querySelector("tbody")).not.toBeNull();
-    expect(within(table).getAllByRole("columnheader")).toHaveLength(3);
-    expect(table.querySelectorAll("tbody tr")).toHaveLength(EXPECTED_MODEL_RATES.length);
-    const perUseCount = EXPECTED_MODEL_RATES.filter((m) => /Flux|Chroma|Whisper|IndexTTS|Wan/i.test(m.name)).length;
-    expect(table.querySelectorAll("tbody td")).toHaveLength(EXPECTED_MODEL_RATES.length * 3 - perUseCount);
-  });
-
-  it("scrolls the focused rate comparison with horizontal arrow keys", async () => {
-    const user = userEvent.setup();
-    render(
-      <LocaleProvider>
-        <PricingPage />
-      </LocaleProvider>,
-    );
-
-    const region = screen.getByRole("region", { name: "Model rate comparison" });
-    Object.defineProperty(region, "clientWidth", { configurable: true, value: 320 });
-    Object.defineProperty(region, "scrollWidth", { configurable: true, value: 640 });
-    region.scrollLeft = 0;
-    region.focus();
-
-    await user.keyboard("{ArrowRight}");
-    expect(region.scrollLeft).toBe(256);
-
-    await user.keyboard("{ArrowLeft}");
-    expect(region.scrollLeft).toBe(0);
-  });
-
-  it("returns focus to the pricing pack CTA after checkout closes", async () => {
-    const user = userEvent.setup();
-    render(
-      <LocaleProvider>
-        <PricingPage />
-        <LaunchAccessDialog />
-      </LocaleProvider>,
-    );
-
-    const trigger = screen.getAllByRole("button", { name: "Get API access" })[0];
-    await user.click(trigger);
-    await user.keyboard("{Escape}");
-
-    expect(trigger).toHaveFocus();
-  });
-
-  it("links to the Traditional Chinese pricing page with exact rates and qualified payment information", async () => {
-    const user = userEvent.setup();
-    window.localStorage.setItem("pc-locale", "zh");
-    const english = render(
-      <LocaleProvider>
-        <SiteShell>
-          <PricingPage />
-        </SiteShell>
-      </LocaleProvider>,
-    );
-
-    // The English canonical URL remains English despite a saved tool preference.
-    expect(screen.getByRole("heading", { name: "How token billing works" })).toBeVisible();
-    const header = within(screen.getByRole("banner"));
-    await user.click(header.getByRole("button", { name: "Language: English" }));
-    expect(header.getByRole("link", { name: "繁體中文" })).toHaveAttribute("href", "/zh-Hant/pricing");
-    english.unmount();
-
-    act(() => window.history.replaceState({}, "", "/zh-Hant/pricing"));
-    render(<LocaleProvider><InternationalSite language="zh-Hant" section="pricing" /></LocaleProvider>);
-    expect(screen.getByRole("heading", { level: 1, name: "掌握每一次呼叫的成本。" })).toBeVisible();
-    expect(screen.getByText("US$1.68")).toBeVisible();
-
-    for (const model of EXPECTED_MODEL_RATES) {
-      const row = screen.getByRole("heading", { level: 3, name: model.name }).closest("article")!;
-      expect(within(row).getByText(`US$${model.input}`)).toBeVisible();
-      if (/Flux|Chroma/.test(model.name)) {
-        expect(within(row).getByText("每張圖像")).toBeVisible();
-      } else if (/Whisper|IndexTTS/.test(model.name)) {
-        expect(within(row).getByText("每分鐘音訊")).toBeVisible();
-      } else if (/Wan/.test(model.name)) {
-        expect(within(row).getByText("每秒影片")).toBeVisible();
-      } else {
-        expect(within(row).getByText("每百萬詞元")).toBeVisible();
-        if (Number(model.output) > 0) expect(within(row).getByText(`US$${model.output}`)).toBeVisible();
-      }
-    }
-
-    expect(screen.getByText(/此頁不直接處理付款。專屬 GPU 與客製部署另行報價/)).toBeVisible();
-    for (const link of screen.getAllByRole("link", { name: /洽詢儲值/ })) {
-      expect(link).toHaveAttribute("href", "mailto:info@powerchampion.org");
-    }
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(metadata.description).toContain("pay-per-use model APIs");
+    expect(JSON.stringify(metadata)).not.toMatch(/prepaid|calculator/i);
   });
 });

@@ -13,11 +13,6 @@ import {
   INTERNATIONAL_SECTIONS,
 } from "../../../lib/languages";
 import { LOCALIZED_METADATA, metadataForLocalizedPage } from "../../../lib/metadata";
-import { pickFeaturedTextModel } from "../../../lib/featured-model";
-import { fetchGatewayStatus, type GatewayStatus } from "../../../lib/gateway-status";
-
-// Localized homepages feature the text model the gateway reports as online.
-export const revalidate = 60;
 
 type PageProps = {
   params: Promise<{ language: string; segments?: string[] }>;
@@ -91,16 +86,6 @@ export default async function InternationalPage({
   searchParams,
 }: PageProps) {
   const route = await resolvePage(params, searchParams);
-  let featuredTextModelId: string | undefined;
-  if (route.section === "") {
-    let gateway: GatewayStatus | null = null;
-    try {
-      gateway = await fetchGatewayStatus();
-    } catch {
-      gateway = null;
-    }
-    featuredTextModelId = pickFeaturedTextModel(gateway);
-  }
   const faq = route.section === ""
     ? faqPageJsonLd(`/${route.language}`, HOME_COPY[route.language].faqs.map(([question, answer]) => ({ question, answer })))
     : route.section === "agent-platform"
@@ -110,9 +95,9 @@ export default async function InternationalPage({
     <>
       {faq ? <JsonLd data={faq} /> : null}
       {route.section === "" ? null : (
-        <JsonLd data={breadcrumbJsonLd(`/${route.language}`, `/${route.language}/${route.section}`, INTERNATIONAL_CONTENT[route.language].pages[route.section].title)} />
+        <JsonLd data={breadcrumbJsonLd(`/${route.language}`, `/${route.language}/${route.section}`, INTERNATIONAL_CONTENT[route.language].nav[route.section])} />
       )}
-      <InternationalSite {...route} featuredTextModelId={featuredTextModelId} />
+      <InternationalSite {...route} />
     </>
   );
 }

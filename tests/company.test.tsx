@@ -9,6 +9,7 @@ import { LocaleProvider } from "../components/locale-provider";
 import { SiteShell } from "../components/site-shell";
 import { COMPANY_CAPACITY_MW, COMPANY_CONTENT, COMPANY_SOURCES } from "../lib/company";
 import { COPY } from "../lib/content";
+import { INTERNATIONAL_CONTENT } from "../lib/international-content";
 
 describe("company data", () => {
   it("derives localized capacity display values from the canonical capacity token", () => {
@@ -46,19 +47,17 @@ describe("company data", () => {
   it("connects concrete services and application patterns to real access routes", () => {
     render(<LocaleProvider><CompanyContent /></LocaleProvider>);
 
-    const api = screen.getByRole("article", { name: "Model API" });
+    const api = screen.getByRole("article", { name: "AI API platform" });
     const gpu = screen.getByRole("article", { name: "Dedicated GPU" });
-    const custom = screen.getByRole("article", { name: "Custom deployment" });
-    expect(within(api).getByRole("link", { name: "Read API documentation" })).toHaveAttribute("href", "/docs");
+    const custom = screen.getByRole("article", { name: "Custom agents" });
+    expect(within(api).getByRole("link", { name: "Go to the API platform" })).toHaveAttribute("href", "https://www.power-champion.ai/");
     expect(within(gpu).getByRole("link", { name: "Explore GPU infrastructure" })).toHaveAttribute("href", "/infrastructure");
-    expect(within(custom).getByRole("link", { name: "Discuss a custom deployment" })).toHaveAttribute("href", "/contact");
+    expect(within(custom).getByRole("link", { name: "See what agents can do" })).toHaveAttribute("href", "/agent-platform");
     expect(within(gpu).getByText(/availability, and commercial terms are confirmed through review/)).toBeVisible();
 
     const applications = screen.getByRole("region", { name: "Start with what you want to build." });
     expect(within(applications).getAllByRole("article")).toHaveLength(4);
-    expect(within(applications).getByRole("link", { name: "Qwen3-VL 30B" })).toHaveAttribute("href", "/models#qwen3-vl-30b");
-    expect(within(applications).getByRole("link", { name: "BGE-M3" })).toHaveAttribute("href", "/models#bge-m3");
-    expect(within(applications).getByRole("link", { name: "Whisper Large v3" })).toHaveAttribute("href", "/models#whisper-large-v3");
+    expect(within(applications).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(["/models", "/agent-platform", "/infrastructure", "/contact", "/models"]);
     expect(screen.getByText(/platform overview is a starting point for review, not a capacity commitment/)).toBeVisible();
     expect(document.body).not.toHaveTextContent(/1000\+|without egress fees|trillion-parameter|400G\/800G/);
   });
@@ -94,8 +93,8 @@ describe("company data", () => {
     english.unmount();
     window.history.replaceState({}, "", "/zh-Hant/company");
     render(<LocaleProvider><InternationalSite language="zh-Hant" section="company" /></LocaleProvider>);
-    expect(screen.getByRole("heading", { level: 1, name: "模型服務與算力，連成一條路。" })).toBeVisible();
-    expect(screen.getByText(/Power Champion Investment Limited 的服務涵蓋模型 API 與企業 GPU 規劃/)).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: INTERNATIONAL_CONTENT["zh-Hant"].pages.company.title })).toBeVisible();
+    expect(screen.getByText(/Power Champion Investment Limited 提供專屬 GPU 算力與客製智能體/)).toBeVisible();
     expect(screen.getByText(/2026 年 7 月 9 日.*約 3.1 MW 的預期初期託管容量/)).toBeVisible();
     expect(screen.getByText(/不代表已完成部署、即時可售容量或 Power Champion 已收到營收/)).toBeVisible();
     expect(screen.getByRole("link", { name: "閱讀交易對手 SEC 揭露" })).toHaveAttribute(

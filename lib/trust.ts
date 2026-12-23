@@ -97,12 +97,7 @@ export type TrustLocaleContent = {
   releaseBoundary: string;
   sections: EditorialSection[];
   infrastructure: {
-    kicker: string;
-    title: string;
-    lead: string;
     capacityStage: string;
-    servingStage: string;
-    deliveryStage: string;
     checklistTitle: string;
     checklist: string[];
   };
@@ -120,21 +115,16 @@ export const TRUST_CONTENT: Record<Locale, TrustLocaleContent> = {
   en: {
     kicker: "Enterprise review",
     title: "Evidence before promises.",
-    lead: "Review the public boundaries, sources, and release state behind Power Champion access.",
-    releaseBoundary: "This marketing site provides public context. The live, transactional API service operates at b300.powerchampion.ai with pay-per-use billing from your prepaid balance.",
+    lead: "See what this website does, where our figures come from, and what we confirm in writing.",
+    releaseBoundary: "This website describes our services. Model APIs, accounts and payments are on the AI API platform at www.power-champion.ai. GPU and agent projects are agreed in a proposal.",
     sections: [
-      { id: "data", title: "Current data behavior", body: ["Comparison, estimates, and generated integration code run locally. Balance lookups and playground requests use this site’s server to contact the Power Champion gateway. API keys are held in page memory, not saved in browser storage. Email enquiries open a draft for you to send."] },
-      { id: "provenance", title: "Model provenance", body: ["Every catalog entry requires model-license, serving-authorization, and deployment review before release."] },
-      { id: "controls", title: "Release controls", body: ["Inference readiness is derived from the gateway's live status feed. Usage accounting and payments are not independently verified by this site and display as unverified until measured."] },
-      { id: "policies", title: "Policies and sources", body: ["Privacy, Terms, Status, and Company pages define the current public boundary and cited context."] },
+      { id: "data", title: "Data on this website", body: ["This website has no customer accounts and takes no payments. It remembers your language choice in your browser. The contact form opens an email draft, and nothing is sent until you send it."] },
+      { id: "provenance", title: "Models and providers", body: ["Models are offered on the AI API platform, which shows the provider and price of each one."] },
+      { id: "controls", title: "Project commitments", body: ["GPU capacity, delivery dates and service terms are confirmed in a written proposal. Figures on this website do not reserve hardware."] },
+      { id: "policies", title: "Policies and sources", body: ["The Privacy, Terms and Company pages set out our policies and cite the sources we use."] },
     ],
     infrastructure: {
-      kicker: "Infrastructure review",
-      title: "From qualified capacity context to live delivery.",
-      lead: "Separate counterparty-reported capacity from the serving and delivery controls that are now live.",
       capacityStage: "Counterparty-reported expected hosting capacity; not live or completed deployment.",
-      servingStage: "Model serving availability is measured live by the b300 gateway; this site reports it as-is and does not pre-claim readiness it cannot observe.",
-      deliveryStage: "The unified API is deployed at b300.powerchampion.ai with pay-per-use billing from prepaid balance; current availability is shown on the status page.",
       checklistTitle: "Deployment review inputs",
       checklist: ["Workload", "Model requirements", "Usage profile", "Deployment region", "Data handling", "Service-readiness gates"],
     },
@@ -150,21 +140,16 @@ export const TRUST_CONTENT: Record<Locale, TrustLocaleContent> = {
   zh: {
     kicker: "企業審查",
     title: "先看證據，再談承諾。",
-    lead: "檢視 Power Champion 存取服務背後的公開邊界、來源與發布狀態。",
-    releaseBoundary: "此行銷網站提供公開脈絡。即時交易性 API 服務運作於 b300.powerchampion.ai，從預付餘額按量計費。",
+    lead: "說明本網站做什麼、數字從哪裡來，以及哪些條件會以書面確認。",
+    releaseBoundary: "本網站介紹我們的服務。模型 API、帳號與付款都在 AI API 平台 www.power-champion.ai；GPU 與智能體專案以提案約定。",
     sections: [
-      { id: "data", title: "目前的資料行為", body: ["模型比較、費用試算與串接程式碼在瀏覽器執行。餘額查詢與模型測試透過本站伺服器連接 Power Champion 閘道。API 金鑰僅保留在頁面記憶體，不存入瀏覽器儲存空間。Email 洽詢會開啟草稿，由你決定寄送。"] },
-      { id: "provenance", title: "模型來源", body: ["每筆模型目錄項目都必須在發布前完成模型授權、服務授權與部署審查。"] },
-      { id: "controls", title: "發布控制", body: ["推論就緒狀態由閘道的即時狀態資料推導。用量計算與付款未經本站獨立驗證，在實測前以「未驗證」標示。"] },
-      { id: "policies", title: "政策與來源", body: ["隱私權、條款、狀態與公司頁面界定目前的公開邊界及引用脈絡。"] },
+      { id: "data", title: "本網站的資料處理", body: ["本網站沒有客戶帳號，也不收款。你選擇的語言會記在自己的瀏覽器裡。聯絡表單會開啟 email 草稿，在你寄出之前不會傳送任何內容。"] },
+      { id: "provenance", title: "模型與供應商", body: ["模型在 AI API 平台上提供，平台會列出每個模型的供應商與價格。"] },
+      { id: "controls", title: "專案承諾", body: ["GPU 容量、交付日期與服務條件，都以書面提案確認。本網站上的數字不代表保留硬體。"] },
+      { id: "policies", title: "政策與來源", body: ["隱私權、條款與公司頁面說明我們的政策，並列出引用來源。"] },
     ],
     infrastructure: {
-      kicker: "基礎設施審查",
-      title: "從受限定的容量脈絡，到即時交付。",
-      lead: "將交易對手報告的容量，與目前已上線的服務及交付控制清楚分開。",
       capacityStage: "交易對手報告的預期託管容量；並非即時或已完成部署。",
-      servingStage: "模型服務可用性由 b300 閘道即時量測；本站如實呈現，不預先宣稱無法觀測的就緒狀態。",
-      deliveryStage: "統一 API 已部署於 b300.powerchampion.ai，採預付餘額按量計費；目前可用性請見狀態頁。",
       checklistTitle: "部署審查輸入",
       checklist: ["工作負載", "模型需求", "用量輪廓", "部署區域", "資料處理", "服務就緒門檻"],
     },
@@ -222,15 +207,14 @@ export const POLICY_CONTENT: Record<Locale, PolicyLocaleContent> = {
       ],
     },
     faq: [
-      { id: "buy-tokens", question: "Can I buy tokens now?", answer: "Create an account and submit a credit request from your workspace, including the amount and reference information. The team reviews requests manually. Submission or approval does not charge you or automatically increase your API balance. Contact info@powerchampion.org to arrange access and confirm funding details." },
-      { id: "rates-final", question: "Are the displayed rates final?", answer: "These are published catalog rates, and the calculator uses them for estimates. They are not fetched live from the gateway billing configuration. Text models list input and output pricing separately; other models may charge per image, audio minute, or input tokens. Confirm applicable pricing and model availability before using the API." },
-      { id: "api-live", question: "Is the API live?", answer: "The OpenAI-compatible endpoint is deployed at b300.powerchampion.ai — text, vision, image, speech, embeddings, and reranking behind one key. Whether models are currently serving is shown live on the status page; this site does not claim availability it cannot observe." },
-      { id: "entered-information", question: "What happens to information entered here?", answer: "Account registration stores your name, email, and a password hash. The account service also stores session records, managed-key ownership, credit requests, and audit events. Balance, playground, and chat tools send the key and request through this site’s server to the Power Champion gateway; these tools keep entered keys and chat history in page memory. Agent drafts are stored locally only when you choose to save or transfer them for testing. If public trial is enabled, a separate cookie and daily request records enforce its allowance. Read the privacy notice for each data flow." },
+      { id: "api-key", question: "Where do I get an API key?", answer: "On our AI API platform at www.power-champion.ai. Create an account there, then create a key. This website does not issue keys." },
+      { id: "model-prices", question: "Where can I see model prices?", answer: "The AI API platform lists the current price of each model. The pricing page on this website links to the list for each brand." },
+      { id: "earlier-account", question: "I had an account on this website. What happens now?", answer: "Customer sign-in on this website is closed. For new accounts, keys and payments, use the AI API platform. If you have a question about an earlier account or balance, write to info@powerchampion.org." },
+      { id: "entered-information", question: "What happens to information entered here?", answer: "The contact form opens a draft in your own email app, and nothing is sent until you send it. Information you enter on the AI API platform is handled there.", href: "/privacy", linkLabel: "Read the privacy notice" },
+      { id: "gpu-quote", question: "How do I get a GPU quote?", answer: "Send us the model, precision, expected traffic, location and start date. Configuration, availability and price are confirmed in a proposal.", href: "/contact", linkLabel: "Request a quote" },
       { id: "capacity-deployed", question: `Is ${COMPANY_CAPACITY_MW} already deployed?`, answer: "No. The figure is counterparty-reported expected capacity, not completed deployment.", href: "/company", linkLabel: "Read company context" },
       { id: "deployment-review", question: "What is a deployment review?", answer: "It is a non-binding channel for discussing deployment inputs; it does not reserve capacity or create a service commitment." },
-      { id: "agent-tools", question: "Can an agent act in my other applications?", answer: "The current agents are configured through instructions and the reference text you provide. They do not have connected browsing, private databases, email, or other external tools, and cannot execute actions in those systems. Custom integrations and deployment services require a separate project scope.", href: "/contact", linkLabel: "Discuss a custom agent" },
-      { id: "trial-access", question: "Can I chat without my own API key?", answer: "You can explore clearly labelled pre-written examples without making a model request. Public trial chat is optional and disabled by default; when enabled, it has session and site-wide daily limits. Otherwise, connect your own API key. A successful live response depends on the gateway and the selected model’s current availability." },
-      { id: "launch-access", question: "How do I request launch access?", answer: "Create an account, then open the workspace to manage API keys and credit requests. Key creation and usage data become available when the gateway connection is configured. If the workspace reports that provisioning is not connected, contact info@powerchampion.org for manual access. Registering an account does not itself provide API credit." },
+      { id: "agent-tools", question: "Can a custom agent connect to our systems?", answer: "Integrations are assessed for each project. Before building, we agree on the systems, the permissions, and the actions that need a person’s approval.", href: "/agent-platform", linkLabel: "See what agents can do" },
     ],
   },
   zh: {
@@ -275,15 +259,14 @@ export const POLICY_CONTENT: Record<Locale, PolicyLocaleContent> = {
       ],
     },
     faq: [
-      { id: "buy-tokens", question: "我現在可以購買 Token 嗎？", answer: "建立帳號後，可在工作區填寫金額與參考資訊，提出儲值申請，由團隊人工審核。送出或核准申請，不會向你扣款，也不會自動增加 API 餘額。請聯絡 info@powerchampion.org 安排使用權限並確認加值細節。" },
-      { id: "rates-final", question: "顯示的費率是最終價格嗎？", answer: "這些是已刊登的模型目錄費率，試算工具依此估算，並非即時讀取閘道計費設定。文字模型的輸入與輸出分開計價；其他模型可能依每張圖片、音訊分鐘或輸入 Token 計費。使用 API 前，請先確認適用價格與模型供應狀態。" },
-      { id: "api-live", question: "API 已經上線了嗎？", answer: "OpenAI 相容端點已部署於 b300.powerchampion.ai — 文字、視覺、圖像、語音、嵌入與重排序，一把金鑰全部搞定。模型目前是否正在服務，以狀態頁即時呈現為準；本站不宣稱無法觀測的可用性。" },
-      { id: "entered-information", question: "我在這裡輸入的資訊會怎麼處理？", answer: "註冊會儲存姓名、電子郵件與密碼雜湊；帳號服務也會儲存登入紀錄、所管理金鑰的歸屬、儲值申請及稽核事件。餘額查詢、模型測試與聊天工具會經由本站伺服器，把金鑰及請求轉送到 Power Champion 閘道；這些工具將輸入的金鑰與對話留在頁面記憶體。智能體草稿僅在你選擇儲存或移交測試時存入瀏覽器。若公開試用已啟用，另外的 Cookie 與每日請求紀錄會用於管理名額。各項資料流程請參閱隱私權說明。" },
+      { id: "api-key", question: "要在哪裡取得 API 金鑰？", answer: "在我們的 AI API 平台 www.power-champion.ai。註冊帳號後即可建立金鑰，本網站不發放金鑰。" },
+      { id: "model-prices", question: "哪裡可以看到模型價格？", answer: "AI API 平台會列出每個模型目前的價格。本網站的價格頁可以依品牌直接連到對應的清單。" },
+      { id: "earlier-account", question: "我之前在這個網站有帳號，現在怎麼辦？", answer: "本網站已關閉客戶登入。需要新帳號、金鑰或付款，請使用 AI API 平台。對先前的帳號或餘額有疑問，請寄信到 info@powerchampion.org。" },
+      { id: "entered-information", question: "我在這裡輸入的資訊會怎麼處理？", answer: "聯絡表單會在你自己的郵件軟體開啟草稿，在你寄出之前不會傳送任何內容。在 AI API 平台輸入的資訊由平台處理。", href: "/privacy", linkLabel: "閱讀隱私權說明" },
+      { id: "gpu-quote", question: "如何取得 GPU 報價？", answer: "請寄給我們模型、運算精度、預期流量、地點與開始日期。配置、供應情況與價格會在提案中確認。", href: "/contact", linkLabel: "索取報價" },
       { id: "capacity-deployed", question: `${COMPANY_CAPACITY_MW} 已經部署了嗎？`, answer: "沒有。該數字是交易對手報告的預期容量，並非已完成部署。", href: "/company", linkLabel: "閱讀公司脈絡" },
       { id: "deployment-review", question: "什麼是部署審查？", answer: "這是非約束性的洽談管道，用於討論部署輸入；不會預留容量或形成服務承諾。" },
-      { id: "agent-tools", question: "智能體能操作我的其他應用程式嗎？", answer: "目前智能體透過指令與你提供的參考文字設定，未連接網路搜尋、私人資料庫、電子郵件或其他外部工具，無法在這些系統執行動作。客製串接與部署服務需要另外確認專案範圍。", href: "/contact", linkLabel: "討論客製智能體" },
-      { id: "trial-access", question: "沒有自己的 API 金鑰，可以聊天嗎？", answer: "你可以先探索清楚標示的預寫範例，不會發出模型請求。公開聊天試用是選用功能，預設關閉；啟用後設有單一試用階段與全站每日名額。其他情況請連接自己的 API 金鑰。能否成功取得即時回覆，取決於閘道與所選模型當前的供應狀態。" },
-      { id: "launch-access", question: "如何申請啟動存取？", answer: "先建立帳號，再進入工作區管理 API 金鑰與儲值申請。金鑰建立與用量資料需要已設定的閘道連線；若工作區顯示尚未連接發放服務，請聯絡 info@powerchampion.org 以人工方式安排存取。註冊帳號本身不會提供 API 額度。" },
+      { id: "agent-tools", question: "客製智能體可以連接公司的系統嗎？", answer: "系統串接依專案評估。動工前，我們會先約定要連接的系統、權限，以及哪些動作需要人工核准。", href: "/agent-platform", linkLabel: "看智能體能做什麼" },
     ],
   },
 };

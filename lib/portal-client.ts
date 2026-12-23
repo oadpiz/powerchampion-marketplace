@@ -1,5 +1,4 @@
 import { isAdminSection } from "./admin-sections";
-import { taskEntry } from "./task-starters";
 
 export type PortalUser = {
   id: string;
@@ -158,7 +157,7 @@ export function portalErrorCodeText(error: unknown, locale: "en" | "zh"): string
   if (code === "invalid_current_password")
     return locale === "zh" ? "目前的密碼不正確。" : "The current password is incorrect.";
   if (code === "self_target")
-    return locale === "zh" ? "請到「我的帳戶」管理自己的帳號。" : "Manage your own account from the account page.";
+    return locale === "zh" ? "請到「變更密碼」管理自己的帳號。" : "Manage your own account under Change password.";
   if (code === "duplicate_email")
     return locale === "zh"
       ? "此電子郵件已註冊，請登入或聯繫支援。"
@@ -227,18 +226,8 @@ export function engineerKeyStatusText(status: string, locale: "en" | "zh"): { la
   return { label: zh ? "未提供" : "Not provided", title };
 }
 
+/** Sign-in only ever returns to the administration area. */
 export function safeAccountReturn(value: string | null): string {
-  if (!value) return "/account";
-  if (/^(?:\/account(?:\/(?:keys|usage|credits|security|ssh-key|voice(?:\/(?:setup|faq|try|calls(?:\/[a-f0-9]{32})?))?))?|\/admin|\/tasks|\/agents\/build(?:\?template=(?:support|research|content|coding))?)$/.test(value)) return value;
-  if (/^\/studio(?:\/(?:new|credits)|\/p\/[A-Za-z0-9_-]{1,64})?$/.test(value)) return value;
-  const adminSection = /^\/admin\/([a-z]+)$/.exec(value)?.[1];
-  if (adminSection && isAdminSection(adminSection)) return value;
-  if (value.startsWith("/tasks?")) {
-    const search = value.slice("/tasks".length);
-    const params = new URLSearchParams(search);
-    if ([...params.keys()].some((key) => !["agent", "starter"].includes(key) || params.getAll(key).length !== 1)) return "/account";
-    if (params.has("agent") && !/^[a-f0-9]{32}$/.test(params.get("agent") ?? "")) return "/account";
-    return taskEntry(search).returnPath;
-  }
-  return "/account";
+  const section = /^\/admin\/([a-z]+)$/.exec(value ?? "")?.[1];
+  return section && isAdminSection(section) ? `/admin/${section}` : "/admin";
 }

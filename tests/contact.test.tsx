@@ -30,7 +30,7 @@ describe("EnterpriseEnquiry", () => {
     const locationSpy = captureEmailDraftNavigation();
     render(<LocaleProvider><EnterpriseEnquiry /></LocaleProvider>);
 
-    expect(screen.getByRole("option", { name: "API access" })).toHaveValue("launch-access");
+    expect(screen.getByRole("option", { name: "AI API platform" })).toHaveValue("launch-access");
     expect(screen.getByRole("option", { name: "Infrastructure planning" })).toHaveValue("infrastructure");
     expect(screen.getByRole("option", { name: "Model partnership" })).toHaveValue("partnership");
     expect(screen.queryByLabelText(/card|password/i)).not.toBeInTheDocument();

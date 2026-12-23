@@ -28,7 +28,7 @@ export function EnterpriseEnquiry() {
   const text = locale === "en" ? {
     interestLabel: "I am interested in",
     interestPlaceholder: "Choose a topic",
-    launchAccess: "API access",
+    launchAccess: "AI API platform",
     agentDevelopment: "Custom agent development",
     infrastructure: "Infrastructure planning",
     partnership: "Model partnership",
@@ -40,7 +40,7 @@ export function EnterpriseEnquiry() {
   } : {
     interestLabel: "我想洽詢",
     interestPlaceholder: "選擇主題",
-    launchAccess: "API 存取",
+    launchAccess: "AI API 平台",
     agentDevelopment: "智能體客製開發",
     infrastructure: "基礎設施規劃",
     partnership: "模型合作",
@@ -80,8 +80,8 @@ export function EnterpriseEnquiry() {
         <p className="eyebrow">{locale === "en" ? "Contact" : "聯絡"}</p>
         <h1 id="deployment-review-title">{locale === "en" ? "Talk to us" : "與我們聯絡"}</h1>
         <p>{locale === "en"
-          ? "Pick a topic and add context — we reply by email. For API keys, use “Get API access” for a prefilled request."
-          : "選擇主題並補充背景 — 我們會以 email 回覆。若要申請 API 金鑰，可用「取得 API 存取」的預填申請。"}</p>
+          ? "Pick a topic and add some context. We reply by email. For an API key, sign up on our AI API platform at www.power-champion.ai."
+          : "選擇主題並補充背景，我們會以 email 回覆。需要 API 金鑰，請到 AI API 平台 www.power-champion.ai 註冊。"}</p>
         <p className="enquiry-privacy">{locale === "en"
           ? "No information is transmitted or persisted until you send the email yourself."
           : "在你自行寄出 email 之前，不會有任何資訊被傳輸或儲存。"}</p>

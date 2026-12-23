@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { API_PLATFORM_COPY, API_PLATFORM_LINKS } from "../lib/api-platform";
 import {
   portalErrorText,
   portalRequest,
@@ -11,11 +11,11 @@ import {
 } from "../lib/portal-client";
 import { useLocale } from "./locale-provider";
 
-export function AuthForm({ mode }: { mode: "login" | "register" }) {
+/** Sign-in for administrators. Customers have their accounts on the AI API platform. */
+export function AuthForm() {
   const { locale } = useLocale();
   const zh = locale === "zh";
-  const register = mode === "register";
-  const [name, setName] = useState("");
+  const platform = API_PLATFORM_COPY[zh ? "zh-Hant" : "en"];
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -23,7 +23,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const [signedIn, setSignedIn] = useState<PortalUser | null>(null);
   const controller = useRef<AbortController | null>(null);
   const inFlight = useRef(false);
-  const [returnPath, setReturnPath] = useState("/account");
+  const [returnPath, setReturnPath] = useState("/admin");
 
   useEffect(() => {
     // Read optional return navigation only after hydration.
@@ -45,18 +45,11 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     const abort = new AbortController();
     controller.current = abort;
     try {
-      const result = await portalRequest<{ user: PortalUser }>(
-        `/auth/${mode}`,
-        {
-          method: "POST",
-          signal: abort.signal,
-          body: JSON.stringify({
-            email: email.trim(),
-            password,
-            ...(register ? { name: name.trim() } : {}),
-          }),
-        },
-      );
+      const result = await portalRequest<{ user: PortalUser }>("/auth/login", {
+        method: "POST",
+        signal: abort.signal,
+        body: JSON.stringify({ email: email.trim(), password }),
+      });
       setPassword("");
       setSignedIn(result.user);
     } catch (cause) {
@@ -67,50 +60,25 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     }
   }
 
-  const title = register
-    ? zh
-      ? "建立你的帳號"
-      : "Create your account"
-    : zh
-      ? "歡迎回來"
-      : "Welcome back";
   return (
     <main
       id="main-content"
       className="platform-page portal-page portal-auth-page"
     >
       <section className="portal-auth-story">
-        <p className="portal-kicker">POWERCHAMPION PLATFORM</p>
-        <h1>
-          {zh ? (
-            <>
-              從模型，
-              <br />
-              到你的下一個產品。
-            </>
-          ) : (
-            <>
-              From a model.
-              <br />
-              To your next product.
-            </>
-          )}
-        </h1>
+        <h1>{zh ? "管理後台" : "Administration"}</h1>
         <p>
           {zh
-            ? "在同一個工作區管理帳號、API 金鑰、用量與儲值申請。"
-            : "One workspace for your account, API keys, usage and credit requests."}
+            ? "這個登入頁只供 Power Champion 管理員使用。要使用模型、建立 API 金鑰或管理帳戶，請前往 AI API 平台。"
+            : "This sign-in is for Power Champion administrators. To use models, create API keys or manage your account, go to the AI API platform."}
         </p>
-        <Link href="/models">{zh ? "探索模型" : "Explore models"} ↗</Link>
+        <a href={API_PLATFORM_LINKS.home}>{platform.open}</a>
       </section>
       <section
         className="portal-panel portal-auth-card"
         aria-labelledby="auth-title"
       >
-        <p className="portal-kicker">
-          {register ? "GET STARTED" : "YOUR WORKSPACE"}
-        </p>
-        <h2 id="auth-title">{title}</h2>
+        <h2 id="auth-title">{zh ? "管理員登入" : "Administrator sign-in"}</h2>
         {signedIn ? (
           <div className="portal-auth-success" role="status">
             <p>
@@ -118,40 +86,26 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
                 ? `已登入為 ${signedIn.email}。`
                 : `You are signed in as ${signedIn.email}.`}
             </p>
-            <Link className="portal-button" href={returnPath}>
-              {zh ? "前往工作區" : "Open workspace"} ↗
-            </Link>
-            {signedIn.role === "admin" && (
-              <Link className="portal-text-link" href="/admin">
+            {signedIn.role === "admin" ? (
+              <Link className="portal-button" href={returnPath}>
                 {zh ? "開啟管理後台" : "Open administration"}
               </Link>
+            ) : (
+              <>
+                <p>
+                  {zh
+                    ? "這個帳號沒有管理後台權限。"
+                    : "This account does not have administration permissions."}
+                </p>
+                <a className="portal-button" href={API_PLATFORM_LINKS.home}>
+                  {platform.open}
+                </a>
+              </>
             )}
           </div>
         ) : (
           <>
-            <p className="portal-muted">
-              {register
-                ? zh
-                  ? "建立帳號後即可進入工作區。模型請求另依用量計費。"
-                  : "Create an account to open your workspace. Model requests are billed separately by usage."
-                : zh
-                  ? "使用電子郵件與密碼登入你的工作區。"
-                  : "Sign in to your workspace with your email and password."}
-            </p>
             <form onSubmit={submit} className="portal-form">
-              {register && (
-                <label className="portal-field">
-                  {zh ? "姓名" : "Name"}
-                  <input
-                    autoComplete="name"
-                    value={name}
-                    maxLength={100}
-                    required
-                    disabled={busy}
-                    onChange={(event) => setName(event.target.value)}
-                  />
-                </label>
-              )}
               <label className="portal-field">
                 {zh ? "電子郵件" : "Email"}
                 <input
@@ -168,25 +122,14 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
                 {zh ? "密碼" : "Password"}
                 <input
                   type="password"
-                  autoComplete={register ? "new-password" : "current-password"}
+                  autoComplete="current-password"
                   value={password}
-                  minLength={register ? 12 : 1}
                   maxLength={128}
                   required
                   disabled={busy}
                   onChange={(event) => setPassword(event.target.value)}
-                  aria-describedby={
-                    register ? "portal-password-help" : undefined
-                  }
                 />
               </label>
-              {register && (
-                <p className="portal-hint" id="portal-password-help">
-                  {zh
-                    ? "至少 12 個字元，請使用未在其他網站使用的密碼。"
-                    : "Use at least 12 characters and a password you do not use elsewhere."}
-                </p>
-              )}
               {error !== null && (
                 <p className="portal-error" role="alert">
                   {portalErrorText(error, locale)}
@@ -195,49 +138,22 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
               <button
                 className="portal-button"
                 type="submit"
-                disabled={
-                  busy ||
-                  !email.trim() ||
-                  !password ||
-                  (register && (!name.trim() || password.length < 12))
-                }
+                disabled={busy || !email.trim() || !password}
               >
                 {busy
                   ? zh
                     ? "處理中…"
                     : "Please wait…"
-                  : register
-                    ? zh
-                      ? "建立帳號"
-                      : "Create account"
-                    : zh
-                      ? "登入"
-                      : "Sign in"}
+                  : zh
+                    ? "登入"
+                    : "Sign in"}
               </button>
             </form>
-            <p className="portal-auth-switch">
-              {register
-                ? zh
-                  ? "已經有帳號？"
-                  : "Already have an account?"
-                : zh
-                  ? "第一次來？"
-                  : "New to PowerChampion?"}{" "}
-              <Link href={`${register ? "/login" : "/register"}${returnPath === "/account" ? "" : `?next=${encodeURIComponent(returnPath)}`}`}>
-                {register
-                  ? zh
-                    ? "登入"
-                    : "Sign in"
-                  : zh
-                    ? "建立帳號"
-                    : "Create account"}
-              </Link>
-            </p>
             <p className="portal-hint">
-              {zh ? "需要帳號協助？" : "Need help with your account?"}{" "}
-              <Link href="mailto:info@powerchampion.org">
-                {zh ? "聯繫支援" : "Contact support"}
-              </Link>
+              {zh ? "無法登入？" : "Trouble signing in?"}{" "}
+              <a href="mailto:info@powerchampion.org">
+                {zh ? "聯絡我們" : "Contact us"}
+              </a>
             </p>
           </>
         )}

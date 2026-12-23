@@ -1,3 +1,4 @@
+import { API_PLATFORM_LINKS } from "./api-platform";
 import type { Locale } from "./content";
 
 type ServiceLink = { label: string; href: string };
@@ -15,7 +16,7 @@ type Workload = {
   title: string;
   audience: string;
   description: string;
-  modelIds: string[];
+  link: ServiceLink;
 };
 type ServiceContent = {
   company: { kicker: string; title: string; lead: string; statement: string };
@@ -45,7 +46,6 @@ type ServiceContent = {
   services: ServiceItem[];
   workloadTitle: string;
   workloadLead: string;
-  modelLabel: string;
   workloads: Workload[];
   catalogNote: string;
   catalogLink: string;
@@ -61,7 +61,7 @@ export const SERVICE_CONTENT: Record<Locale, ServiceContent> = {
     company: {
       kicker: "Power Champion / Company & services",
       title: "AI models to build with. Infrastructure to grow on.",
-      lead: "Power Champion connects model access with infrastructure planning. Start with an API for text, vision, image, audio, and retrieval workloads; discuss dedicated GPU capacity when your project needs a deployment of its own.",
+      lead: "Power Champion plans dedicated GPU infrastructure, builds custom agents, and runs an AI API platform for leading models. Use the platform right away, or talk to us when your project needs an environment of its own.",
       statement: "For product builders, engineering teams, and enterprises turning AI experiments into working applications.",
     },
     infrastructure: {
@@ -97,57 +97,56 @@ export const SERVICE_CONTENT: Record<Locale, ServiceContent> = {
         "Dataset volume, storage, retention, access controls, and any sensitive-data requirements.",
         "Target start date, budget range, validation criteria, and your team's operating responsibilities.",
       ],
-      evidenceLead: "The public record below provides company and capacity context. Current API availability is reported separately from dedicated infrastructure proposals.",
+      evidenceLead: "The public record below provides company and capacity context. It does not describe hardware you can reserve today.",
     },
     heroLinks: [
-      { label: "Explore the model catalog", href: "/models" },
+      { label: "See the models", href: "/models" },
       { label: "Discuss your project", href: "/contact" },
     ],
     serviceTitle: "Three ways to work with Power Champion",
-    serviceLead: "Choose the access path that matches your application and operating model.",
+    serviceLead: "Choose the service that fits your project.",
     deliverablesLabel: "What to work with",
     accessLabel: "Access path",
     services: [
       {
-        id: "model-api", title: "Model API", audience: "For application & AI teams",
-        description: "Connect your product to models for reasoning, vision, images, speech, and retrieval through the Power Champion gateway.",
-        deliverables: ["A model catalog with IDs and capabilities", "API documentation and request examples", "Published pricing and a separate service-status view"],
-        access: "Compare models and integration examples, then follow the access instructions for b300.powerchampion.ai.",
-        link: { label: "Read API documentation", href: "/docs" },
-      },
-      {
-        id: "dedicated-gpu", title: "Dedicated GPU", audience: "For teams operating their own workloads",
-        description: "Discuss dedicated compute for a model stack, training job, or inference service with its own resource requirements.",
+        id: "dedicated-gpu", title: "Dedicated GPU", audience: "For teams running their own workloads",
+        description: "Dedicated compute for a model stack, training job or inference service, including deployment in a facility you specify.",
         deliverables: ["Workload and GPU configuration review", "A scoped compute, network, and storage proposal", "Access and acceptance criteria defined for the project"],
         access: "Share a workload brief. Configuration, availability, and commercial terms are confirmed through review.",
         link: { label: "Explore GPU infrastructure", href: "/infrastructure" },
       },
       {
-        id: "custom-deployment", title: "Custom deployment", audience: "For enterprise & infrastructure teams",
-        description: "Plan a deployment around a specified facility, network, operating model, and data-handling requirements.",
-        deliverables: ["Facility and integration requirements review", "A proposed deployment architecture and responsibilities", "A project-specific validation and handover plan"],
-        access: "Start a deployment discussion with the technical constraints, preferred location, and timeline.",
-        link: { label: "Discuss a custom deployment", href: "/contact" },
+        id: "custom-agents", title: "Custom agents", audience: "For teams with recurring document work",
+        description: "An agent built around your own workflow for reports, proposal reviews and handovers.",
+        deliverables: ["The recurring task and expected result", "Data access, permissions and integrations", "Deliverables, deployment and handover"],
+        access: "Tell us about the task. We agree on the scope and price before building.",
+        link: { label: "See what agents can do", href: "/agent-platform" },
+      },
+      {
+        id: "api-platform", title: "AI API platform", audience: "For application and AI teams",
+        description: "Claude, GPT, Gemini, DeepSeek and other leading models through one OpenAI-compatible API.",
+        deliverables: ["One key for every model on the platform", "Prices listed for each model", "Pay per use, with your account on the platform"],
+        access: "Create an account on the platform. This website has no separate accounts.",
+        link: { label: "Go to the API platform", href: API_PLATFORM_LINKS.home },
       },
     ],
     workloadTitle: "Start with what you want to build.",
-    workloadLead: "These application patterns map to models in the Power Champion catalog. Combine capabilities to fit your workflow.",
-    modelLabel: "Models to explore",
+    workloadLead: "Four common starting points, and where to go for each.",
     workloads: [
-      { id: "applications", title: "AI applications & agents", audience: "Product & engineering", description: "Build assistants, coding tools, and multi-step workflows using reasoning, tool calls, and structured responses.", modelIds: ["glm-5.2-fp8"] },
-      { id: "documents", title: "Document intelligence", audience: "Operations & knowledge teams", description: "Read images, charts, and scanned pages to extract information for review and downstream workflows.", modelIds: ["qwen3-vl-30b"] },
-      { id: "creative", title: "Creative & audio workflows", audience: "Content & media teams", description: "Generate visual concepts, transcribe recordings, and produce speech from text using the appropriate image or audio model.", modelIds: ["flux-schnell", "chroma1-hd", "whisper-large-v3", "indextts2"] },
-      { id: "retrieval", title: "Search & retrieval-augmented generation", audience: "Data & platform teams", description: "Create multilingual embeddings and rerank retrieved documents as building blocks for semantic search and RAG applications.", modelIds: ["bge-m3", "bge-reranker-v2-m3"] },
+      { id: "applications", title: "AI applications", audience: "Product & engineering", description: "Build assistants, coding tools, and multi-step workflows with leading commercial models.", link: { label: "See the models", href: "/models" } },
+      { id: "documents", title: "Reports and handovers", audience: "Operations & project teams", description: "Turn CSV data, proposals and meeting notes into documents your team can review and edit.", link: { label: "See what agents can do", href: "/agent-platform" } },
+      { id: "serving", title: "Serving your own model", audience: "Platform & infrastructure teams", description: "Plan memory, node count and network around your model, context length and peak traffic.", link: { label: "Explore GPU infrastructure", href: "/infrastructure" } },
+      { id: "training", title: "Training and fine-tuning", audience: "Data & research teams", description: "Discuss dataset size, checkpoint storage and communication between GPUs before choosing hardware.", link: { label: "Discuss your project", href: "/contact" } },
     ],
-    catalogNote: "Examples describe catalog capabilities. Check the model details, API documentation, and service status for the current integration requirements and availability.",
-    catalogLink: "View all model capabilities",
+    catalogNote: "Current models and prices are listed on the AI API platform. GPU and agent projects are scoped individually.",
+    catalogLink: "See models by brand",
     nextGenerationPlatform: { category: "Advanced AI workloads", platform: "NVIDIA HGX B300 / B200", useCase: "Large-model training and inference; configuration subject to project review" },
     platformNote: "GPU selection, memory, network, storage, and deployment availability are confirmed for each project. The platform overview is a starting point for review, not a capacity commitment.",
     approachTitle: "A practical path from idea to integration",
     approachLead: "Start with the application requirement, then choose the model and infrastructure scope that support it.",
     approach: [
-      { title: "Match the capability", description: "Use the catalog to compare the task, input type, context window, and model features your application needs." },
-      { title: "Plan the integration", description: "Review API examples and pricing. Define expected usage, data handling, and the checks that will make your pilot useful." },
+      { title: "Match the capability", description: "Compare leading models on the AI API platform and test them on the task your application needs." },
+      { title: "Plan the integration", description: "Define expected usage, data handling, and the checks that will make your pilot useful." },
       { title: "Scope dedicated resources", description: "When your requirements call for dedicated compute or custom deployment, bring the workload brief into an infrastructure discussion." },
     ],
   },
@@ -155,7 +154,7 @@ export const SERVICE_CONTENT: Record<Locale, ServiceContent> = {
     company: {
       kicker: "Power Champion / 公司與服務",
       title: "以模型打造應用，以算力支撐成長。",
-      lead: "Power Champion 串連模型存取與基礎設施規劃。從文字、視覺、圖像、音訊與檢索 API 開始；當專案需要自己的部署環境，再進一步討論專屬 GPU 資源。",
+      lead: "Power Champion 規劃專屬 GPU 算力、打造客製智能體，並營運提供主流模型的 AI API 平台。你可以直接使用平台；專案需要自己的環境時，再與我們討論。",
       statement: "為產品開發者、工程團隊與企業，將 AI 實驗推進到實際應用。",
     },
     infrastructure: {
@@ -191,57 +190,56 @@ export const SERVICE_CONTENT: Record<Locale, ServiceContent> = {
         "資料集規模、儲存、保留期限、存取控制與敏感資料需求。",
         "預計開始日期、預算範圍、驗收標準與團隊的維運責任。",
       ],
-      evidenceLead: "下方公開記錄提供公司與容量脈絡。目前 API 可用性與專屬基礎設施提案分別呈現。",
+      evidenceLead: "下方公開記錄提供公司與容量脈絡，不代表目前可以預訂的硬體。",
     },
     heroLinks: [
-      { label: "探索模型目錄", href: "/models" },
-      { label: "討論您的專案", href: "/contact" },
+      { label: "查看模型", href: "/models" },
+      { label: "討論你的專案", href: "/contact" },
     ],
     serviceTitle: "三種服務，對應不同階段的需求",
-    serviceLead: "依應用需求與維運方式，選擇合適的服務入口。",
+    serviceLead: "依專案需求，選擇合適的服務。",
     deliverablesLabel: "可檢視的內容",
     accessLabel: "如何開始",
     services: [
       {
-        id: "model-api", title: "模型 API", audience: "適合應用開發與 AI 團隊",
-        description: "透過 Power Champion 閘道，讓產品串接推理、視覺、圖像、語音與檢索模型。",
-        deliverables: ["包含模型 ID 與能力的模型目錄", "API 文件與請求範例", "公開定價與獨立的服務狀態頁"],
-        access: "先比較模型與串接範例，再依文件所列方式存取 b300.powerchampion.ai。",
-        link: { label: "閱讀 API 文件", href: "/docs" },
-      },
-      {
-        id: "dedicated-gpu", title: "專屬 GPU", audience: "適合自行維運工作負載的團隊",
-        description: "為需要獨立資源的模型服務、訓練作業或推論系統，討論專屬運算配置。",
+        id: "dedicated-gpu", title: "專屬 GPU", audience: "適合自行執行工作負載的團隊",
+        description: "為模型服務、訓練作業或推論系統規劃專屬運算，也可以部署在你指定的機房。",
         deliverables: ["工作負載與 GPU 配置評估", "明確範圍的運算、網路與儲存提案", "依專案定義的存取方式與驗收標準"],
         access: "提供工作負載需求，由審查流程確認配置、可用性與商業條件。",
         link: { label: "探索 GPU 基礎設施", href: "/infrastructure" },
       },
       {
-        id: "custom-deployment", title: "客製部署", audience: "適合企業與基礎設施團隊",
-        description: "依指定機房、網路、維運方式與資料處理要求，規劃部署方案。",
-        deliverables: ["機房條件與整合需求評估", "建議部署架構與責任分工", "依專案訂定的驗證與交接計畫"],
-        access: "提供技術限制、偏好地點與時程，開始部署方案討論。",
-        link: { label: "討論客製部署", href: "/contact" },
+        id: "custom-agents", title: "客製智能體", audience: "適合經常處理文件的團隊",
+        description: "依你的工作流程打造智能體，用於報告、提案審閱與交接。",
+        deliverables: ["重複的工作與期待的成果", "資料存取、權限與系統串接", "交付項目、部署方式與交接"],
+        access: "告訴我們工作內容。動工前，先確認範圍與報價。",
+        link: { label: "看智能體能做什麼", href: "/agent-platform" },
+      },
+      {
+        id: "api-platform", title: "AI API 平台", audience: "適合應用開發與 AI 團隊",
+        description: "透過一個相容 OpenAI 的 API，使用 Claude、GPT、Gemini、DeepSeek 等主流模型。",
+        deliverables: ["一把金鑰，使用平台上的所有模型", "每個模型都列出價格", "依用量付費，帳號在平台上管理"],
+        access: "在平台上註冊帳號。本網站沒有另外的帳號。",
+        link: { label: "前往 AI API 平台", href: API_PLATFORM_LINKS.home },
       },
     ],
-    workloadTitle: "先決定，您想打造什麼。",
-    workloadLead: "從實際應用情境出發，對應 Power Champion 目錄中的模型，再組合成適合您的工作流程。",
-    modelLabel: "可探索的模型",
+    workloadTitle: "先決定，你想打造什麼。",
+    workloadLead: "四種常見的起點，以及各自該往哪裡走。",
     workloads: [
-      { id: "applications", title: "AI 應用與代理", audience: "產品與工程團隊", description: "運用推理、工具呼叫與結構化回應，打造助理、程式開發工具與多步驟工作流程。", modelIds: ["glm-5.2-fp8"] },
-      { id: "documents", title: "智慧文件處理", audience: "營運與知識管理團隊", description: "理解圖片、圖表與掃描頁面，擷取資訊供後續審閱與流程使用。", modelIds: ["qwen3-vl-30b"] },
-      { id: "creative", title: "創意與音訊工作流程", audience: "內容與媒體團隊", description: "以適合的圖像或音訊模型產生視覺概念、轉錄錄音，並將文字轉為語音。", modelIds: ["flux-schnell", "chroma1-hd", "whisper-large-v3", "indextts2"] },
-      { id: "retrieval", title: "搜尋與檢索增強生成", audience: "資料與平台團隊", description: "產生多語言嵌入向量，並為檢索結果重新排序，作為語意搜尋與 RAG 應用的基礎。", modelIds: ["bge-m3", "bge-reranker-v2-m3"] },
+      { id: "applications", title: "AI 應用", audience: "產品與工程團隊", description: "用主流商用模型，打造助理、程式開發工具與多步驟工作流程。", link: { label: "查看模型", href: "/models" } },
+      { id: "documents", title: "報告與交接", audience: "營運與專案團隊", description: "把 CSV、提案與會議紀錄，整理成團隊能審閱與修改的文件。", link: { label: "看智能體能做什麼", href: "/agent-platform" } },
+      { id: "serving", title: "執行自己的模型", audience: "平台與基礎設施團隊", description: "依模型、上下文長度與尖峰流量，規劃記憶體、節點數與網路。", link: { label: "探索 GPU 基礎設施", href: "/infrastructure" } },
+      { id: "training", title: "訓練與微調", audience: "資料與研究團隊", description: "選擇硬體前，先討論資料集規模、檢查點儲存與 GPU 間的通訊需求。", link: { label: "討論你的專案", href: "/contact" } },
     ],
-    catalogNote: "以上為目錄能力對應的應用範例。實際串接需求與目前可用性，請參閱模型詳情、API 文件與服務狀態。",
-    catalogLink: "查看全部模型能力",
+    catalogNote: "目前的模型與價格列在 AI API 平台上。GPU 與智能體專案，個別確認範圍。",
+    catalogLink: "依品牌查看模型",
     nextGenerationPlatform: { category: "進階 AI 工作負載", platform: "NVIDIA HGX B300 / B200", useCase: "大型模型訓練與推論；實際配置依專案審查確認" },
     platformNote: "GPU 選型、記憶體、網路、儲存與部署可用性，皆依個別專案確認。平台概覽供評估討論使用，不構成容量承諾。",
     approachTitle: "從構想到串接，循序落實",
     approachLead: "從應用需求開始，再選擇能支援需求的模型與基礎設施範圍。",
     approach: [
-      { title: "找到所需能力", description: "透過模型目錄，比較應用需要的任務、輸入類型、上下文視窗與模型功能。" },
-      { title: "規劃串接方式", description: "檢視 API 範例與定價，定義預期用量、資料處理方式，以及先導測試需要確認的項目。" },
+      { title: "找到所需能力", description: "在 AI API 平台上比較主流模型，並用應用的實際任務測試。" },
+      { title: "規劃串接方式", description: "定義預期用量、資料處理方式，以及先導測試需要確認的項目。" },
       { title: "評估專屬資源", description: "當需求需要專屬運算或客製部署時，將工作負載說明帶入基礎設施方案討論。" },
     ],
   },

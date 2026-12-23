@@ -7,7 +7,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { InternationalSite } from "../components/international-site";
 import { LocaleProvider } from "../components/locale-provider";
 import { INTERNATIONAL_CONTENT } from "../lib/international-content";
-import { API_PLATFORM_COPY, API_PLATFORM_LINKS } from "../lib/api-platform";
+import { API_PLATFORM_COPY, API_PLATFORM_LINKS, API_PLATFORM_VENDORS, vendorModelsUrl } from "../lib/api-platform";
+import { MODEL_PAGES_COPY } from "../lib/model-pages-copy";
+import { movedPage } from "../lib/moved-pages";
 import { HOME_COPY } from "../lib/home-copy";
 import {
   INTERNATIONAL_LANGUAGES,
@@ -18,7 +20,6 @@ import {
   type InternationalLanguage,
   type InternationalSection,
 } from "../lib/languages";
-import { MODEL_CATALOG } from "../lib/models";
 import {
   generateMetadata,
   generateStaticParams,
@@ -75,9 +76,6 @@ describe("indexable international marketing", () => {
           expect(
             doc.querySelector(".hm-hero")?.getAttribute("data-language"),
           ).toBe(language);
-          expect(doc.querySelector("#models-title")?.textContent).toBe(
-            home.modelTitle,
-          );
           expect(doc.querySelector("#developer-title")?.textContent).toBe(
             home.devTitle,
           );
@@ -97,9 +95,12 @@ describe("indexable international marketing", () => {
             /THE MODEL COLLECTION|MADE FOR DEVELOPERS|Get API access/,
           );
         } else if (section === "agent-platform") {
-          expect(doc.querySelector('a[href="/tasks"]')).toBeTruthy();
-          expect(doc.querySelector('a[href="/agents/build"]')).toBeTruthy();
+          expect(doc.querySelector('main a[href="/contact"]')).toBeTruthy();
           expect(doc.querySelectorAll("details").length).toBeGreaterThan(2);
+        } else if (section === "models" || section === "pricing") {
+          expect(doc.querySelector("main")?.textContent).toContain(MODEL_PAGES_COPY[language][section].lead);
+          for (const vendor of API_PLATFORM_VENDORS)
+            expect(Array.from(doc.querySelectorAll("main a"), (link) => link.getAttribute("href"))).toContain(vendorModelsUrl(vendor));
         } else {
           expect(doc.querySelector("h1")?.textContent).toBe(
             copy.pages[section].title,
@@ -120,41 +121,28 @@ describe("indexable international marketing", () => {
         expect(
           doc.querySelector(".language-picker-trigger")?.textContent,
         ).toContain(LANGUAGE_NAMES[language]);
-        expect(doc.querySelector('a[href="/platform"]')).toBeTruthy();
+        // Closed pages redirect, so nothing on the site should still send visitors to one.
+        const links = Array.from(doc.querySelectorAll("a[href]"), (link) => link.getAttribute("href")!);
+        expect(links.filter((link) => link.includes("b300.") || (link.startsWith("/") && movedPage(link.split(/[?#]/)[0])))).toEqual([]);
         expect(doc.querySelector(`header a[href="${API_PLATFORM_LINKS.home}"]`)?.textContent).toBe(API_PLATFORM_COPY[language].name);
         expect(doc.querySelector(`footer a[href="${API_PLATFORM_LINKS.home}"]`)).toBeTruthy();
-        expect(Boolean(doc.querySelector(".api-platform-notice"))).toBe(section === "models" || section === "pricing");
         expect(doc.body.textContent).not.toMatch(
           /99\.99%|8 live models|1000\+|全 8 モデル|전체 8개|全部 8 個/,
         );
       }
     });
 
-    it(`keeps ${language} model prices, units, and same-section language options clear`, async () => {
+    it(`narrows the ${language} models to one lab and offers the same page in every language`, async () => {
       const user = userEvent.setup();
-      const copy = INTERNATIONAL_CONTENT[language];
+      const copy = MODEL_PAGES_COPY[language].models;
       render(regionalPage(language, "models"));
-      for (const model of MODEL_CATALOG) {
-        const card = screen.getByRole("article", { name: model.name });
-        expect(card).toHaveTextContent(copy.modelDescriptions[model.id]);
-        expect(within(card).getByRole("link")).toHaveAttribute(
-          "href",
-          `/models/${model.id}`,
-        );
-      }
-      expect(
-        screen.getByRole("article", { name: "Flux Schnell" }),
-      ).toHaveTextContent(copy.catalog.image);
-      expect(
-        screen.getByRole("article", { name: "Whisper Large v3" }),
-      ).toHaveTextContent(copy.catalog.minute);
-      expect(
-        screen.getByRole("article", { name: "GLM 5.2 FP8" }),
-      ).toHaveTextContent("US$0.93");
-      expect(
-        screen.getByRole("article", { name: "GLM 5.2 FP8" }),
-      ).toHaveTextContent("US$3.00");
-      expect(screen.getAllByText(copy.platformNote).length).toBeGreaterThan(0);
+      expect(screen.getAllByRole("article")).toHaveLength(API_PLATFORM_VENDORS.length);
+      const labs = within(screen.getByRole("group", { name: copy.chooseLab }));
+      await user.click(labs.getByRole("button", { name: "Gemini" }));
+      expect(screen.getAllByRole("article")).toHaveLength(1);
+      expect(screen.getByRole("article", { name: "Gemini" })).toBeVisible();
+      await user.click(screen.getByRole("button", { name: copy.showAll }));
+      expect(screen.getAllByRole("article")).toHaveLength(API_PLATFORM_VENDORS.length);
       const trigger = document.querySelector<HTMLButtonElement>(
         ".language-picker-trigger",
       )!;
@@ -166,20 +154,10 @@ describe("indexable international marketing", () => {
       }
     });
 
-    it(`keeps ${language} homepage filters and code copying interactive and translated`, async () => {
+    it(`keeps ${language} homepage code copying interactive and translated`, async () => {
       const user = userEvent.setup();
       const copy = HOME_COPY[language];
       render(regionalPage(language, ""));
-      const models = screen.getByRole("group", { name: copy.filterModels });
-      await user.click(
-        within(models).getByRole("button", { name: copy.categories.vision }),
-      );
-      expect(
-        screen.getByRole("article", { name: "Qwen3-VL 30B" }),
-      ).toBeVisible();
-      expect(
-        screen.queryByRole("article", { name: "GLM 5.2 FP8" }),
-      ).not.toBeInTheDocument();
       await user.click(screen.getByRole("button", { name: "cURL" }));
       const clipboard = vi
         .spyOn(navigator.clipboard, "writeText")
@@ -222,15 +200,7 @@ describe("indexable international marketing", () => {
       }
     });
   }
-  it("calculates credit example from catalog rates and shows scoped GPU procurement", () => {
-    render(regionalPage("ja", "pricing"));
-    expect(screen.getByText("US$1.68")).toBeVisible();
-    expect(screen.getByText("US$52.50")).toBeVisible();
-    expect(screen.getByText("US$224.00")).toBeVisible();
-    expect(
-      screen.getByText(INTERNATIONAL_CONTENT.ja.pricing.note),
-    ).toBeVisible();
-    cleanup();
+  it("shows scoped GPU procurement", () => {
     render(regionalPage("ko", "infrastructure"));
     expect(
       screen.getByText(INTERNATIONAL_CONTENT.ko.infrastructure.note),

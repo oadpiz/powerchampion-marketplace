@@ -15,8 +15,8 @@ afterEach(() => {
 
 describe("admin phone agent section", () => {
   it.each([
-    ["en", "Phone agent", ["Overview", "Customers", "API keys", "Redeem codes", "Usage", "Gateway", "Personas", "Node allocation", "Engineers", "Phone agent", "Credit requests", "Video studio", "Audit log"]],
-    ["zh", "電話客服", ["總覽", "客戶", "金鑰", "兌換碼", "用量", "閘道", "人設", "機台分配", "工程師", "電話客服", "儲值申請", "影片工作室", "操作紀錄"]],
+    ["en", "Phone agent", ["Overview", "Customers", "API keys", "Redeem codes", "Usage", "Gateway", "Personas", "Node allocation", "Engineers", "Phone agent", "Credit requests", "Video studio", "Audit log", "Change password"]],
+    ["zh", "電話客服", ["總覽", "客戶", "金鑰", "兌換碼", "用量", "閘道", "人設", "機台分配", "工程師", "電話客服", "儲值申請", "影片工作室", "操作紀錄", "變更密碼"]],
   ])("sits between Engineers and Credit requests in the %s navigation", async (locale, label, labels) => {
     localStorage.setItem("pc-locale", locale);
     window.history.replaceState({}, "", "/admin/voice");

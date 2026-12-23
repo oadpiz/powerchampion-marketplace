@@ -18,6 +18,8 @@ import { AdminUsageSection } from "./admin-usage-section";
 import { AdminVoiceSection } from "./admin-voice-section";
 import { useLocale } from "./locale-provider";
 import { ResourceState, usePortalResource } from "./admin-resource";
+import { AdminSecuritySection } from "./admin-security-section";
+import { API_PLATFORM_LINKS } from "../lib/api-platform";
 
 export type { AdminSection };
 
@@ -62,6 +64,7 @@ export function AdminPortal({
     },
     { section: "studio", href: "/admin/studio", en: "Video studio", zh: "影片工作室" },
     { section: "audit", href: "/admin/audit", en: "Audit log", zh: "操作紀錄" },
+    { section: "security", href: "/admin/security", en: "Change password", zh: "變更密碼" },
   ];
   const signedOut =
     session.error instanceof PortalError && session.error.status === 401;
@@ -108,12 +111,12 @@ export function AdminPortal({
           </h2>
           <p>
             {zh
-              ? "目前帳號沒有管理後台權限。你仍可前往自己的帳戶。"
-              : "This account does not have administration permissions. You can still access your own account."}
+              ? "目前帳號沒有管理後台權限。模型、API 金鑰與客戶帳戶請使用 AI API 平台。"
+              : "This account does not have administration permissions. Models, API keys and customer accounts are on the AI API platform."}
           </p>
-          <Link className="portal-button" href="/account">
-            {zh ? "前往我的帳戶" : "Go to your account"}
-          </Link>
+          <a className="portal-button" href={API_PLATFORM_LINKS.home}>
+            {zh ? "前往 AI API 平台" : "Go to the AI API platform"}
+          </a>
         </section>
       ) : session.error ? (
         <ResourceState {...session}>{null}</ResourceState>
@@ -134,6 +137,7 @@ export function AdminPortal({
           {section === "credits" && <CreditsSection />}
           {section === "studio" && <AdminStudioSection />}
           {section === "audit" && <AuditSection />}
+          {section === "security" && <AdminSecuritySection />}
         </>
       ) : null}
     </div>

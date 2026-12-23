@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { metadataForRoute, metadataForPage, metadataForLocalizedPage } from "../lib/metadata";
-import { MODEL_CATALOG } from "../lib/models";
 import { internationalPath } from "../lib/languages";
+import { movedPage } from "../lib/moved-pages";
 import {
   INTERNATIONAL_LOCALES, LOCALIZED_SECTIONS, SITE_ORIGIN, SOCIAL_IMAGE,
   isIndexableRequest, languageForPath, languageAlternates, localizedPath,
@@ -100,21 +100,13 @@ describe("Public sitemap", () => {
   it("matches the route registry and excludes personal or nonexistent pages", () => {
     const xml = readFileSync(`${process.cwd()}/public/sitemap.xml`, "utf8");
     const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-    const expected = publicSitemapPaths(MODEL_CATALOG.map((model) => model.id)).map((path) => new URL(path, SITE_ORIGIN).href);
+    const expected = publicSitemapPaths().map((path) => new URL(path, SITE_ORIGIN).href);
     expect(urls).toEqual(expected);
     expect(new Set(urls).size).toBe(urls.length);
-    expect(urls).toHaveLength(64);
-    expect(urls).toContain(`${SITE_ORIGIN}/docs/api`);
-    expect(urls).toContain(`${SITE_ORIGIN}/docs/api/chat`);
-    expect(urls).toContain(`${SITE_ORIGIN}/docs/api/embeddings`);
-    expect(urls).toContain(`${SITE_ORIGIN}/docs/api/errors`);
+    expect(urls).toHaveLength(30);
     expect(urls).toContain(`${SITE_ORIGIN}/data-retention`);
-    expect(urls).toContain(`${SITE_ORIGIN}/alternative-to-openai`);
-    expect(urls).toContain(`${SITE_ORIGIN}/for-ai`);
-    expect(urls).not.toContain(`${SITE_ORIGIN}/solutions`);
-    expect(urls).toContain(`${SITE_ORIGIN}/agents`);
-    expect(urls).not.toContain(`${SITE_ORIGIN}/chat`);
-    expect(urls).not.toContain(`${SITE_ORIGIN}/agents/build`);
+    // A page that redirects does not belong in the sitemap.
+    for (const url of urls) expect(movedPage(new URL(url).pathname), url).toBeNull();
     for (const url of urls) expect(isIndexableRequest(new URL(url)), url).toBe(true);
     expect(xml).not.toContain("2026-08-21");
   });

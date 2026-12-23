@@ -89,7 +89,7 @@ export function AgentShowcase({ language }: { language: HomeLanguage }) {
             </button>
             <span className="agent-showcase-page-number" aria-hidden="true">0{stage + 1}<span>/ 04</span></span>
           </div>
-          <div className="agent-showcase-actions"><a className="agent-showcase-primary" href="/agents/build">{copy.build}</a><a className="agent-showcase-contact" href="/contact">{copy.contact}</a></div>
+          <div className="agent-showcase-actions"><a className="agent-showcase-primary" href="/contact">{copy.contact}</a></div>
         </div>
 
         <div className="agent-showcase-visual" ref={sceneRef} data-stage={stage}>
@@ -135,7 +135,7 @@ export function AgentShowcase({ language }: { language: HomeLanguage }) {
         </div>
       </div>
 
-      <div className="agent-showcase-footer"><p>{copy.footnote}</p><div><a href="/tasks">{copy.tasks}</a><span>{copy.taskNote}</span></div></div>
+      <div className="agent-showcase-footer"><p>{copy.footnote}</p></div>
     </div>
   </section>;
 }

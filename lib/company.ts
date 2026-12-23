@@ -189,8 +189,8 @@ export const COMPANY_CONTENT: Record<CompanyLocale, CompanyContent> & Record<Loc
       phone: "+886 2 2396 0605",
       emailLabel: "Email",
       email: "info@powerchampion.org",
-      apiLabel: "API",
-      apiLink: "b300.powerchampion.ai",
+      apiLabel: "AI API platform",
+      apiLink: "www.power-champion.ai",
     },
     identity: {
       title: "Company identity",
@@ -279,8 +279,8 @@ export const COMPANY_CONTENT: Record<CompanyLocale, CompanyContent> & Record<Loc
       phone: "+886 2 2396 0605",
       emailLabel: "Email",
       email: "info@powerchampion.org",
-      apiLabel: "API",
-      apiLink: "b300.powerchampion.ai",
+      apiLabel: "AI API 平台",
+      apiLink: "www.power-champion.ai",
     },
     identity: {
       title: "公司資訊",

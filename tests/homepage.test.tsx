@@ -5,8 +5,7 @@ import Home from "../app/page";
 import { LocaleProvider } from "../components/locale-provider";
 import { SiteShell } from "../components/site-shell";
 import { InternationalSite } from "../components/international-site";
-import { API_PLATFORM_LINKS, API_PLATFORM_VENDORS } from "../lib/api-platform";
-import { MODEL_CATALOG } from "../lib/models";
+import { API_PLATFORM_VENDORS } from "../lib/api-platform";
 
 async function renderHome() {
   // The homepage reads live gateway status on the server; keep tests offline.
@@ -21,7 +20,7 @@ async function renderHome() {
 }
 
 describe("model-first Power Champion homepage", () => {
-  it("prioritizes model discovery and documentation, retaining enterprise infrastructure", async () => {
+  it("leads to the API platform and keeps enterprise infrastructure on this site", async () => {
     await renderHome();
     const hero = screen.getByRole("region", {
       name: "Leading models. One key.",
@@ -38,17 +37,7 @@ describe("model-first Power Champion homepage", () => {
     expect(
       screen.getByRole("link", { name: "Explore GPU infrastructure" }),
     ).toHaveAttribute("href", "/infrastructure");
-    expect(
-      screen.getByRole("link", { name: "Check service availability" }),
-    ).toHaveAttribute("href", "/status");
-    expect(document.body).not.toHaveTextContent(
-      /8 live models|99\.99%|Token access launching soon/,
-    );
-    // The model count is derived from the catalog, never hard-coded.
-    expect(
-      screen.getByRole("link", { name: `Explore all ${MODEL_CATALOG.length} models` }),
-    ).toBeInTheDocument();
-    expect(MODEL_CATALOG.some((model) => model.id === "glm-5.3-flash-uncensored")).toBe(true);
+    expect(document.body).not.toHaveTextContent(/b300\.powerchampion\.ai|prepaid/i);
   });
 
   it("opens each lab's models on the API platform", async () => {
@@ -67,52 +56,6 @@ describe("model-first Power Champion homepage", () => {
     await renderHome();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Leading models. One key.");
     expect(screen.queryByRole("button", { name: "Pause animation" })).not.toBeInTheDocument();
-  });
-
-  it("explains that the API platform and the hosted models are separate services", async () => {
-    await renderHome();
-    const chooser = screen.getByRole("region", { name: "Two services. Pick the one that fits." });
-    expect(chooser).toHaveTextContent("https://www.power-champion.ai/v1");
-    expect(chooser).toHaveTextContent("https://b300.powerchampion.ai/v1");
-    expect(chooser).toHaveTextContent("separate accounts, API keys and balances");
-    expect(within(chooser).getByRole("link", { name: "Create a platform account" })).toHaveAttribute("href", API_PLATFORM_LINKS.signUp);
-    expect(within(chooser).getByRole("link", { name: "Browse hosted models" })).toHaveAttribute("href", "/models");
-  });
-
-  it("filters model capabilities and keeps each billing unit explicit", async () => {
-    const user = userEvent.setup();
-    await renderHome();
-    expect(
-      within(screen.getByRole("article", { name: "GLM 5.2 FP8" })).getByText(
-        "/ 1M input tokens",
-      ),
-    ).toBeVisible();
-    expect(
-      within(screen.getByRole("article", { name: "Flux Schnell" })).getByText(
-        "/ image",
-      ),
-    ).toBeVisible();
-    expect(
-      within(
-        screen.getByRole("article", { name: "Whisper Large v3" }),
-      ).getByText("/ audio min"),
-    ).toBeVisible();
-    await user.click(screen.getByRole("button", { name: /^Vision$/ }));
-    expect(screen.getByRole("article", { name: "Qwen3-VL 30B" })).toBeVisible();
-    expect(
-      screen.queryByRole("article", { name: "GLM 5.2 FP8" }),
-    ).not.toBeInTheDocument();
-    await user.click(
-      screen.getByRole("button", { name: "Search & retrieval" }),
-    );
-    expect(
-      screen
-        .getAllByRole("article")
-        .filter((article) => article.classList.contains("hm-model")),
-    ).toHaveLength(2);
-    expect(
-      screen.getByRole("link", { name: "Explore BGE-M3" }),
-    ).toHaveAttribute("href", "/models/bge-m3");
   });
 
   it("switches and copies useful API examples without line numbers", async () => {
@@ -165,7 +108,7 @@ describe("model-first Power Champion homepage", () => {
     writeText.mockRestore();
   });
 
-  it("localizes model discovery and both services into Traditional Chinese", async () => {
+  it("localizes the homepage into Traditional Chinese", async () => {
     const user = userEvent.setup();
     const view = await renderHome();
     await user.click(within(screen.getByRole("banner")).getByRole("button", { name: "Language: English" }));
@@ -176,7 +119,6 @@ describe("model-first Power Champion homepage", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "主流模型， 一把金鑰。",
     );
-    expect(screen.getByRole("button", { name: "圖像與音訊" })).toBeVisible();
     expect(screen.getByRole("link", { name: "探索算力服務" })).toHaveAttribute(
       "href",
       "/zh-Hant/infrastructure",
